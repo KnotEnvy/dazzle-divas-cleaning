@@ -222,6 +222,7 @@ export default function PolaroidModal({
                 alt=""
                 fill
                 loading="eager"
+                fetchPriority="low"
                 sizes={getPolaroidImageSizes('modal', neighbor)}
               />
             </div>

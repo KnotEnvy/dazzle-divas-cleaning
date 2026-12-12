@@ -7,14 +7,22 @@ import { Check, Clock, MapPin, RotateCw, Sparkles } from 'lucide-react';
 import { polaroidHandwriting } from './fonts';
 import { getPolaroidScatter } from './scatter';
 
-// Sized to match actual rendered photo widths after page gutters, tabletop padding,
-// and Polaroid paper margins across 375px, 768px, 1024px, and 1280px+.
+// Subtract the paper padding and 1px borders from the frame. Modal sizes mirror
+// cardStageWidthClass, including the height limit and space for the side arrows.
 const IMAGE_SIZES = {
-  table: '(max-width: 1023px) 176px, (max-width: 1279px) 182px, 214px',
-  tablePortrait: '(max-width: 1023px) 154px, (max-width: 1279px) 160px, 188px',
-  stack: '(max-width: 354px) calc(100vw - 68px), 286px',
-  modal: '(max-width: 639px) calc(86vw - 24px), (max-height: 500px) 212px, 488px',
-  modalPortrait: '(max-width: 639px) calc(78vw - 24px), (max-height: 500px) 174px, 368px',
+  table: '(max-width: 1023px) 174px, (max-width: 1279px) 180px, 212px',
+  tablePortrait: '(max-width: 1023px) 152px, (max-width: 1279px) 158px, 186px',
+  stack: 'min(calc(100vw - 70px), 284px)',
+  modal: [
+    '(max-height: 500px) min(210px, calc(42vw - 18px), calc(88dvh - 56px))',
+    '(max-width: 639px) min(calc(86vw - 26px), 494px, calc(74dvh - 110px))',
+    'min(486px, calc(74dvh - 118px), calc(100vw - 202px))',
+  ].join(', '),
+  modalPortrait: [
+    '(max-height: 500px) min(172px, calc(36vw - 18px), calc(66dvh - 66px))',
+    '(max-width: 639px) min(calc(78vw - 26px), 374px, calc(55.5dvh - 98px))',
+    'min(366px, calc(55.5dvh - 106px))',
+  ].join(', '),
 };
 
 export function isPortraitItem(item) {

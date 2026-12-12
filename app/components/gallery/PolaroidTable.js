@@ -58,7 +58,8 @@ function createMediaQueryHook(query) {
     return window.matchMedia(query).matches;
   }
   return function useMediaQuery() {
-    return useSyncExternalStore(subscribe, getSnapshot, () => false);
+    // null keeps the server markup for the first hydration pass only.
+    return useSyncExternalStore(subscribe, getSnapshot, () => null);
   };
 }
 
@@ -111,9 +112,8 @@ function buildItemDescription(item) {
 }
 
 /**
- * Lightweight static print used during SSR and on mobile (<768px) where the
- * tabletop is hidden via CSS. Renders identical resting geometry without
- * registering Framer Motion drag/layout controllers on phones.
+ * Lightweight print for SSR and the matching hydration pass. Once the viewport
+ * is known, phones keep only the stack and larger screens get interactive prints.
  */
 function StaticTablePrint({ item, globalIndex, slotIndex, scatter, instanceId, onOpen }) {
   const captionId = `${instanceId}-cap-${item.id}`;
@@ -607,12 +607,14 @@ export default function PolaroidTable({
 
         {/* Mobile (<768px): frameless fanned swipeable stack directly on the section surface */}
         <div className="md:hidden">
-          <PolaroidStack
-            cardRef={stackCardRef}
-            items={items}
-            reducedMotion={prefersReducedMotion}
-            onAnnounce={setTableAnnouncement}
-          />
+          {!isTabletOrDesktop && (
+            <PolaroidStack
+              cardRef={stackCardRef}
+              items={items}
+              reducedMotion={prefersReducedMotion}
+              onAnnounce={setTableAnnouncement}
+            />
+          )}
         </div>
 
         {/* Tablet & Desktop (>=768px): dark navy linen tabletop surface */}
@@ -676,7 +678,7 @@ export default function PolaroidTable({
                   ))}
                 </motion.ul>
               </AnimatePresence>
-            ) : (
+            ) : isTabletOrDesktop === null ? (
               <ul
                 data-testid="polaroid-table-grid"
                 className="relative h-full w-full list-none"
@@ -693,7 +695,7 @@ export default function PolaroidTable({
                   />
                 ))}
               </ul>
-            )}
+            ) : null}
           </div>
         </div>
 
