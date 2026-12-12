@@ -43,7 +43,7 @@
     "lastDeployedCommit": "d464f24 — merge of PR #3 (secure quote delivery + Next 16)",
     "lastDeployedDate": "2026-11-01",
     "branchInProgress": "phase4/foundation — draft against master, no production deployment",
-    "buildStatus": "2026-12-12 phase4/foundation on Node 24.21.0. ESLint clean, 12 mocked quote tests passed and production build passed after retrying the Next.js advisory reminder. All 27 sitemap pages returned 200 with one H1, unchanged titles and 151 unchanged JSON-LD blocks. No horizontal overflow or page errors at 375px and 1366px. Home hero and all eight FAQ answers present without JavaScript.",
+    "buildStatus": "2026-12-12 phase4/foundation on Node 24.21.0. ESLint clean, 12 mocked quote tests passed and production build passed after retrying the Next.js advisory reminder. All 27 sitemap pages returned 200 with one H1, unchanged titles and 151 unchanged JSON-LD blocks. No horizontal overflow or page errors at 375px, 768px and 1366px. Home hero and all eight FAQ answers present without JavaScript. Compared all 26 inner pages to master at 375px and 1366px. Zero axe violations across nine home, terms and privacy scans and four 375px comparison tabs. The terms guarantee has at least 7.25:1 contrast.",
     "securityAdvisory": "Local npm audit on 2026-12-12 reported one moderate production dependency (Next.js) and eight development findings including a critical cross-spawn finding. Review upgrades separately. Dependency versions unchanged in this draft.",
     "phase1": "complete, merged, live, verified against production",
     "measurement": "fully live — GA4, Vercel Web Analytics, Vercel Speed Insights all confirmed firing in production 2026-09-02",
@@ -67,7 +67,7 @@
         "production": "2026-11-01: 27/27 sitemap URLs 200, 7 JSON-LD blocks and one h1 in home HTML, robots.txt has no Disallow, 404 page works."
       }
     },
-    "phase4": "Server-rendered home, immediate hero copy, photo verification and reporting links, existing sink pair, preserved marketing claims, reduced motion, shared palette and type scale. Keep info@dazzledivascleaning.com."
+    "phase4": "Server-rendered home, immediate hero copy, photo verification and reporting links, existing sink pair, preserved marketing claims, reduced motion, shared palette and type scale. Keep info@dazzledivascleaning.com. Round 2 prioritizes host services, uses one comparison dialog, features three server-rendered reviews with three more expandable, and defaults the white quote form to vacation turnover. Mobile actions appear once the hero buttons scroll away."
   },
   "environment": {
     "required": [
@@ -253,7 +253,7 @@
       "name": "Visual revamp",
       "status": "foundation_in_review",
       "items": [
-        "Server-rendered home, immediate hero copy, photo verification and reporting links, existing sink pair, preserved marketing claims, reduced motion, shared palette and type scale. Keep info@dazzledivascleaning.com.",
+        "Server-rendered home, immediate hero copy, photo verification and reporting links, existing sink pair, preserved marketing claims, reduced motion, shared palette and type scale. Keep info@dazzledivascleaning.com. Round 2 prioritizes host services, uses one comparison dialog, features three server-rendered reviews with three more expandable, and defaults the white quote form to vacation turnover. Mobile actions appear once the hero buttons scroll away.",
         "Nine-photo portfolio isolated in app/components/home/GallerySection.js for the separate gallery work. Further turnover and team photography pending.",
         "Record GA4 and GSC baselines and repeat production Lighthouse measurements after deployment."
       ],
@@ -376,7 +376,7 @@
       "public/llms.txt": "AI-agent discoverability file — keep in sync with routes",
       "app/manifest.js": "Web app manifest",
       "AGENTS.md": "Conventions and decisions — read before editing anything",
-      "app/components/home/": "Main.js composes server sections. HomeHeader, CompareServices, GallerySection, ReviewCarousel and FAQAccordion handle interaction. Keep hero text visible without JavaScript."
+      "app/components/home/": "Main.js composes server sections. HomeHeader, CompareServices, GallerySection, MobileActions and FAQAccordion handle interaction. Keep hero text visible without JavaScript. Pass lastYear to BenefitsSection and ServicesSection for the comparison dialog."
     },
     "routes": [
       "/",
@@ -516,6 +516,20 @@
         "lcpSeconds": 2.53,
         "cls": 0,
         "tbtMs": 104
+      },
+      "round2": {
+        "performance": 97,
+        "runs": [
+          97,
+          97,
+          97
+        ],
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpSeconds": 2.63,
+        "cls": 0,
+        "tbtMs": 58
       }
     }
   },

@@ -21,10 +21,10 @@ Purpose: Give LLM agents enough context to safely modify and extend this Next.js
 - Dynamic OG cards: `app/opengraph-image.js` (1200×630) and `app/twitter-image.js` are file-based image conventions that auto-apply to all routes — do NOT set `openGraph.images` in per-page metadata or you'll override them.
 
 ## Key Components (active)
-- `app/components/home/` — hero, turnover proof, services, portfolio, benefits, testimonials, service areas and contact. `Main.js` orders the sections. Keep hero text visible in the initial HTML. `GallerySection.js` owns the portfolio and lightbox.
+- `app/components/home/` — hero, turnover proof, services, portfolio, benefits, testimonials, service areas and contact. `Main.js` orders the sections. Keep hero text visible in the initial HTML. `MobileActions.js` observes `#hero-actions` to avoid duplicating the call and quote links. Three reviews are visible by default and three more use native disclosure. `GallerySection.js` owns the portfolio and lightbox.
 - `app/components/FAQ.js` — server-rendered home FAQ and FAQPage JSON-LD. `home/FAQAccordion.js` controls the eight panels. The dedicated `/faq` page has its own search and filters.
-- `app/components/ContactForm.js` — validated quote form with server-side dispatch (glass style).
-- `app/components/CompetitiveServices.js` — modal overlay with service details/comparison. Triggered by "Compare Services" button on each home service card.
+- `app/components/ContactForm.js` — white quote card with server-side dispatch. The initial and post-success service is vacation rental turnover.
+- `app/components/CompetitiveServices.js` — modal overlay with service details/comparison. One lazy-loaded dialog in `home/CompareServices.js` receives `lastYear` from the page via `Main.js` and `ServicesSection.js`.
 - `app/components/PrivacyPolicy.js` — policy page (App route at `/privacy-policy`).
 - `app/components/TermsOfService.js` — terms page (App route at `/terms-of-service`).
 - `app/components/Footer.js`, `app/components/Layout.js` — shell. Footer service-area chips link to `/cleaning/*` for cities with detail pages; "Our Services" rows link to `/services/*` and `/faq`.
@@ -154,11 +154,11 @@ Routes:
 - Home page is the only ungated entry point — visitors arrive here and must be funneled to detail pages through:
   - Header nav: includes "FAQ" link to `/faq`
   - "Areas We Serve" section after testimonials links to seven city pages
-  - Service cards: each has "Compare Services" (modal) + "View full service page →" (Link to `/services/*`)
+  - Services links to each detail page and has one shared comparison trigger.
   - Footer: service-area chips link to `/cleaning/*` (for cities with pages); Quick Links includes Service Areas + FAQ; "Our Services" rows link to detail pages
 - Phase 1 pages use `SiteHeader.js` with dropdowns linking among themselves and back to home (`/#contact`, `/#services`, etc.).
 - When adding a new service or city page: update sitemap, llms.txt Key Pages list, the relevant home-page array (`home/ServicesSection.js` or `home/AreasSection.js`), the dropdown lists in `SiteHeader.js` (`services`, `cities`, `resources`), and the Footer arrays (`navigationLinks`, `serviceAreas`, and the "Our Services" rows). A new guide only needs a `GUIDES` registry entry plus an `llms.txt` line — the sitemap reads the registry.
-- Home "Areas We Serve" is a 4-column grid on `lg` (7 city cards); the services grid stays 3 columns (6 cards, two rows).
+- Home has seven city guides. Turnover leads the host services, followed by emergency and management. A separate band holds residential, deep and eco-friendly cleaning.
 
 ## Authoritative Copy Decisions
 - **Claims verified (owner reaffirmed 31 Oct 2026).** The existing market leadership, comparative performance, satisfaction, turnaround, revenue, and service claims are third-party verified for this market. Preserve them; do not ask the owner to re-justify them each session. This records the owner’s confirmation, not an independently inspected verification report. Do not invent a verifier or citation.

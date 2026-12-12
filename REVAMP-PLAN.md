@@ -188,25 +188,34 @@ never explicitly targeted.
 **Foundation in review, 12 Dec 2026.** These checks describe the branch. Production remains unchanged.
 
 - [x] Centralize the brand colors, warm sand and fluid type scale in `tailwind.config.js`. Retire the duplicate CSS variables.
-- [x] Replace `testSite.js` with server-rendered home sections composed in `Main.js`. Isolate menu, modal, gallery, review and FAQ state.
+- [x] Replace `testSite.js` with server-rendered home sections composed in `Main.js`. Isolate menu, modal, gallery and FAQ state. Render all six reviews on the server.
 - [x] Show the service, turnaround, photo verification, property management reports and quote link immediately. Keep the existing claims, computed year and public email.
 - [x] Move the service page’s existing sink photos ahead of the service cards. Pair the swan photo with a navy hero and use pink for accents.
 - [x] Render hero copy without animation or hydration. Respect reduced motion for Framer Motion, decoration and scrolling.
 - [x] Preserve the untinted glass and pink-400 links. Use the existing collapsed menu at tablet widths to avoid overlap.
+- [x] Feature turnover ahead of emergency and management services. Keep the other three services together on sand and share one comparison dialog with the computed year and approved revenue claim.
+- [x] Give benefit figures visual priority and feature Darnell, Sarah and Jennifer. Keep the remaining reviews in a native disclosure.
+- [x] Delay mobile actions until the hero buttons scroll away. Offset all seven home anchors, including links opened from the mobile menu.
+- [x] Move the FAQ call link into the desktop intro and default the white quote card to vacation rental turnover. Preserve the honeypot and dispatch logic.
+- [x] Repair legal-page contrast and landmarks. The guarantee text measures 7.25:1 or better.
 - [ ] Review the separate gallery replacement for `home/GallerySection.js`. The nine original images, captions and order remain in this draft.
 - [ ] Collect further turnover pairs and team photos from the owner.
 - [ ] Capture the GA4 and GSC baseline and repeat Lighthouse against production after deployment.
 
 **Local verification, 12 Dec 2026.** Lint, 12 mocked contact tests and the production build passed.
 All 27 sitemap pages returned 200. Headless Chromium showed one H1 and no horizontal overflow
-on every page at 375px and 1366px. Titles and all 151 JSON-LD blocks matched the original HTML.
-With JavaScript disabled the hero remained visible and all eight FAQ answers were in the DOM.
+on every page at 375px, 768px and 1366px. Titles and all 151 JSON-LD blocks matched master.
+With JavaScript disabled the hero and three reviews remained visible and all eight FAQ answers were in the DOM.
+The 26 inner pages were visually compared with master at phone and desktop widths. Axe found zero
+violations on home, terms and privacy at each width, and on all four comparison tabs at 375px.
+The known contrast trade-off on the scrolled glass header still applies.
 
 | Home mobile, Lighthouse 12 | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
 | Production, 1 Nov | 63 | 98 | 79 | 100 | 6.7 s | 0 | 341 ms |
 | Local before, 12 Dec | 89 | 98 | 96 | 100 | 3.7 s | 0 | 122 ms |
-| Local foundation, 12 Dec | 97 | 100 | 96 | 100 | 2.5 s | 0 | 104 ms |
+| Local foundation, first draft | 97 | 100 | 96 | 100 | 2.5 s | 0 | 104 ms |
+| Local foundation, second draft | 97 | 100 | 96 | 100 | 2.6 s | 0 | 58 ms |
 
 Each value is the median of three runs with simulated throttling. The local builds omit production
 analytics and Cloudflare. The local comparison best isolates the design change. Mobile LCP moved
