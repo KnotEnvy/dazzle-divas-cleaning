@@ -7,7 +7,7 @@
 Purpose: Give LLM agents enough context to safely modify and extend this Next.js app without breaking deployment, linting, or UX.
 
 ## Project Summary
-- Framework: Next.js 16.4.3 (App Router), React 19.3.1
+- Framework: Next.js 16.5.1 (App Router), React 19.3.1
 - Styling: Tailwind CSS (custom brand colors), globals in `app/globals.css`
 - UI libs: `framer-motion`, `lucide-react`
 - Hosting: Vercel (auto-deploy on GitHub push)
@@ -130,7 +130,7 @@ Routes:
   - `LEAD_WEBHOOK_URL` (server-side; forwards `/api/quote` submissions to a durable destination)
 
 ## Runtime
-- Next.js 16.4.3 with React/React DOM 19.3.1 in the local upgrade (not yet deployed). Node 24 remains pinned. `dev` and `build` explicitly select Webpack: Turbopack rejected the existing favicon encoding. Do not remove that flag without verifying the favicon through a successful build.
+- Next.js 16.5.1 with React/React DOM 19.3.1. Node 24 remains pinned. `dev` and `build` explicitly select Webpack: Turbopack rejected the existing favicon encoding. Do not remove that flag without verifying the favicon through a successful build.
 - Node.js 24, pinned by `engines.node: "24.x"` in `package.json` (this overrides the Vercel dashboard setting) and `.nvmrc` for local parity. Node 20 is deprecated on Vercel from 1 Oct 2026. Original deployment verified on Node 24.14.0; local upgrade uses Node 24.21.0.
 - PostCSS config is `postcss.config.js` (tailwindcss + autoprefixer). A duplicate `postcss.config.mjs` was removed in Sep 2026; Next only ever read the `.js` one.
 - `tsconfig.json` is present although the project is JavaScript. With it present, Next ignores `jsconfig.json` (whose `@/` path aliases are unused). Removing `tsconfig.json` is possible but untested; leave it unless you verify a byte-identical build.
@@ -162,7 +162,7 @@ Routes:
 
 ## Authoritative Copy Decisions
 - **Claims verified (owner reaffirmed 31 Oct 2026).** The existing market leadership, comparative performance, satisfaction, turnaround, revenue, and service claims are third-party verified for this market. Preserve them; do not ask the owner to re-justify them each session. This records the owner’s confirmation, not an independently inspected verification report. Do not invent a verifier or citation.
-- **Phase 4 foundation is in review.** Preserve both header treatments and the public contact address `info@dazzledivascleaning.com`.
+- **Phase 4 went live on 12 Dec 2026.** Preserve both header treatments and the public contact address `info@dazzledivascleaning.com`.
 - **Office line is voice-only for incoming.** Phone (386) 301-5775 does NOT accept incoming SMS. Never write "call or text" anywhere on the site. Origin commit `28ce2e0` enforces this.
 - **Quote turnaround is 24 hours**, not "2 minutes." Origin commit `28ce2e0` enforces this in the home hero CTA.
 - **Founded 2018** — used in Footer copy, llms.txt, and layout.js metadata.
@@ -176,7 +176,7 @@ Routes:
 - `app/components/Analytics.js` mounts Vercel Analytics + Speed Insights (zero config on Vercel) and GA4.
 - GA4 loads **only** when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set, so local and preview stay clean.
 - `app/lib/analytics.js` exports `track(event, params)` and an `EVENTS` map. It no-ops when no provider is present — safe to call from anywhere.
-- Phone and email clicks are captured by one delegated listener in `Analytics.js`. Do NOT add per-link handlers.
+- When GA4 is configured, `app/layout.js` queues config and buffers early clicks. `Analytics.js` takes over delegated phone, email and review clicks at hydration. The external tag uses `lazyOnload`. Do NOT add per-link handlers.
 - Tracked today: `call_click`, `email_click`, `review_click` (any anchor to `/review`, `/reviews`, or a `g.page` host, with a `destination` param), `quote_submit`, `quote_submit_failed`.
 
 ## Lead capture (updated 31 Oct 2026)
