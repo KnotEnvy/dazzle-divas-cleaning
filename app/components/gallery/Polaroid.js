@@ -1,46 +1,46 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { Clock, Home, MapPin, RotateCw, Sparkles } from 'lucide-react';
+import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
+import { Check, Clock, MapPin, RotateCw, Sparkles } from 'lucide-react';
 import { polaroidHandwriting } from './fonts';
+import { getPolaroidScatter } from './scatter';
 
 // Sized to match actual rendered photo widths after page gutters, tabletop padding,
 // and Polaroid paper margins across 375px, 768px, 1024px, and 1366px+.
 const IMAGE_SIZES = {
   table: '(max-width: 767px) 277px, (max-width: 1023px) 180px, (max-width: 1279px) 214px, 228px',
-  stack: '(max-width: 399px) calc(100vw - 98px), 284px',
+  stack: '(max-width: 399px) calc(100vw - 88px), 286px',
   modal: '(max-width: 639px) calc(100vw - 64px), (max-height: 500px) 220px, 480px',
 };
 
-const BEFORE_IMAGE_SIZES = {
-  stack: '(max-width: 399px) calc(100vw - 112px), 264px',
-  modal: '(max-width: 639px) calc(100vw - 96px), (max-height: 500px) 200px, 440px',
-};
-
+// Crisp bright Polaroid photo paper (#fdfcf9) so prints pop cleanly against the dark navy table
 const PAPER_SURFACE_STYLE = {
   backgroundColor: '#fdfcf9',
   backgroundImage:
-    'linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(250,246,238,0.88) 55%, rgba(242,235,224,0.92) 100%)',
+    'linear-gradient(155deg, rgba(255,255,255,0.98) 0%, rgba(253,252,249,0.96) 60%, rgba(248,245,239,0.98) 100%)',
 };
 
 const BACK_CARDSTOCK_STYLE = {
-  backgroundColor: '#f8f3ea',
+  backgroundColor: '#faf7f1',
   backgroundImage:
-    'radial-gradient(circle at 18% 12%, rgba(255,255,255,0.75) 0%, transparent 55%), linear-gradient(165deg, #fbf8f2 0%, #f1e8da 100%)',
+    'radial-gradient(circle at 18% 12%, rgba(255,255,255,0.85) 0%, transparent 55%), linear-gradient(165deg, #fdfcf9 0%, #f5efe5 100%)',
 };
 
-const RULED_LINES_STYLE = {
-  backgroundImage:
-    'repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(8, 47, 73, 0.1) 27px, rgba(8, 47, 73, 0.1) 28px)',
-};
+// Faint repeating diagonal "DAZZLE DIVAS · EST. 2018" watermark in slate-900 at 5% opacity
+const WATERMARK_SVG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='110' viewBox='0 0 220 110'%3E%3Cg transform='rotate(-22 110 55)'%3E%3Ctext x='10' y='52' font-family='ui-sans-serif, system-ui, sans-serif' font-size='10' font-weight='700' letter-spacing='2.2' fill='rgba(15,23,42,0.05)'%3EDAZZLE DIVAS %C2%B7 EST. 2018%3C/text%3E%3C/g%3E%3C/svg%3E")`;
 
-function getPopulatedNotes(note) {
+const DEFAULT_CHECKLIST = [
+  'Surfaces dusted & sanitized',
+  'Glass & mirrors wiped streak-free',
+  'Linens & towels neatly staged',
+  'Floors vacuumed & checked',
+];
+
+function getOptionalMetaNotes(note) {
   if (!note) return [];
   const entries = [];
-  if (note.room) {
-    entries.push({ key: 'room', label: 'Room', value: note.room, Icon: Home });
-  }
   if (note.city) {
     entries.push({ key: 'city', label: 'City', value: note.city, Icon: MapPin });
   }
@@ -51,8 +51,9 @@ function getPopulatedNotes(note) {
 }
 
 /**
- * Front face of a tactile Polaroid print ("after" photo + handwritten caption).
- * Uses a fixed two-line caption block so card height never shifts when captions wrap.
+ * Front face of a tactile Polaroid print ("after" photo + cleaner's handwritten caption).
+ * Uses a fixed two-line caption block so card height never shifts when captions wrap,
+ * with deterministic per-print handwriting tilt (±1.5deg) and size variation (±2px).
  */
 export function PolaroidFront({
   item,
@@ -62,13 +63,17 @@ export function PolaroidFront({
 }) {
   const isModal = variant === 'modal';
   const hasBefore = Boolean(item.before && item.before.src);
+  const { captionRotation, captionSizeDelta } = getPolaroidScatter(item.id);
+
+  const baseSizePx = isModal ? 28 : 21;
+  const computedFontSize = `${baseSizePx + captionSizeDelta}px`;
 
   return (
     <div
       style={PAPER_SURFACE_STYLE}
       className={[
-        'relative w-full select-none overflow-hidden rounded-[3px] border border-[#e3d9c8] text-left',
-        'shadow-[inset_0_1px_0_rgba(255,255,255,0.96),inset_0_-1px_0_rgba(120,103,84,0.14)]',
+        'relative w-full select-none overflow-hidden rounded-[3px] border border-[#eae5dc] text-left',
+        'shadow-[inset_0_1px_0_rgba(255,255,255,0.98),inset_0_-1px_0_rgba(100,90,76,0.12)]',
         isModal
           ? 'p-3 pb-3.5 sm:p-4 sm:pb-5 [@media(max-height:500px)]:p-2 [@media(max-height:500px)]:pb-2.5'
           : 'p-2.5 pb-3 lg:p-3 lg:pb-3.5',
@@ -78,11 +83,11 @@ export function PolaroidFront({
       {/* Subtle photographic paper sheen */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[3px] bg-[radial-gradient(circle_at_15%_10%,rgba(255,255,255,0.48),transparent_52%)]"
+        className="pointer-events-none absolute inset-0 rounded-[3px] bg-[radial-gradient(circle_at_15%_10%,rgba(255,255,255,0.5),transparent_52%)]"
       />
 
       {/* Recessed instant-film photo window */}
-      <div className="relative aspect-square w-full overflow-hidden rounded-[2px] bg-[#e9e1d5] shadow-[inset_0_1px_4px_rgba(8,47,73,0.18)] ring-1 ring-black/10">
+      <div className="relative aspect-square w-full overflow-hidden rounded-[2px] bg-[#e6dfd4] shadow-[inset_0_1px_4px_rgba(8,47,73,0.18)] ring-1 ring-black/10">
         <Image
           src={item.after.src}
           alt={item.after.alt}
@@ -90,7 +95,8 @@ export function PolaroidFront({
           loading="lazy"
           draggable={false}
           sizes={IMAGE_SIZES[variant] || IMAGE_SIZES.table}
-          className="object-cover object-center"
+          style={{ objectPosition: item.after.objectPosition || '50% 50%' }}
+          className="object-cover"
         />
 
         {/* Subtle photographic gloss */}
@@ -100,23 +106,26 @@ export function PolaroidFront({
         />
       </div>
 
-      {/* Fixed two-line handwritten caption chin (prevents layout jump across 1-line/2-line captions) */}
+      {/* Fixed two-line handwritten caption chin (prevents vertical shift across 1-line/2-line captions) */}
       <div
         className={[
           'relative flex items-start justify-between gap-2',
           isModal
-            ? 'mt-3 h-[56px] px-1 sm:mt-4 sm:h-[62px] [@media(max-height:500px)]:mt-1.5 [@media(max-height:500px)]:h-[44px]'
-            : 'mt-2.5 h-[48px] px-0.5',
+            ? 'mt-3 h-[58px] px-1 sm:mt-4 sm:h-[64px] [@media(max-height:500px)]:mt-1.5 [@media(max-height:500px)]:h-[44px]'
+            : 'mt-2.5 h-[50px] px-0.5',
         ].join(' ')}
       >
         <p
           id={captionId}
+          data-polaroid-caption="true"
+          style={{
+            transform: `rotate(${captionRotation}deg)`,
+            fontSize: computedFontSize,
+          }}
           className={[
             polaroidHandwriting.className,
-            'line-clamp-2 pr-1.5 font-semibold leading-[1.12] text-diva-navy-950',
-            isModal
-              ? 'text-2xl sm:text-[30px] [@media(max-height:500px)]:text-lg'
-              : 'text-[20px] lg:text-[22px]',
+            'line-clamp-2 origin-left pr-1.5 font-semibold leading-[1.12] text-diva-navy-950',
+            isModal ? '[@media(max-height:500px)]:!text-lg' : '',
           ].join(' ')}
         >
           {item.caption}
@@ -138,7 +147,7 @@ export function PolaroidFront({
       {hasBefore && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-0 h-4 w-4 bg-[linear-gradient(135deg,#ebe1d1_50%,#d9ccb8_50%)] shadow-[-1px_-1px_2px_rgba(8,47,73,0.12)]"
+          className="pointer-events-none absolute bottom-0 right-0 h-4 w-4 bg-[linear-gradient(135deg,#ede6da_50%,#dad0c0_50%)] shadow-[-1px_-1px_2px_rgba(8,47,73,0.14)]"
         />
       )}
     </div>
@@ -146,161 +155,194 @@ export function PolaroidFront({
 }
 
 /**
- * Back face of a Polaroid print ("before" photo in object-contain when available +
- * verified handwritten job note fields only — never recycling alt text or inventing facts).
+ * Back face of a Polaroid print:
+ * - Paired prints: registered square object-cover "before" comparison matching front framing.
+ * - Single prints: tactile "Turnover checklist" card with room-appropriate standard tasks,
+ *   rotated GUEST-READY rubber stamp, and faint diagonal DAZZLE DIVAS · EST. 2018 watermark.
  */
 export function PolaroidBack({ item, variant = 'modal', className = '' }) {
   const isModal = variant === 'modal';
   const hasBefore = Boolean(item.before && item.before.src);
-  const notes = getPopulatedNotes(item.note);
+  const optionalNotes = getOptionalMetaNotes(item.note);
+  const checklist =
+    Array.isArray(item.checklist) && item.checklist.length > 0
+      ? item.checklist
+      : DEFAULT_CHECKLIST;
 
+  if (hasBefore) {
+    // Registered square comparison matching PolaroidFront's exact padding & aperture
+    return (
+      <div
+        style={PAPER_SURFACE_STYLE}
+        className={[
+          'relative flex h-full w-full select-none flex-col justify-between overflow-hidden rounded-[3px] border border-[#eae5dc] text-left',
+          'shadow-[inset_0_1px_0_rgba(255,255,255,0.98),inset_0_-1px_0_rgba(100,90,76,0.12)]',
+          isModal
+            ? 'p-3 pb-3.5 sm:p-4 sm:pb-5 [@media(max-height:500px)]:p-2 [@media(max-height:500px)]:pb-2.5'
+            : 'p-2.5 pb-3 lg:p-3 lg:pb-3.5',
+          className,
+        ].join(' ')}
+      >
+        {/* Registered square "Before" photo window (identical aspect & framing to front "After") */}
+        <div className="relative aspect-square w-full overflow-hidden rounded-[2px] bg-[#e6dfd4] shadow-[inset_0_1px_4px_rgba(8,47,73,0.18)] ring-1 ring-black/10">
+          <Image
+            src={item.before.src}
+            alt={item.before.alt}
+            fill
+            loading="lazy"
+            draggable={false}
+            sizes={IMAGE_SIZES[variant] || IMAGE_SIZES.modal}
+            style={{ objectPosition: item.before.objectPosition || '50% 50%' }}
+            className="object-cover"
+          />
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-slate-900/90 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
+            Before
+          </span>
+        </div>
+
+        {/* Registered bottom chin matching front chin height */}
+        <div
+          className={[
+            'relative flex items-center justify-between gap-2',
+            isModal
+              ? 'mt-3 h-[58px] px-1 sm:mt-4 sm:h-[64px] [@media(max-height:500px)]:mt-1.5 [@media(max-height:500px)]:h-[44px]'
+              : 'mt-2.5 h-[50px] px-0.5',
+          ].join(' ')}
+        >
+          <div className="min-w-0">
+            <p
+              className={[
+                polaroidHandwriting.className,
+                'truncate pr-1.5 font-semibold leading-tight text-diva-navy-950',
+                isModal
+                  ? 'text-2xl sm:text-[26px] [@media(max-height:500px)]:text-base'
+                  : 'text-xl',
+              ].join(' ')}
+            >
+              Before &mdash; {item.note?.room || item.caption}
+            </p>
+            {optionalNotes.length > 0 && (
+              <dl className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5">
+                {optionalNotes.map(({ key, label, value, Icon }) => (
+                  <div key={key} className="inline-flex items-center gap-1">
+                    <Icon className="h-3 w-3 text-diva-pink-700" aria-hidden="true" />
+                    <dt className="sr-only">{label}</dt>
+                    <dd className="text-xs font-medium text-[#2c4459]">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="inline-flex shrink-0 items-center gap-1 self-end pb-0.5 text-[11px] font-semibold text-diva-pink-700"
+          >
+            <RotateCw className="h-3 w-3" />
+            <span>after</span>
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  // No-before back: standard room-type Turnover checklist card with watermark & GUEST-READY stamp
   return (
     <div
       style={BACK_CARDSTOCK_STYLE}
       className={[
-        'relative flex h-full w-full select-none flex-col justify-between overflow-hidden rounded-[3px] border border-[#ddd1be] text-left',
-        'shadow-[inset_0_1px_0_rgba(255,255,255,0.88),inset_0_-1px_0_rgba(120,103,84,0.15)]',
+        'relative flex h-full w-full select-none flex-col justify-between overflow-hidden rounded-[3px] border border-[#e3dbce] text-left',
+        'shadow-[inset_0_1px_0_rgba(255,255,255,0.92),inset_0_-1px_0_rgba(120,103,84,0.14)]',
         isModal
-          ? 'p-3.5 sm:p-5 [@media(max-height:500px)]:p-2.5'
+          ? 'p-4 sm:p-5 [@media(max-height:500px)]:p-2.5'
           : 'p-3.5',
         className,
       ].join(' ')}
     >
-      {/* Top cardstock studio stamp */}
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-diva-navy-950/15 pb-2">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2c4459]">
-          Dazzle Divas &middot; Est. 2018
+      {/* Faint repeating diagonal studio watermark in slate-900/5 */}
+      <span
+        aria-hidden="true"
+        style={{ backgroundImage: WATERMARK_SVG }}
+        className="pointer-events-none absolute inset-0"
+      />
+
+      {/* Top checklist header */}
+      <div className="relative z-10 flex shrink-0 items-center justify-between gap-2 border-b border-slate-900/15 pb-2 [@media(max-height:500px)]:pb-1">
+        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2c4459]">
+          Turnover checklist
         </span>
-        <span
-          className={[
-            'rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider',
-            hasBefore
-              ? 'bg-diva-navy-950 text-white'
-              : 'bg-diva-pink-100 text-diva-pink-800',
-          ].join(' ')}
-        >
-          {hasBefore ? 'Before' : 'Job Note'}
-        </span>
+        {item.note?.room && (
+          <span className="rounded-full bg-slate-900/10 px-2.5 py-0.5 text-[11px] font-semibold text-slate-900">
+            {item.note.room}
+          </span>
+        )}
       </div>
 
-      {/* Main back content */}
-      {hasBefore ? (
-        <div className="my-2.5 flex min-h-0 flex-1 flex-col justify-between gap-2.5 [@media(max-height:500px)]:my-1.5 [@media(max-height:500px)]:gap-1.5">
-          {/* Full photo stays readable (contain) over a soft blurred fill of itself, so
-              portrait before shots never sit between flat letterbox bars. */}
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-[2px] border-[3px] border-white bg-[#e7ded0] shadow-sm ring-1 ring-black/10">
-            <Image
-              src={item.before.src}
-              alt=""
-              aria-hidden="true"
-              fill
-              loading="lazy"
-              draggable={false}
-              sizes={BEFORE_IMAGE_SIZES[variant] || BEFORE_IMAGE_SIZES.modal}
-              className="scale-110 object-cover object-center opacity-70 blur-xl"
-            />
-            <Image
-              src={item.before.src}
-              alt={item.before.alt}
-              fill
-              loading="lazy"
-              draggable={false}
-              sizes={BEFORE_IMAGE_SIZES[variant] || BEFORE_IMAGE_SIZES.modal}
-              className="object-contain object-center"
-            />
-          </div>
+      {/* Checklist body */}
+      <div className="relative z-10 my-2.5 flex min-h-0 flex-1 flex-col justify-center [@media(max-height:500px)]:my-1">
+        {optionalNotes.length > 0 && (
+          <dl className="mb-2 flex flex-wrap gap-x-4 gap-y-1">
+            {optionalNotes.map(({ key, label, value, Icon }) => (
+              <div key={key} className="inline-flex items-center gap-1.5">
+                <Icon className="h-3.5 w-3.5 text-diva-pink-700" aria-hidden="true" />
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#2c4459]">
+                  {label}:
+                </dt>
+                <dd
+                  className={[
+                    polaroidHandwriting.className,
+                    'text-lg font-semibold text-diva-navy-950',
+                  ].join(' ')}
+                >
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
-          {/* Handwritten job note fields below before snapshot */}
-          <div
-            style={RULED_LINES_STYLE}
-            className="shrink-0 rounded-[2px] px-1.5 py-1"
-          >
-            <p
-              className={[
-                polaroidHandwriting.className,
-                'pr-1.5 font-semibold leading-tight text-diva-navy-950',
-                isModal
-                  ? 'text-2xl sm:text-[28px] [@media(max-height:500px)]:text-lg'
-                  : 'text-xl',
-              ].join(' ')}
+        <ul className="space-y-2 sm:space-y-2.5 [@media(max-height:500px)]:space-y-0.5">
+          {checklist.map((task) => (
+            <li
+              key={task}
+              className="flex items-start gap-2 border-b border-slate-900/10 pb-1.5 last:border-b-0 [@media(max-height:500px)]:pb-0.5"
             >
-              {item.caption}
-            </p>
-            {notes.length > 0 && (
-              <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                {notes.map(({ key, label, value, Icon }) => (
-                  <div key={key} className="inline-flex items-center gap-1.5">
-                    <Icon
-                      className="h-3.5 w-3.5 shrink-0 text-diva-pink-700"
-                      aria-hidden="true"
-                    />
-                    <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#2c4459]">
-                      {label}:
-                    </dt>
-                    <dd
-                      className={[
-                        polaroidHandwriting.className,
-                        'pr-1 text-lg font-semibold leading-tight text-diva-navy-950',
-                      ].join(' ')}
-                    >
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </div>
-        </div>
-      ) : (
-        <div className="my-3 flex min-h-0 flex-1 flex-col justify-center">
-          <div
-            style={RULED_LINES_STYLE}
-            className="flex flex-1 flex-col justify-center rounded-[2px] px-2.5 py-3"
-          >
-            <p
-              className={[
-                polaroidHandwriting.className,
-                'pr-1.5 font-bold leading-tight text-diva-navy-950',
-                isModal
-                  ? 'text-3xl sm:text-[36px] [@media(max-height:500px)]:text-xl'
-                  : 'text-2xl',
-              ].join(' ')}
-            >
-              {item.caption}
-            </p>
+              <Check
+                className="mt-1 h-4 w-4 shrink-0 text-diva-pink-700 [@media(max-height:500px)]:mt-0.5 [@media(max-height:500px)]:h-3 [@media(max-height:500px)]:w-3"
+                strokeWidth={2.75}
+                aria-hidden="true"
+              />
+              <span
+                className={[
+                  polaroidHandwriting.className,
+                  'pr-1 font-semibold leading-[1.15] text-diva-navy-950',
+                  isModal
+                    ? 'text-[22px] sm:text-[25px] [@media(max-height:500px)]:text-[15px]'
+                    : 'text-[20px]',
+                ].join(' ')}
+              >
+                {task}
+              </span>
+            </li>
+          ))}
+        </ul>
 
-            {notes.length > 0 && (
-              <dl className="mt-4 space-y-2.5 [@media(max-height:500px)]:mt-2 [@media(max-height:500px)]:space-y-1">
-                {notes.map(({ key, label, value, Icon }) => (
-                  <div key={key} className="flex items-baseline gap-2">
-                    <Icon
-                      className="h-4 w-4 shrink-0 self-center text-diva-pink-700"
-                      aria-hidden="true"
-                    />
-                    <dt className="text-xs font-semibold uppercase tracking-wider text-[#2c4459]">
-                      {label}:
-                    </dt>
-                    <dd
-                      className={[
-                        polaroidHandwriting.className,
-                        isModal
-                          ? 'text-2xl sm:text-[28px] [@media(max-height:500px)]:text-lg'
-                          : 'text-xl',
-                        'pr-1 font-semibold leading-tight text-diva-navy-950',
-                      ].join(' ')}
-                    >
-                      {value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </div>
+        {/* Tilted -8deg GUEST-READY rubber stamp (diva-pink-700 at 85% opacity) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-2 flex justify-end pr-1 [@media(max-height:500px)]:hidden"
+        >
+          <span
+            style={{ transform: 'rotate(-8deg) skewX(-2deg)' }}
+            className="inline-block rounded-[3px] border-2 border-diva-pink-700/85 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-diva-pink-700/85 shadow-[inset_0_0_0_1px_rgba(190,24,93,0.28)]"
+          >
+            Guest-Ready
+          </span>
         </div>
-      )}
+      </div>
 
       {/* Bottom studio footer */}
-      <div className="flex shrink-0 items-center justify-between border-t border-diva-navy-950/15 pt-2 text-xs text-[#2c4459]">
+      <div className="relative z-10 flex shrink-0 items-center justify-between border-t border-slate-900/15 pt-2 text-xs text-[#2c4459] [@media(max-height:500px)]:pt-1">
         <span className="inline-flex items-center gap-1.5 font-medium">
           <Sparkles
             className="h-3.5 w-3.5 text-diva-pink-700"
@@ -321,9 +363,8 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
 }
 
 /**
- * Interactive 3D-flippable Polaroid card.
- * Uses a tactile 3D Y-axis flip by default and falls back to a smooth opacity
- * crossfade when `reducedMotion` is enabled.
+ * Interactive 3D-flippable Polaroid card with mid-flip lift (scale 1.035 + deeper shadow).
+ * Falls back to a smooth opacity crossfade when `reducedMotion` is enabled.
  */
 export default function Polaroid({
   item,
@@ -333,6 +374,35 @@ export default function Polaroid({
   captionId,
   className = '',
 }) {
+  const prevFlippedRef = useRef(isFlipped);
+  const liftProgress = useMotionValue(0);
+  const liftScale = useTransform(liftProgress, [0, 1], [1, 1.035]);
+  const liftY = useTransform(liftProgress, [0, 1], [0, -10]);
+  const liftShadow = useTransform(
+    liftProgress,
+    [0, 1],
+    [
+      '0 28px 64px -16px rgba(2, 6, 23, 0.55), 0 12px 24px -10px rgba(2, 6, 23, 0.35)',
+      '0 48px 98px -12px rgba(2, 6, 23, 0.78), 0 22px 40px -10px rgba(2, 6, 23, 0.5)',
+    ]
+  );
+
+  // Mid-flip lift impulse whenever the card flips (skipped on mount and under reduced motion)
+  useEffect(() => {
+    if (prevFlippedRef.current === isFlipped) return;
+    prevFlippedRef.current = isFlipped;
+    if (reducedMotion) {
+      liftProgress.set(0);
+      return;
+    }
+    const controls = animate(liftProgress, [0, 1, 0], {
+      duration: 0.48,
+      times: [0, 0.45, 1],
+      ease: 'easeInOut',
+    });
+    return () => controls.stop();
+  }, [isFlipped, reducedMotion, liftProgress]);
+
   if (reducedMotion) {
     return (
       <div className={['relative w-full', className].join(' ')}>
@@ -372,43 +442,52 @@ export default function Polaroid({
       className={['relative w-full', className].join(' ')}
     >
       <motion.div
-        animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{
-          type: 'spring',
-          stiffness: 210,
-          damping: 24,
-          mass: 0.9,
+        style={{
+          scale: liftScale,
+          y: liftY,
+          boxShadow: variant === 'modal' ? liftShadow : undefined,
         }}
-        style={{ transformStyle: 'preserve-3d' }}
-        className="relative w-full"
+        className="w-full rounded-[3px]"
       >
-        {/* Front Face */}
-        <div
-          style={{
-            backfaceVisibility: 'hidden',
-            WebkitBackfaceVisibility: 'hidden',
+        <motion.div
+          animate={{ rotateY: isFlipped ? 180 : 0 }}
+          transition={{
+            type: 'spring',
+            stiffness: 210,
+            damping: 24,
+            mass: 0.9,
           }}
-          aria-hidden={isFlipped}
+          style={{ transformStyle: 'preserve-3d' }}
+          className="relative w-full"
         >
-          <PolaroidFront
-            item={item}
-            variant={variant}
-            captionId={captionId}
-          />
-        </div>
+          {/* Front Face */}
+          <div
+            style={{
+              backfaceVisibility: 'hidden',
+              WebkitBackfaceVisibility: 'hidden',
+            }}
+            aria-hidden={isFlipped}
+          >
+            <PolaroidFront
+              item={item}
+              variant={variant}
+              captionId={captionId}
+            />
+          </div>
 
-        {/* Back Face */}
-        <div
-          style={{
-            backfaceVisibility: 'hidden',
-            WebkitBackfaceVisibility: 'hidden',
-            transform: 'rotateY(180deg)',
-          }}
-          aria-hidden={!isFlipped}
-          className="absolute inset-0"
-        >
-          <PolaroidBack item={item} variant={variant} />
-        </div>
+          {/* Back Face */}
+          <div
+            style={{
+              backfaceVisibility: 'hidden',
+              WebkitBackfaceVisibility: 'hidden',
+              transform: 'rotateY(180deg)',
+            }}
+            aria-hidden={!isFlipped}
+            className="absolute inset-0"
+          >
+            <PolaroidBack item={item} variant={variant} />
+          </div>
+        </motion.div>
       </motion.div>
     </div>
   );

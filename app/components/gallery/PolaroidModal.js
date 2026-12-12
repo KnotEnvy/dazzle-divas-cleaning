@@ -24,6 +24,7 @@ export default function PolaroidModal({
   item,
   index,
   total,
+  modalRotation = 1.25,
   isFlipped,
   reducedMotion,
   announcement,
@@ -126,16 +127,18 @@ export default function PolaroidModal({
   const flipActionLabel = isFlipped
     ? 'Show After Photo'
     : hasBefore
-      ? 'Flip for Before & Note'
-      : 'Flip for Job Note';
+      ? 'Flip for Before'
+      : 'Flip for Checklist';
 
   const cardStatusText = isFlipped
     ? hasBefore
-      ? 'Showing before photo and job note on the back. Activate or press F to flip to the after photo.'
-      : 'Showing job note on the back. Activate or press F to flip to the after photo.'
+      ? 'Showing before photo on the back. Activate or press F to flip to the after photo.'
+      : 'Showing turnover checklist on the back. Activate or press F to flip to the after photo.'
     : hasBefore
-      ? 'Showing after photo. Activate or press F to flip for the before photo and job note.'
-      : 'Showing after photo. Activate or press F to flip for the job note.';
+      ? 'Showing after photo. Activate or press F to flip for the before photo.'
+      : 'Showing after photo. Activate or press F to flip for the turnover checklist.';
+
+  const heldTilt = reducedMotion ? 0 : modalRotation;
 
   return (
     <div
@@ -178,11 +181,11 @@ export default function PolaroidModal({
             {announcement}
           </div>
 
-          {/* Portrait / Desktop top bar (hidden in compact landscape rail where controls sit on the right) */}
+          {/* Portrait / Desktop top bar (borderless counter pill + Put back down) */}
           <div className="mb-3 flex w-full max-w-[min(86vw,520px,calc(74dvh-84px))] items-center justify-between gap-3 [@media(max-height:500px)]:hidden">
             <span
               data-testid="polaroid-modal-counter"
-              className="inline-flex items-center rounded-full border border-white/25 bg-[#082f49] px-3.5 py-1.5 text-xs font-semibold tracking-wider text-white shadow-sm"
+              className="inline-flex items-center rounded-full bg-[#082f49]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-white"
             >
               {index + 1} / {total}
             </span>
@@ -190,21 +193,21 @@ export default function PolaroidModal({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-diva-navy-950 shadow-lg transition-colors hover:bg-[#faf6ef] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-diva-navy-950 shadow-lg transition-colors hover:bg-[#faf6ef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#041827]"
             >
               <span>Put back down</span>
               <X className="h-4 w-4 text-diva-pink-700" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Center stage: flanking arrows (desktop tall) + lifted Polaroid (70-80vh on desktop) */}
+          {/* Center stage: flanking arrows (desktop tall) + lifted Polaroid held at ~1-1.5deg tilt */}
           <div className="relative flex w-full items-center justify-center gap-4 [@media(max-height:500px)]:w-auto">
             {total > 1 && (
               <button
                 type="button"
                 onClick={onPrev}
                 aria-label="Previous photo"
-                className="hidden min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-full bg-white text-diva-navy-950 shadow-xl transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400 sm:inline-flex [@media(max-height:500px)]:hidden"
+                className="hidden min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-full bg-white text-diva-navy-950 shadow-xl transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#041827] sm:inline-flex [@media(max-height:500px)]:hidden"
               >
                 <ChevronLeft className="h-6 w-6" aria-hidden="true" />
               </button>
@@ -219,19 +222,20 @@ export default function PolaroidModal({
                 aria-pressed={isFlipped}
                 aria-describedby={cardDescId}
                 data-testid="polaroid-modal-card-button"
-                className="group block w-full cursor-pointer rounded-[5px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-4 focus-visible:ring-offset-[#041827]"
+                data-held-tilt={heldTilt}
+                className="group block w-full cursor-pointer rounded-[5px] text-left focus-visible:outline-none"
               >
                 <motion.div
                   key={item.id}
                   layoutId={reducedMotion ? undefined : `polaroid-frame-${item.id}`}
                   initial={reducedMotion ? { opacity: 0 } : false}
-                  animate={{ opacity: 1, rotate: 0 }}
+                  animate={{ opacity: 1, rotate: heldTilt }}
                   transition={
                     reducedMotion
                       ? { duration: 0.16, ease: 'easeOut' }
                       : { type: 'spring', stiffness: 250, damping: 26, mass: 0.9 }
                   }
-                  className="w-full rounded-[4px] shadow-[0_36px_80px_-14px_rgba(0,0,0,0.65),0_16px_32px_-10px_rgba(0,0,0,0.45)]"
+                  className="w-full rounded-[4px] group-focus-visible:ring-2 group-focus-visible:ring-white/80 group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-slate-950"
                 >
                   <Polaroid
                     item={item}
@@ -249,7 +253,7 @@ export default function PolaroidModal({
                 type="button"
                 onClick={onNext}
                 aria-label="Next photo"
-                className="hidden min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-full bg-white text-diva-navy-950 shadow-xl transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400 sm:inline-flex [@media(max-height:500px)]:hidden"
+                className="hidden min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-full bg-white text-diva-navy-950 shadow-xl transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#041827] sm:inline-flex [@media(max-height:500px)]:hidden"
               >
                 <ChevronRight className="h-6 w-6" aria-hidden="true" />
               </button>
@@ -257,14 +261,14 @@ export default function PolaroidModal({
           </div>
 
           {/* Portrait / Desktop bottom bar */}
-          <div className="mt-4 flex w-full max-w-[min(86vw,520px,calc(74dvh-84px))] flex-col items-center gap-3 [@media(max-height:500px)]:hidden">
+          <div className="mt-4 flex w-full max-w-[min(86vw,520px,calc(74dvh-84px))] flex-col items-center gap-2.5 [@media(max-height:500px)]:hidden">
             <div className="flex w-full items-center justify-center gap-2.5">
               {total > 1 && (
                 <button
                   type="button"
                   onClick={onPrev}
                   aria-label="Previous photo"
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-white text-diva-navy-950 shadow-lg transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400 sm:hidden"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-white text-diva-navy-950 shadow-lg transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:hidden"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -274,7 +278,7 @@ export default function PolaroidModal({
                 type="button"
                 onClick={onToggleFlip}
                 aria-pressed={isFlipped}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-diva-pink-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-300 sm:flex-initial sm:px-6"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-diva-pink-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#041827] sm:flex-initial sm:px-6"
               >
                 <RotateCw className="h-4 w-4" aria-hidden="true" />
                 <span>{flipActionLabel}</span>
@@ -285,43 +289,30 @@ export default function PolaroidModal({
                   type="button"
                   onClick={onNext}
                   aria-label="Next photo"
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-white text-diva-navy-950 shadow-lg transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400 sm:hidden"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-white text-diva-navy-950 shadow-lg transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:hidden"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
               )}
             </div>
 
-            <p className="hidden rounded-full border border-white/15 bg-[#082f49] px-3.5 py-1.5 text-xs font-medium tracking-wide text-white sm:block">
-              <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-sans text-[11px] font-semibold text-white">
-                F
-              </kbd>{' '}
-              flip &nbsp;&middot;&nbsp;{' '}
-              <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-sans text-[11px] font-semibold text-white">
-                &larr;
-              </kbd>{' '}
-              <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-sans text-[11px] font-semibold text-white">
-                &rarr;
-              </kbd>{' '}
-              browse &nbsp;&middot;&nbsp;{' '}
-              <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-sans text-[11px] font-semibold text-white">
-                Esc
-              </kbd>{' '}
-              put down
+            {/* Plain subtle keyboard legend (no pill) */}
+            <p className="hidden text-[11px] font-medium tracking-wide text-white/60 sm:block">
+              F flip &nbsp;&middot;&nbsp; &larr; &rarr; browse &nbsp;&middot;&nbsp; Esc put down
             </p>
           </div>
 
           {/* Compact landscape phone control rail (height <= 500px: 812x375, 568x320) */}
           <div className="hidden w-[220px] shrink-0 flex-col items-stretch gap-3 [@media(max-height:500px)]:flex">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center rounded-full border border-white/25 bg-[#082f49] px-3 py-1 text-xs font-semibold text-white">
+              <span className="inline-flex items-center rounded-full bg-[#082f49]/90 px-3 py-1 text-xs font-semibold text-white">
                 {index + 1} / {total}
               </span>
 
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-diva-navy-950 shadow-lg transition-colors hover:bg-[#faf6ef] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-diva-navy-950 shadow-lg transition-colors hover:bg-[#faf6ef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
               >
                 <span>Put down</span>
                 <X className="h-4 w-4 text-diva-pink-700" aria-hidden="true" />
@@ -332,7 +323,7 @@ export default function PolaroidModal({
               type="button"
               onClick={onToggleFlip}
               aria-pressed={isFlipped}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-diva-pink-600 px-4 py-2 text-xs font-semibold text-white shadow-lg transition-colors hover:bg-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-300"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-diva-pink-600 px-4 py-2 text-xs font-semibold text-white shadow-lg transition-colors hover:bg-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             >
               <RotateCw className="h-4 w-4" aria-hidden="true" />
               <span>{flipActionLabel}</span>
@@ -344,7 +335,7 @@ export default function PolaroidModal({
                   type="button"
                   onClick={onPrev}
                   aria-label="Previous photo"
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-full bg-white px-3 text-xs font-semibold text-diva-navy-950 shadow-lg transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-full bg-white px-3 text-xs font-semibold text-diva-navy-950 shadow-lg transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   <span>Previous</span>
@@ -353,7 +344,7 @@ export default function PolaroidModal({
                   type="button"
                   onClick={onNext}
                   aria-label="Next photo"
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-full bg-white px-3 text-xs font-semibold text-diva-navy-950 shadow-lg transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-full bg-white px-3 text-xs font-semibold text-diva-navy-950 shadow-lg transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />

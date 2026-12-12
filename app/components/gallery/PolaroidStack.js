@@ -10,7 +10,6 @@ import {
 } from 'framer-motion';
 import { ChevronLeft, ChevronRight, RotateCw } from 'lucide-react';
 import Polaroid, { PolaroidFront } from './Polaroid';
-import { getPolaroidScatter } from './scatter';
 
 const SWIPE_DISTANCE_THRESHOLD = 55;
 const SWIPE_VELOCITY_THRESHOLD = 360;
@@ -51,12 +50,13 @@ const cardMotionVariants = {
 };
 
 /**
- * Mobile (<768px) swipeable Polaroid stack with tap-to-flip in place.
+ * Mobile (<768px) frameless fanned Polaroid stack with swipe/flick & tap-to-flip.
  *
+ * - Sits directly on the light section background (no outer card frame).
+ * - Two prints behind fan out at ±4deg with an 8px horizontal offset so it reads clearly as a stack.
  * - Outer card button stays mounted across navigation so focus never falls to BODY.
- * - Uses AnimatePresence `custom` so exit animation always matches swipe/button direction.
- * - Short/cancelled drags snap back smoothly without advancing.
- * - Under prefers-reduced-motion, swipe gestures remain active and trigger a crossfade.
+ * - Uses AnimatePresence `custom` so exit direction always matches swipe/button direction.
+ * - Short/cancelled drags snap back smoothly; reduced-motion keeps swipe active with crossfade.
  */
 export default function PolaroidStack({
   items,
@@ -80,13 +80,6 @@ export default function PolaroidStack({
   const currentItem = items[currentIndex];
   const nextItem = total > 1 ? items[(currentIndex + 1) % total] : null;
   const thirdItem = total > 2 ? items[(currentIndex + 2) % total] : null;
-
-  const nextScatter = nextItem
-    ? getPolaroidScatter(nextItem.id, (currentIndex + 1) % total)
-    : null;
-  const thirdScatter = thirdItem
-    ? getPolaroidScatter(thirdItem.id, (currentIndex + 2) % total)
-    : null;
 
   const goNext = () => {
     setExitDirection(-1);
@@ -117,8 +110,8 @@ export default function PolaroidStack({
       onAnnounce?.(
         next
           ? hasBefore
-            ? `Flipped ${currentItem.caption} to before photo and job note.`
-            : `Flipped ${currentItem.caption} to job note.`
+            ? `Flipped ${currentItem.caption} to before photo.`
+            : `Flipped ${currentItem.caption} to turnover checklist.`
           : `Flipped ${currentItem.caption} to after photo.`
       );
       return next;
@@ -151,7 +144,6 @@ export default function PolaroidStack({
     ) {
       goPrev();
     } else if (!reducedMotion) {
-      // Short or cancelled drag snaps smoothly back to origin without advancing
       animate(dragX, 0, { type: 'spring', stiffness: 420, damping: 32 });
     }
 
@@ -189,17 +181,17 @@ export default function PolaroidStack({
   const flipButtonLabel = isFlipped ? 'Show After' : 'Flip Print';
   const cardDescription = isFlipped
     ? hasBefore
-      ? `Photo ${currentIndex + 1} of ${total}. Showing before photo and job note. Tap or press Enter to flip back to after photo.`
-      : `Photo ${currentIndex + 1} of ${total}. Showing job note. Tap or press Enter to flip back to after photo.`
+      ? `Photo ${currentIndex + 1} of ${total}. Showing before photo. Tap or press Enter to flip back to after photo.`
+      : `Photo ${currentIndex + 1} of ${total}. Showing turnover checklist. Tap or press Enter to flip back to after photo.`
     : hasBefore
       ? `Photo ${currentIndex + 1} of ${total}. Includes before photo. Swipe to browse or tap to flip.`
-      : `Photo ${currentIndex + 1} of ${total}. Swipe to browse or tap to flip for job note.`;
+      : `Photo ${currentIndex + 1} of ${total}. Swipe to browse or tap to flip for turnover checklist.`;
 
   const customPayload = { dir: exitDirection, reducedMotion };
 
   return (
     <div
-      className="flex flex-col items-center"
+      className="flex flex-col items-center overflow-x-clip py-2"
       onKeyDown={handleKeyDown}
       data-testid="polaroid-mobile-stack"
       data-exit-dir={exitDirection}
@@ -208,29 +200,29 @@ export default function PolaroidStack({
         {cardDescription}
       </p>
 
-      {/* Physical deck stage */}
-      <div className="relative mx-auto w-full max-w-[308px] pb-6 pt-2">
-        {/* Third card peeking at the bottom of the stack */}
-        {thirdItem && thirdScatter && (
+      {/* Frameless fanned Polaroid stack stage */}
+      <div className="relative mx-auto w-full max-w-[306px] pb-7 pt-3">
+        {/* Third print fanned -4deg, -8px offset */}
+        {thirdItem && (
           <div
             aria-hidden="true"
             style={{
-              transform: `translate3d(${thirdScatter.stackOffsetX}px, 14px, 0) scale(0.92) rotate(${thirdScatter.stackRotation}deg)`,
+              transform: 'translate3d(-8px, 12px, 0) scale(0.95) rotate(-4deg)',
             }}
-            className="pointer-events-none absolute inset-x-0 top-2 opacity-80 shadow-[0_10px_24px_-8px_rgba(8,47,73,0.18)]"
+            className="pointer-events-none absolute inset-x-0 top-3 opacity-90 shadow-[0_10px_24px_-8px_rgba(15,23,42,0.18)]"
           >
             <PolaroidFront item={thirdItem} variant="stack" />
           </div>
         )}
 
-        {/* Second card peeking just behind the active card */}
-        {nextItem && nextScatter && (
+        {/* Second print fanned +4deg, +8px offset */}
+        {nextItem && (
           <div
             aria-hidden="true"
             style={{
-              transform: `translate3d(${nextScatter.stackOffsetX * -0.7}px, 7px, 0) scale(0.96) rotate(${nextScatter.stackRotation * -0.85}deg)`,
+              transform: 'translate3d(8px, 6px, 0) scale(0.98) rotate(4deg)',
             }}
-            className="pointer-events-none absolute inset-x-0 top-2 opacity-95 shadow-[0_14px_30px_-10px_rgba(8,47,73,0.22)]"
+            className="pointer-events-none absolute inset-x-0 top-3 opacity-95 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.22)]"
           >
             <PolaroidFront item={nextItem} variant="stack" />
           </div>
@@ -251,7 +243,7 @@ export default function PolaroidStack({
             aria-pressed={isFlipped}
             aria-describedby={cardDescId}
             data-testid="polaroid-stack-card-button"
-            className="relative block w-full rounded-[4px] text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#ede3d4]"
+            className="relative block w-full rounded-[4px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diva-navy-950 focus-visible:ring-offset-4 focus-visible:ring-offset-diva-sand-50"
           >
             <AnimatePresence
               mode="popLayout"
@@ -271,7 +263,7 @@ export default function PolaroidStack({
                     : { type: 'spring', stiffness: 300, damping: 28 }
                 }
                 data-exit-dir={exitDirection}
-                className="w-full rounded-[4px] shadow-[0_18px_38px_-12px_rgba(8,47,73,0.28),0_4px_12px_-4px_rgba(8,47,73,0.12)]"
+                className="w-full rounded-[4px] shadow-[0_18px_38px_-12px_rgba(15,23,42,0.26),0_4px_12px_-4px_rgba(15,23,42,0.12)]"
               >
                 <Polaroid
                   item={currentItem}
@@ -287,12 +279,12 @@ export default function PolaroidStack({
       </div>
 
       {/* Single compact control bar: Previous · Flip · Next (all >=44x44px) */}
-      <div className="mt-1 flex w-full max-w-[308px] items-center justify-between gap-2.5">
+      <div className="mt-1 flex w-full max-w-[306px] items-center justify-between gap-2.5">
         <button
           type="button"
           onClick={goPrev}
           aria-label="Previous photo"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[#d6c6b0] bg-white text-diva-navy-950 shadow-sm transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-slate-300 bg-white text-diva-navy-950 shadow-sm transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diva-navy-950 focus-visible:ring-offset-2"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -301,7 +293,7 @@ export default function PolaroidStack({
           type="button"
           onClick={toggleFlip}
           aria-pressed={isFlipped}
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-diva-pink-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-300"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-diva-pink-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diva-navy-950 focus-visible:ring-offset-2"
         >
           <RotateCw className="h-4 w-4" aria-hidden="true" />
           <span>{flipButtonLabel}</span>
@@ -311,7 +303,7 @@ export default function PolaroidStack({
           type="button"
           onClick={goNext}
           aria-label="Next photo"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[#d6c6b0] bg-white text-diva-navy-950 shadow-sm transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-slate-300 bg-white text-diva-navy-950 shadow-sm transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diva-navy-950 focus-visible:ring-offset-2"
         >
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
