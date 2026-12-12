@@ -2,35 +2,37 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Clock, MapPin, RotateCw, Sparkles, Home } from 'lucide-react';
+import { Clock, Home, MapPin, RotateCw, Sparkles } from 'lucide-react';
 import { polaroidHandwriting } from './fonts';
 
+// Sized to match actual rendered photo widths after page gutters, tabletop padding,
+// and Polaroid paper margins across 375px, 768px, 1024px, and 1366px+.
 const IMAGE_SIZES = {
-  table: '(max-width: 767px) 85vw, (max-width: 1023px) 32vw, 24vw',
-  stack: '(max-width: 767px) 86vw, 360px',
-  modal: '(max-width: 639px) 88vw, 440px',
+  table: '(max-width: 767px) 277px, (max-width: 1023px) 180px, (max-width: 1279px) 214px, 228px',
+  stack: '(max-width: 399px) calc(100vw - 98px), 284px',
+  modal: '(max-width: 639px) calc(100vw - 64px), (max-height: 500px) 220px, 480px',
 };
 
 const BEFORE_IMAGE_SIZES = {
-  stack: '(max-width: 767px) 78vw, 320px',
-  modal: '(max-width: 639px) 82vw, 390px',
+  stack: '(max-width: 399px) calc(100vw - 112px), 264px',
+  modal: '(max-width: 639px) calc(100vw - 96px), (max-height: 500px) 200px, 440px',
 };
 
 const PAPER_SURFACE_STYLE = {
   backgroundColor: '#fdfcf9',
   backgroundImage:
-    'linear-gradient(155deg, rgba(255,255,255,0.92) 0%, rgba(250,246,238,0.85) 55%, rgba(243,237,226,0.9) 100%)',
+    'linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(250,246,238,0.88) 55%, rgba(242,235,224,0.92) 100%)',
 };
 
 const BACK_CARDSTOCK_STYLE = {
   backgroundColor: '#f8f3ea',
   backgroundImage:
-    'radial-gradient(circle at 18% 12%, rgba(255,255,255,0.75) 0%, transparent 55%), linear-gradient(165deg, #fbf8f2 0%, #f3ebde 100%)',
+    'radial-gradient(circle at 18% 12%, rgba(255,255,255,0.75) 0%, transparent 55%), linear-gradient(165deg, #fbf8f2 0%, #f1e8da 100%)',
 };
 
 const RULED_LINES_STYLE = {
   backgroundImage:
-    'repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(8, 47, 73, 0.09) 27px, rgba(8, 47, 73, 0.09) 28px)',
+    'repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(8, 47, 73, 0.1) 27px, rgba(8, 47, 73, 0.1) 28px)',
 };
 
 function getPopulatedNotes(note) {
@@ -50,31 +52,33 @@ function getPopulatedNotes(note) {
 
 /**
  * Front face of a tactile Polaroid print ("after" photo + handwritten caption).
+ * Uses a fixed two-line caption block so card height never shifts when captions wrap.
  */
 export function PolaroidFront({
   item,
   variant = 'table',
-  showFlipCue = false,
+  captionId,
   className = '',
 }) {
   const isModal = variant === 'modal';
-  const isTable = variant === 'table';
   const hasBefore = Boolean(item.before && item.before.src);
 
   return (
     <div
       style={PAPER_SURFACE_STYLE}
       className={[
-        'relative w-full select-none rounded-[4px] border border-[#e5dccd] text-left',
-        'shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(120,103,84,0.12)]',
-        isModal ? 'p-3.5 pb-5 sm:p-4 sm:pb-6' : 'p-2.5 pb-4 sm:p-3 sm:pb-5',
+        'relative w-full select-none overflow-hidden rounded-[3px] border border-[#e3d9c8] text-left',
+        'shadow-[inset_0_1px_0_rgba(255,255,255,0.96),inset_0_-1px_0_rgba(120,103,84,0.14)]',
+        isModal
+          ? 'p-3 pb-3.5 sm:p-4 sm:pb-5 [@media(max-height:500px)]:p-2 [@media(max-height:500px)]:pb-2.5'
+          : 'p-2.5 pb-3 lg:p-3 lg:pb-3.5',
         className,
       ].join(' ')}
     >
-      {/* Subtle photographic paper corner sheen */}
+      {/* Subtle photographic paper sheen */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[4px] bg-[radial-gradient(circle_at_15%_10%,rgba(255,255,255,0.45),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 rounded-[3px] bg-[radial-gradient(circle_at_15%_10%,rgba(255,255,255,0.48),transparent_52%)]"
       />
 
       {/* Recessed instant-film photo window */}
@@ -89,69 +93,61 @@ export function PolaroidFront({
           className="object-cover object-center"
         />
 
-        {/* Subtle photographic gloss along top-left edge */}
+        {/* Subtle photographic gloss */}
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.14)_0%,transparent_38%,rgba(8,47,73,0.06)_100%)]"
         />
-
-        {/* Real before/after highlight badge */}
-        {hasBefore && (
-          <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-diva-pink-600 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white shadow-md">
-            <RotateCw className="h-3 w-3" aria-hidden="true" />
-            Before &amp; After
-          </span>
-        )}
-
-        {/* Crisp "After" corner pill in enlarged/stack inspect mode when pair exists */}
-        {!isTable && hasBefore && (
-          <span className="absolute bottom-2.5 left-2.5 rounded-full bg-diva-navy-950/85 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-[2px]">
-            After
-          </span>
-        )}
       </div>
 
-      {/* Handwritten caption chin */}
+      {/* Fixed two-line handwritten caption chin (prevents layout jump across 1-line/2-line captions) */}
       <div
         className={[
-          'relative flex items-end justify-between gap-2',
-          isModal ? 'mt-3.5 min-h-[44px] px-1 sm:mt-4' : 'mt-2.5 min-h-[36px] px-0.5 sm:mt-3',
+          'relative flex items-start justify-between gap-2',
+          isModal
+            ? 'mt-3 h-[56px] px-1 sm:mt-4 sm:h-[62px] [@media(max-height:500px)]:mt-1.5 [@media(max-height:500px)]:h-[44px]'
+            : 'mt-2.5 h-[48px] px-0.5',
         ].join(' ')}
       >
-        <div className="min-w-0">
-          <p
-            className={[
-              polaroidHandwriting.className,
-              'pr-1.5 font-semibold leading-tight text-diva-navy-950',
-              isModal ? 'text-2xl sm:text-[28px]' : 'text-xl sm:text-[22px]',
-            ].join(' ')}
-          >
-            {item.caption}
-          </p>
-          {item.note?.room && !isTable && (
-            <p className="mt-0.5 text-xs font-medium tracking-wide text-diva-navy-950/60">
-              {item.note.room}
-              {item.note.city ? ` · ${item.note.city}` : ''}
-            </p>
-          )}
-        </div>
+        <p
+          id={captionId}
+          className={[
+            polaroidHandwriting.className,
+            'line-clamp-2 pr-1.5 font-semibold leading-[1.12] text-diva-navy-950',
+            isModal
+              ? 'text-2xl sm:text-[30px] [@media(max-height:500px)]:text-lg'
+              : 'text-[20px] lg:text-[22px]',
+          ].join(' ')}
+        >
+          {item.caption}
+        </p>
 
-        {showFlipCue && (
+        {/* Tasteful single corner stamp on prints with a real before/after pair */}
+        {hasBefore && (
           <span
             aria-hidden="true"
-            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-diva-pink-50 px-2.5 py-1 text-[11px] font-semibold text-diva-pink-700 ring-1 ring-diva-pink-200/80"
+            className="mt-0.5 inline-flex shrink-0 items-center gap-1 self-end pb-0.5 text-[11px] font-semibold tracking-wide text-diva-pink-700"
           >
+            <span>before</span>
             <RotateCw className="h-3 w-3" />
-            {hasBefore ? 'See before' : 'Note'}
           </span>
         )}
       </div>
+
+      {/* Subtle folded paper ear at bottom-right corner on paired prints */}
+      {hasBefore && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 right-0 h-4 w-4 bg-[linear-gradient(135deg,#ebe1d1_50%,#d9ccb8_50%)] shadow-[-1px_-1px_2px_rgba(8,47,73,0.12)]"
+        />
+      )}
     </div>
   );
 }
 
 /**
- * Back face of a Polaroid print ("before" photo when available + handwritten job note).
+ * Back face of a Polaroid print ("before" photo in object-contain when available +
+ * verified handwritten job note fields only — never recycling alt text or inventing facts).
  */
 export function PolaroidBack({ item, variant = 'modal', className = '' }) {
   const isModal = variant === 'modal';
@@ -162,33 +158,36 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
     <div
       style={BACK_CARDSTOCK_STYLE}
       className={[
-        'relative flex h-full w-full select-none flex-col justify-between overflow-hidden rounded-[4px] border border-[#dfd4c3] text-left',
-        'shadow-[inset_0_1px_0_rgba(255,255,255,0.85),inset_0_-1px_0_rgba(120,103,84,0.14)]',
-        isModal ? 'p-4 sm:p-5' : 'p-3.5',
+        'relative flex h-full w-full select-none flex-col justify-between overflow-hidden rounded-[3px] border border-[#ddd1be] text-left',
+        'shadow-[inset_0_1px_0_rgba(255,255,255,0.88),inset_0_-1px_0_rgba(120,103,84,0.15)]',
+        isModal
+          ? 'p-3.5 sm:p-5 [@media(max-height:500px)]:p-2.5'
+          : 'p-3.5',
         className,
       ].join(' ')}
     >
-      {/* Top vintage Polaroid cardstock header */}
-      <div className="flex items-center justify-between gap-2 border-b border-diva-navy-950/10 pb-2">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-diva-navy-950/55">
-          Dazzle Divas · Est. 2018
+      {/* Top cardstock studio stamp */}
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-diva-navy-950/15 pb-2">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2c4459]">
+          Dazzle Divas &middot; Est. 2018
         </span>
         <span
           className={[
-            'rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider',
+            'rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider',
             hasBefore
-              ? 'bg-diva-pink-100 text-diva-pink-800'
+              ? 'bg-diva-navy-950 text-white'
               : 'bg-diva-pink-100 text-diva-pink-800',
           ].join(' ')}
         >
-          {hasBefore ? 'Before & Note' : 'Job Note'}
+          {hasBefore ? 'Before' : 'Job Note'}
         </span>
       </div>
 
-      {/* Main back content: either real "Before" photo + compact note, or full handwritten postcard note */}
+      {/* Main back content */}
       {hasBefore ? (
-        <div className="my-2.5 flex min-h-0 flex-1 flex-col justify-between gap-2.5">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] border-[3px] border-white bg-[#e4dacb] shadow-sm ring-1 ring-black/10">
+        <div className="my-2.5 flex min-h-0 flex-1 flex-col justify-between gap-2.5 [@media(max-height:500px)]:my-1.5 [@media(max-height:500px)]:gap-1.5">
+          {/* object-contain matte so vertical before photos (like the dirty sink) read completely */}
+          <div className="relative min-h-0 flex-1 overflow-hidden rounded-[2px] border-[3px] border-white bg-[#e7ded0] shadow-sm ring-1 ring-black/10">
             <Image
               src={item.before.src}
               alt={item.before.alt}
@@ -196,23 +195,22 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
               loading="lazy"
               draggable={false}
               sizes={BEFORE_IMAGE_SIZES[variant] || BEFORE_IMAGE_SIZES.modal}
-              className="object-cover object-center"
+              className="object-contain object-center"
             />
-            <span className="absolute bottom-2 left-2 rounded-full bg-diva-navy-950/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-              Before
-            </span>
           </div>
 
-          {/* Handwritten job notes underneath the Before snapshot */}
+          {/* Handwritten job note fields below before snapshot */}
           <div
             style={RULED_LINES_STYLE}
-            className="rounded-[2px] px-1.5 py-1"
+            className="shrink-0 rounded-[2px] px-1.5 py-1"
           >
             <p
               className={[
                 polaroidHandwriting.className,
-                'font-semibold leading-snug text-diva-navy-950',
-                isModal ? 'text-2xl' : 'text-xl',
+                'pr-1.5 font-semibold leading-tight text-diva-navy-950',
+                isModal
+                  ? 'text-2xl sm:text-[28px] [@media(max-height:500px)]:text-lg'
+                  : 'text-xl',
               ].join(' ')}
             >
               {item.caption}
@@ -221,15 +219,17 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
               <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                 {notes.map(({ key, label, value, Icon }) => (
                   <div key={key} className="inline-flex items-center gap-1.5">
-                    <dt className="sr-only">{label}</dt>
                     <Icon
-                      className="h-3.5 w-3.5 shrink-0 text-diva-pink-600"
+                      className="h-3.5 w-3.5 shrink-0 text-diva-pink-700"
                       aria-hidden="true"
                     />
+                    <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#2c4459]">
+                      {label}:
+                    </dt>
                     <dd
                       className={[
                         polaroidHandwriting.className,
-                        'text-lg font-medium leading-tight text-diva-navy-950/90',
+                        'pr-1 text-lg font-semibold leading-tight text-diva-navy-950',
                       ].join(' ')}
                     >
                       {value}
@@ -241,37 +241,41 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
           </div>
         </div>
       ) : (
-        <div className="my-3 flex flex-1 flex-col justify-between">
+        <div className="my-3 flex min-h-0 flex-1 flex-col justify-center">
           <div
             style={RULED_LINES_STYLE}
-            className="flex flex-1 flex-col justify-center rounded-[2px] px-2 py-2"
+            className="flex flex-1 flex-col justify-center rounded-[2px] px-2.5 py-3"
           >
             <p
               className={[
                 polaroidHandwriting.className,
-                'font-bold leading-tight text-diva-navy-950',
-                isModal ? 'text-3xl sm:text-[34px]' : 'text-2xl',
+                'pr-1.5 font-bold leading-tight text-diva-navy-950',
+                isModal
+                  ? 'text-3xl sm:text-[36px] [@media(max-height:500px)]:text-xl'
+                  : 'text-2xl',
               ].join(' ')}
             >
               {item.caption}
             </p>
 
             {notes.length > 0 && (
-              <dl className="mt-3 space-y-2">
+              <dl className="mt-4 space-y-2.5 [@media(max-height:500px)]:mt-2 [@media(max-height:500px)]:space-y-1">
                 {notes.map(({ key, label, value, Icon }) => (
-                  <div key={key} className="flex items-center gap-2">
+                  <div key={key} className="flex items-baseline gap-2">
                     <Icon
-                      className="h-4 w-4 shrink-0 text-diva-pink-600"
+                      className="h-4 w-4 shrink-0 self-center text-diva-pink-700"
                       aria-hidden="true"
                     />
-                    <dt className="text-[11px] font-semibold uppercase tracking-wider text-diva-navy-950/55">
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-[#2c4459]">
                       {label}:
                     </dt>
                     <dd
                       className={[
                         polaroidHandwriting.className,
-                        isModal ? 'text-2xl' : 'text-xl',
-                        'font-semibold leading-none text-diva-navy-950',
+                        isModal
+                          ? 'text-2xl sm:text-[28px] [@media(max-height:500px)]:text-lg'
+                          : 'text-xl',
+                        'pr-1 font-semibold leading-tight text-diva-navy-950',
                       ].join(' ')}
                     >
                       {value}
@@ -280,25 +284,25 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
                 ))}
               </dl>
             )}
-
-            <p className="mt-4 text-xs leading-relaxed text-diva-navy-950/75 sm:text-sm">
-              {item.after.alt.endsWith('.')
-                ? item.after.alt
-                : `${item.after.alt}.`}
-            </p>
           </div>
         </div>
       )}
 
-      {/* Bottom embossed inspection signature */}
-      <div className="flex items-center justify-between border-t border-diva-navy-950/10 pt-2 text-[11px] text-diva-navy-950/60">
+      {/* Bottom studio footer */}
+      <div className="flex shrink-0 items-center justify-between border-t border-diva-navy-950/15 pt-2 text-xs text-[#2c4459]">
         <span className="inline-flex items-center gap-1.5 font-medium">
-          <Sparkles className="h-3.5 w-3.5 text-diva-pink-600" aria-hidden="true" />
+          <Sparkles
+            className="h-3.5 w-3.5 text-diva-pink-700"
+            aria-hidden="true"
+          />
           Volusia County, FL
         </span>
-        <span className="inline-flex items-center gap-1 font-semibold text-diva-pink-700">
-          <RotateCw className="h-3 w-3" aria-hidden="true" />
-          Flip to front
+        <span
+          aria-hidden="true"
+          className="inline-flex items-center gap-1 font-semibold text-diva-pink-700"
+        >
+          <RotateCw className="h-3 w-3" />
+          after
         </span>
       </div>
     </div>
@@ -315,13 +319,13 @@ export default function Polaroid({
   isFlipped = false,
   variant = 'modal',
   reducedMotion = false,
-  showFlipCue = true,
+  captionId,
   className = '',
 }) {
   if (reducedMotion) {
     return (
       <div className={['relative w-full', className].join(' ')}>
-        {/* Keep front in normal document flow so height never shifts on crossfade */}
+        {/* Keep front in normal flow so height never shifts on crossfade */}
         <motion.div
           animate={{ opacity: isFlipped ? 0 : 1 }}
           transition={{ duration: 0.16, ease: 'easeOut' }}
@@ -331,7 +335,7 @@ export default function Polaroid({
           <PolaroidFront
             item={item}
             variant={variant}
-            showFlipCue={showFlipCue}
+            captionId={captionId}
           />
         </motion.div>
 
@@ -378,7 +382,7 @@ export default function Polaroid({
           <PolaroidFront
             item={item}
             variant={variant}
-            showFlipCue={showFlipCue}
+            captionId={captionId}
           />
         </div>
 

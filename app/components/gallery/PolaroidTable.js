@@ -1,13 +1,25 @@
 'use client';
 
-import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Hand, RotateCw } from 'lucide-react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+} from 'framer-motion';
 import { GALLERY_ITEMS } from './galleryData';
 import { PolaroidFront } from './Polaroid';
 import PolaroidModal from './PolaroidModal';
 import PolaroidStack from './PolaroidStack';
-import { getPolaroidScatter } from './scatter';
+import { getPolaroidScatter, getTabletopHeights } from './scatter';
 
 const emptySubscribe = () => () => {};
 
@@ -16,7 +28,7 @@ const emptySubscribe = () => () => {};
  * Framer Motion's useReducedMotion() reads matchMedia synchronously on the client
  * while returning null on the server, which can trigger a hydration mismatch when
  * prefers-reduced-motion: reduce is active. useSyncExternalStore guarantees server
- * and initial hydration render match, then immediately switches on the client.
+ * and initial hydration renders match, then switches immediately on the client.
  */
 function useSafeReducedMotion() {
   const fmReduced = useReducedMotion();
@@ -28,26 +40,48 @@ function useSafeReducedMotion() {
   return isClient ? Boolean(fmReduced) : false;
 }
 
+// Warm light-oak / coastal linen tabletop surface (pure CSS, zero external image weight)
 const TABLE_SURFACE_STYLE = {
-  backgroundColor: '#f3ece0',
+  backgroundColor: '#ebe0ce',
   backgroundImage: [
-    'radial-gradient(ellipse at 50% 0%, rgba(255, 252, 246, 0.85) 0%, rgba(243, 236, 224, 0.4) 55%, rgba(226, 214, 196, 0.65) 100%)',
-    'repeating-linear-gradient(90deg, rgba(140, 118, 92, 0.028) 0px, rgba(140, 118, 92, 0.028) 1px, transparent 1px, transparent 22px)',
-    'repeating-linear-gradient(0deg, rgba(140, 118, 92, 0.02) 0px, rgba(140, 118, 92, 0.02) 1px, transparent 1px, transparent 22px)',
+    // Soft directional daylight pool from upper-left
+    'radial-gradient(ellipse 72% 62% at 26% 18%, rgba(255, 252, 245, 0.72) 0%, rgba(255, 250, 240, 0.18) 52%, transparent 72%)',
+    // Warm perimeter vignette for tabletop depth
+    'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 54%, rgba(108, 82, 54, 0.24) 100%)',
+    // Subtle light-oak horizontal grain bands
+    'repeating-linear-gradient(180deg, rgba(138, 108, 76, 0.032) 0px, rgba(138, 108, 76, 0.032) 2px, transparent 2px, transparent 14px)',
+    'repeating-linear-gradient(180deg, rgba(255, 251, 244, 0.06) 0px, rgba(255, 251, 244, 0.06) 1px, transparent 1px, transparent 7px)',
+    // Subtle linen cross-weave
+    'repeating-linear-gradient(90deg, rgba(138, 108, 76, 0.022) 0px, rgba(138, 108, 76, 0.022) 1px, transparent 1px, transparent 18px)',
   ].join(', '),
 };
+
+// Lightweight inline SVG turbulence noise for tactile paper/oak grain (zero network request)
+const TABLE_GRAIN_SVG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")`;
+
+function buildItemDescription(item) {
+  const parts = [];
+  if (item.note?.room) parts.push(item.note.room);
+  if (item.note?.city) parts.push(item.note.city);
+  if (item.note?.duration) parts.push(item.note.duration);
+  const noteSummary = parts.length > 0 ? `${parts.join(', ')}. ` : '';
+  const hasBefore = Boolean(item.before && item.before.src);
+  return `${noteSummary}Pick up print to inspect${
+    hasBefore ? ' and flip for before photo' : ' and flip for job note'
+  }.`;
+}
 
 /**
  * Interactive Polaroid Table gallery for Dazzle Divas Cleaning.
  *
- * - Desktop & tablet (>=768px): deterministically scattered Polaroid prints on a
- *   warm sand tabletop. Pick up any print to straighten, enlarge, flip for the
- *   before photo & handwritten note, browse next/previous, and put back down.
+ * - Desktop & tablet (>=768px): deterministically scattered, overlapping Polaroid prints
+ *   on a warm sunlit light-oak/linen tabletop. Picking up a print lifts, straightens, and
+ *   grows it via shared-layout transition into an accessible modal dialog.
  * - Mobile (<768px): tactile swipe/flick card stack with tap-to-flip in place.
  *
  * @param {object} props
  * @param {Array} [props.items] - Gallery items matching galleryData.js shape
- * @param {boolean} [props.showHint=true] - Show subtle tabletop interaction bar
+ * @param {boolean} [props.showHint=true] - Show single quiet hint line below the table
  * @param {string} [props.headingId] - Optional parent heading ID for aria-labelledby
  * @param {string} [props.className] - Optional extra wrapper classes
  */
@@ -58,14 +92,17 @@ export default function PolaroidTable({
   className = '',
 }) {
   const prefersReducedMotion = useSafeReducedMotion();
+  const instanceId = useId();
   const [activeIndex, setActiveIndex] = useState(null);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [direction, setDirection] = useState(0);
-  const [announcement, setAnnouncement] = useState('');
+  const [modalAnnouncement, setModalAnnouncement] = useState('');
+  const [tableAnnouncement, setTableAnnouncement] = useState('');
 
-  // Store trigger button refs keyed by item.id so closing restores focus reliably.
-  const triggerRefs = useRef(new Map());
-  const lastTriggerRef = useRef(null);
+  const isOpenRef = useRef(false);
+  const wasOpenRef = useRef(false);
+  const originalTriggerRef = useRef(null);
+
+  const isModalOpen = activeIndex !== null;
 
   const scatteredItems = useMemo(
     () =>
@@ -77,20 +114,32 @@ export default function PolaroidTable({
     [items]
   );
 
-  const beforeAfterCount = useMemo(
-    () => items.filter((item) => Boolean(item.before && item.before.src)).length,
-    [items]
+  const tabletopHeights = useMemo(
+    () => getTabletopHeights(items.length),
+    [items.length]
   );
+
+  // Restore focus to the original trigger cleanly once modal closes and inert is cleared.
+  useEffect(() => {
+    if (wasOpenRef.current && !isModalOpen) {
+      const target = originalTriggerRef.current;
+      if (target && typeof target.focus === 'function' && target.offsetParent !== null) {
+        target.focus();
+      }
+      originalTriggerRef.current = null;
+    }
+    wasOpenRef.current = isModalOpen;
+  }, [isModalOpen]);
 
   const openPolaroid = useCallback(
     (index, triggerEl = null) => {
       if (index < 0 || index >= items.length) return;
-      lastTriggerRef.current = triggerEl || document.activeElement;
-      setDirection(0);
+      originalTriggerRef.current = triggerEl || document.activeElement;
+      isOpenRef.current = true;
       setIsFlipped(false);
       setActiveIndex(index);
       const picked = items[index];
-      setAnnouncement(
+      setModalAnnouncement(
         `Picked up ${picked.caption}, photo ${index + 1} of ${items.length}.`
       );
     },
@@ -98,37 +147,24 @@ export default function PolaroidTable({
   );
 
   const closePolaroid = useCallback(() => {
+    if (!isOpenRef.current) return;
+    isOpenRef.current = false;
     const closingItem = activeIndex !== null ? items[activeIndex] : null;
     setActiveIndex(null);
     setIsFlipped(false);
-    setDirection(0);
+    setModalAnnouncement('');
     if (closingItem) {
-      setAnnouncement(`Put down ${closingItem.caption}.`);
+      setTableAnnouncement(`Put down ${closingItem.caption}.`);
     }
-
-    // Restore keyboard focus to the matching polaroid on the table (or original trigger).
-    window.requestAnimationFrame(() => {
-      const targetButton = closingItem
-        ? triggerRefs.current.get(closingItem.id)
-        : null;
-      if (targetButton && targetButton.offsetParent !== null) {
-        targetButton.focus();
-      } else if (
-        lastTriggerRef.current &&
-        typeof lastTriggerRef.current.focus === 'function'
-      ) {
-        lastTriggerRef.current.focus();
-      }
-    });
   }, [activeIndex, items]);
 
   const handleNext = useCallback(() => {
-    if (items.length <= 1) return;
-    setDirection(1);
+    if (!isOpenRef.current || items.length <= 1) return;
     setIsFlipped(false);
     setActiveIndex((prev) => {
-      const nextIdx = prev === null ? 0 : (prev + 1) % items.length;
-      setAnnouncement(
+      if (prev === null) return null;
+      const nextIdx = (prev + 1) % items.length;
+      setModalAnnouncement(
         `Photo ${nextIdx + 1} of ${items.length}: ${items[nextIdx].caption}.`
       );
       return nextIdx;
@@ -136,13 +172,12 @@ export default function PolaroidTable({
   }, [items]);
 
   const handlePrev = useCallback(() => {
-    if (items.length <= 1) return;
-    setDirection(-1);
+    if (!isOpenRef.current || items.length <= 1) return;
     setIsFlipped(false);
     setActiveIndex((prev) => {
-      const prevIdx =
-        prev === null ? 0 : (prev - 1 + items.length) % items.length;
-      setAnnouncement(
+      if (prev === null) return null;
+      const prevIdx = (prev - 1 + items.length) % items.length;
+      setModalAnnouncement(
         `Photo ${prevIdx + 1} of ${items.length}: ${items[prevIdx].caption}.`
       );
       return prevIdx;
@@ -150,12 +185,13 @@ export default function PolaroidTable({
   }, [items]);
 
   const handleToggleFlip = useCallback(() => {
+    if (!isOpenRef.current) return;
     setIsFlipped((prev) => {
       const next = !prev;
       const current = activeIndex !== null ? items[activeIndex] : null;
       if (current) {
         const hasBefore = Boolean(current.before && current.before.src);
-        setAnnouncement(
+        setModalAnnouncement(
           next
             ? hasBefore
               ? `Flipped ${current.caption} to before photo and job note.`
@@ -170,165 +206,183 @@ export default function PolaroidTable({
   const activeEntry = activeIndex !== null ? scatteredItems[activeIndex] : null;
 
   return (
-    <div
-      role="region"
-      aria-labelledby={headingId || undefined}
-      aria-label={headingId ? undefined : 'Polaroid photo gallery of completed cleanings'}
-      className={['w-full', className].join(' ')}
-    >
-      {/* Screen-reader live region for pick-up, flip, and browse feedback */}
-      <div className="sr-only" aria-live="polite" aria-atomic="true">
-        {announcement}
-      </div>
-
-      {/* Warm sunlit coastal tabletop surface */}
+    <LayoutGroup id={instanceId}>
       <div
-        style={TABLE_SURFACE_STYLE}
-        className="relative w-full overflow-x-clip rounded-[28px] border border-[#e3d7c5] px-4 py-6 shadow-[0_24px_56px_-26px_rgba(8,47,73,0.18),inset_0_1px_0_rgba(255,255,255,0.75)] sm:px-7 sm:py-9 lg:px-10 lg:py-12"
+        role="region"
+        aria-labelledby={headingId || undefined}
+        aria-label={
+          headingId ? undefined : 'Polaroid photo gallery of completed cleanings'
+        }
+        className={['w-full', className].join(' ')}
       >
-        {/* Subtle tabletop top edge sheen */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/80"
-        />
+        {/* Background tabletop + hint becomes inert while the picked-up modal is open */}
+        <div
+          inert={isModalOpen}
+          data-testid="polaroid-table-background"
+        >
+          {/* Screen-reader live region for put-down and mobile stack feedback */}
+          <div className="sr-only" aria-live="polite" aria-atomic="true">
+            {tableAnnouncement}
+          </div>
 
-        {/* Subtle interaction header strip */}
-        {showHint && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-diva-navy-950/10 pb-4 sm:mb-8">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-diva-navy-950/75 sm:text-sm">
-              <Hand className="h-4 w-4 text-diva-pink-600" aria-hidden="true" />
+          {/* Warm sunlit light-oak / coastal linen tabletop surface */}
+          <div
+            style={TABLE_SURFACE_STYLE}
+            className="relative w-full overflow-hidden rounded-[28px] border border-[#d6c4ab] px-4 py-7 shadow-[0_28px_60px_-28px_rgba(8,47,73,0.22),inset_0_2px_0_rgba(255,255,255,0.68),inset_0_-12px_30px_rgba(118,90,58,0.12)] md:p-0"
+          >
+            {/* Tactile fine grain overlay */}
+            <span
+              aria-hidden="true"
+              style={{ backgroundImage: TABLE_GRAIN_SVG }}
+              className="pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-multiply"
+            />
+
+            {/* Mobile (<768px): tactile swipeable Polaroid stack */}
+            <div className="relative z-10 md:hidden">
+              <PolaroidStack
+                items={items}
+                reducedMotion={prefersReducedMotion}
+                onAnnounce={setTableAnnouncement}
+              />
+            </div>
+
+            {/* Tablet & Desktop (>=768px): organic overlapping scattered tabletop */}
+            <ul
+              data-testid="polaroid-table-grid"
+              style={{
+                '--table-h-md': `${tabletopHeights.tablet}px`,
+                '--table-h-lg': `${tabletopHeights.desktop}px`,
+              }}
+              className="relative hidden w-full list-none md:block md:h-[var(--table-h-md)] lg:h-[var(--table-h-lg)]"
+            >
+              {scatteredItems.map(({ item, index, scatter }) => {
+                const isPickedUp = activeIndex === index;
+                const captionId = `${instanceId}-cap-${item.id}`;
+                const descId = `${instanceId}-desc-${item.id}`;
+
+                return (
+                  <li
+                    key={item.id}
+                    style={{
+                      '--p-left-md': `${scatter.tablet.left}%`,
+                      '--p-top-md': `${scatter.tablet.top}%`,
+                      '--p-z-md': scatter.tablet.zIndex,
+                      '--p-left-lg': `${scatter.desktop.left}%`,
+                      '--p-top-lg': `${scatter.desktop.top}%`,
+                      '--p-z-lg': scatter.desktop.zIndex,
+                    }}
+                    className="absolute left-[var(--p-left-md)] top-[var(--p-top-md)] z-[var(--p-z-md)] w-[200px] transition-[z-index] hover:z-30 focus-within:z-30 lg:left-[var(--p-left-lg)] lg:top-[var(--p-top-lg)] lg:z-[var(--p-z-lg)] lg:w-[238px] xl:w-[252px]"
+                  >
+                    <p id={descId} className="sr-only">
+                      {buildItemDescription(item)}
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={(event) => openPolaroid(index, event.currentTarget)}
+                      aria-describedby={descId}
+                      aria-haspopup="dialog"
+                      data-polaroid-id={item.id}
+                      data-rotation={scatter.rotation}
+                      className="group relative block w-full cursor-pointer rounded-[4px] text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#ebe0ce]"
+                    >
+                      {isPickedUp ? (
+                        /* Soft resting imprint left on the table while the print is lifted */
+                        <div
+                          style={{ transform: `rotate(${scatter.rotation}deg)` }}
+                          className="w-full rounded-[3px] border border-dashed border-[#8c7355]/45 bg-[#dfd1bc]/45 opacity-60"
+                        >
+                          <div className="invisible">
+                            <PolaroidFront
+                              item={item}
+                              variant="table"
+                              captionId={captionId}
+                            />
+                          </div>
+                        </div>
+                      ) : (
+                        <motion.div
+                          layoutId={
+                            prefersReducedMotion
+                              ? undefined
+                              : `polaroid-frame-${item.id}`
+                          }
+                          initial={false}
+                          animate={{ rotate: scatter.rotation }}
+                          whileHover={
+                            prefersReducedMotion
+                              ? undefined
+                              : {
+                                  y: -12,
+                                  rotate: scatter.rotation * 0.45,
+                                  scale: 1.035,
+                                }
+                          }
+                          transition={
+                            prefersReducedMotion
+                              ? { duration: 0.14 }
+                              : { type: 'spring', stiffness: 260, damping: 24 }
+                          }
+                          className="w-full rounded-[3px] shadow-[0_3px_6px_rgba(45,32,18,0.12),0_14px_28px_-6px_rgba(32,24,16,0.24)] transition-shadow duration-200 group-hover:shadow-[0_22px_42px_-8px_rgba(24,18,12,0.34),0_8px_16px_-4px_rgba(24,18,12,0.16)]"
+                        >
+                          <PolaroidFront
+                            item={item}
+                            variant="table"
+                            captionId={captionId}
+                          />
+                        </motion.div>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* Single quiet hint line below the tabletop */}
+          {showHint && (
+            <p className="mt-3 text-center text-xs font-medium tracking-wide text-[#2c4459]">
               <span className="hidden md:inline">
-                Pick up any Polaroid to inspect &middot; Flip for before photos &amp; notes
+                Click any print to pick it up &middot; Flip for before photos &amp; job notes
               </span>
               <span className="md:hidden">
-                Flick through the stack &middot; Tap a print to flip
+                Swipe the stack or tap a print to flip
               </span>
             </p>
-
-            <div className="flex items-center gap-3 text-xs font-medium text-diva-navy-950/65">
-              {beforeAfterCount > 0 && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-diva-pink-700 ring-1 ring-diva-pink-200/80">
-                  <RotateCw className="h-3 w-3" aria-hidden="true" />
-                  Before &amp; After inside
-                </span>
-              )}
-              <span className="hidden sm:inline">{items.length} prints</span>
-            </div>
-          </div>
-        )}
-
-        {/* Mobile (<768px): tactile swipeable Polaroid stack */}
-        <div className="md:hidden">
-          <PolaroidStack
-            items={items}
-            reducedMotion={prefersReducedMotion}
-            onOpenModal={(idx) => openPolaroid(idx)}
-            onAnnounce={setAnnouncement}
-          />
+          )}
         </div>
 
-        {/* Tablet & Desktop (>=768px): deterministically scattered Polaroid table */}
-        <ul
-          className="hidden md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-12"
-          data-testid="polaroid-table-grid"
-        >
-          {scatteredItems.map(({ item, index, scatter }) => {
-            const isPickedUp = activeIndex === index;
-            const hasBefore = Boolean(item.before && item.before.src);
+        {/* Backdrop fade (separated from modal unmount so layoutId hands off cleanly to table prints) */}
+        <AnimatePresence>
+          {isModalOpen && (
+            <motion.div
+              key="polaroid-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0.14 : 0.22 }}
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-0 z-40 bg-[#041827]/90 backdrop-blur-md"
+            />
+          )}
+        </AnimatePresence>
 
-            return (
-              <li
-                key={item.id}
-                className="relative flex items-center justify-center py-2"
-              >
-                <motion.button
-                  ref={(node) => {
-                    if (node) {
-                      triggerRefs.current.set(item.id, node);
-                    } else {
-                      triggerRefs.current.delete(item.id);
-                    }
-                  }}
-                  type="button"
-                  onClick={(event) => openPolaroid(index, event.currentTarget)}
-                  aria-label={`Pick up polaroid: ${item.caption}${
-                    hasBefore ? ' (includes before and after)' : ''
-                  }`}
-                  aria-haspopup="dialog"
-                  initial={false}
-                  animate={
-                    prefersReducedMotion
-                      ? {
-                          rotate: scatter.rotation,
-                          x: scatter.offsetX,
-                          y: scatter.offsetY,
-                          opacity: isPickedUp ? 0.25 : 1,
-                        }
-                      : {
-                          rotate: scatter.rotation,
-                          x: scatter.offsetX,
-                          y: scatter.offsetY,
-                          scale: isPickedUp ? 0.96 : 1,
-                          opacity: isPickedUp ? 0.22 : 1,
-                        }
-                  }
-                  whileHover={
-                    prefersReducedMotion || isPickedUp
-                      ? undefined
-                      : {
-                          y: scatter.offsetY - 10,
-                          rotate: scatter.rotation * 0.45,
-                          scale: 1.03,
-                          zIndex: 20,
-                        }
-                  }
-                  whileTap={
-                    prefersReducedMotion
-                      ? undefined
-                      : { scale: 0.99 }
-                  }
-                  transition={
-                    prefersReducedMotion
-                      ? { duration: 0.15 }
-                      : { type: 'spring', stiffness: 280, damping: 24 }
-                  }
-                  className={[
-                    'group relative block w-full max-w-[270px] cursor-pointer rounded-[5px] text-left',
-                    'shadow-[0_2px_4px_rgba(8,47,73,0.08),0_12px_26px_-6px_rgba(8,47,73,0.18)]',
-                    'transition-shadow duration-200 hover:shadow-[0_18px_36px_-8px_rgba(8,47,73,0.26),0_6px_14px_-4px_rgba(8,47,73,0.12)]',
-                    'focus-visible:z-30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f3ece0]',
-                  ].join(' ')}
-                >
-                  <PolaroidFront
-                    item={item}
-                    variant="table"
-                    showFlipCue={false}
-                  />
-                </motion.button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {/* Picked-up Polaroid Modal Dialog */}
-      <AnimatePresence>
+        {/* Picked-up Polaroid Modal Dialog (unmounts immediately on close so layoutId flies back to table) */}
         {activeEntry && (
           <PolaroidModal
             item={activeEntry.item}
             index={activeEntry.index}
             total={items.length}
-            direction={direction}
-            initialRotation={activeEntry.scatter.rotation}
             isFlipped={isFlipped}
             reducedMotion={prefersReducedMotion}
+            announcement={modalAnnouncement}
             onClose={closePolaroid}
             onNext={handleNext}
             onPrev={handlePrev}
             onToggleFlip={handleToggleFlip}
           />
         )}
-      </AnimatePresence>
-    </div>
+      </div>
+    </LayoutGroup>
   );
 }

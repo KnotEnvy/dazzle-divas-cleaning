@@ -22,6 +22,20 @@
 
 export const GALLERY_ITEMS = [
   {
+    id: 'beach-house-swans',
+    after: {
+      src: '/images/swans_divas.jpg',
+      alt: 'Beach house guest bed staged with crisp pillows, folded white towel swans forming a heart, and welcome chocolates',
+    },
+    before: null, // PLACEHOLDER: owner to add matching before photo when available
+    caption: 'Beach house welcome',
+    note: {
+      city: null, // PLACEHOLDER: owner to fill in Volusia County city
+      room: 'Guest bedroom',
+      duration: null, // PLACEHOLDER: owner to fill in job duration
+    },
+  },
+  {
     id: 'kitchen-sink-detail',
     after: {
       src: '/images/cleanSink_divas.jpg',
@@ -36,20 +50,6 @@ export const GALLERY_ITEMS = [
       city: null, // PLACEHOLDER: owner to fill in Volusia County city (e.g. 'Daytona Beach, FL')
       room: 'Kitchen sink',
       duration: null, // PLACEHOLDER: owner to fill in job duration (e.g. '2.5 hrs')
-    },
-  },
-  {
-    id: 'beach-house-swans',
-    after: {
-      src: '/images/swans_divas.jpg',
-      alt: 'Beach house guest bed staged with crisp pillows, folded white towel swans forming a heart, and welcome chocolates',
-    },
-    before: null, // PLACEHOLDER: owner to add matching before photo when available
-    caption: 'Beach house welcome',
-    note: {
-      city: null, // PLACEHOLDER: owner to fill in Volusia County city
-      room: 'Guest bedroom',
-      duration: null, // PLACEHOLDER: owner to fill in job duration
     },
   },
   {
