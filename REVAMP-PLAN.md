@@ -190,9 +190,9 @@ after PR #6. LCP was 2.9–3.9 s, TBT 320–420 ms and CLS 0. Accessibility and 
 Best Practices 79.
 
 **Follow-up, 12 Dec 2026.** `perf/followup-analytics-next` queues GA4 before hydration and loads
-gtag at idle after page load. The swan image preload now has high priority. Playwright verified
-the page view and all five conversion events with mocked quotes. Next.js and eslint-config-next
-move to 16.5.1. The production dependency audit is clean.
+gtag at idle after page load. Playwright verified the page view and all five conversion events
+with mocked quotes. Next.js and eslint-config-next move to 16.5.1. The production dependency audit
+is clean.
 The live console failure was a DNS error for stats.g.doubleclick.net. Cloudflare
 [Precursor](https://developers.cloudflare.com/cloudflare-challenges/precursor/) used deprecated
 `StorageType.persistent`. Both findings originate outside the app.
