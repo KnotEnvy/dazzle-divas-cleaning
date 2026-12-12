@@ -15,9 +15,9 @@ Purpose: Give LLM agents enough context to safely modify and extend this Next.js
 
 ## Active Entry Points
 - Home route: `app/page.js` → `app/components/Main.js` → composes server sections and interactive components inside `Layout`.
-- Layout (client): `app/components/Layout.js` wraps pages with `Footer` and the smooth-scroll hook. Slim by design — no header (each top-level page owns its own header).
-- Marketing pages route group: `app/(marketing)/layout.jsx` wraps Phase 1 pages in `PageShell` (SiteHeader + Footer + StickyQuotePill + MotionConfig). Home does NOT use this group — it keeps its own header in `home/HomeHeader.js`.
-- Global App metadata: `app/layout.js` (App Router metadata API). LocalBusiness + WebSite + Organization JSON-LD as plain `<script>` tags (never `next/script`), with `aggregateRating` and the 3 real Google reviews (mirror the live profile), `hasMap` and the Google Maps URL in `sameAs`. Preconnect/dns-prefetch hints for EmailJS.
+- Layout (server): `app/components/Layout.js` wraps pages with `SmoothScroll` (client leaf) and server-rendered `Footer`. Slim by design — no header (each top-level page owns its own header).
+- Marketing pages route group: `app/(marketing)/layout.jsx` wraps Phase 1 pages in server-rendered `PageShell` (`SiteHeader` + `Footer` + `StickyQuotePill`). Home does NOT use this group — it keeps its own header in `home/HomeHeader.js`.
+- Global App metadata: `app/layout.js` (App Router metadata API). LocalBusiness + WebSite + Organization JSON-LD as plain `<script>` tags (never `next/script`), with `aggregateRating` and the live Google reviews, `hasMap` and the Google Maps URL in `sameAs`. Static weight-400 `Fraunces` (normal + italic) and `Inter` with `DisplayType` deferring display serif downloads until after first paint.
 - Dynamic OG cards: `app/opengraph-image.js` (1200×630) and `app/twitter-image.js` are file-based image conventions that auto-apply to all routes — do NOT set `openGraph.images` in per-page metadata or you'll override them.
 
 ## Key Components (active)
@@ -31,7 +31,7 @@ Purpose: Give LLM agents enough context to safely modify and extend this Next.js
 
 ### Phase 1 marketing components
 - `app/components/shell/` — `SiteHeader.js` (solid sticky header w/ scroll progress + dropdown nav), `PageShell.js` (wraps marketing pages), `Breadcrumbs.js` (visual + JSON-LD).
-- `app/components/motion/` — `MotionConfig.js` (global reduced-motion + spring presets), `Reveal.js` (whileInView wrapper + StaggerGroup/StaggerItem), `ParallaxLayer.js` (useScroll + useTransform), `MagneticButton.js` (pointer-tracking spring CTA), `StickyQuotePill.js` (scroll-revealed bottom-right CTA).
+- `app/components/motion/` — `Reveal.js` (batched native `IntersectionObserver` + CSS transitions for `Reveal`/`StaggerGroup`/`StaggerItem`), `ParallaxLayer.js` (passive rAF scroll transform, desktop-only), `MagneticButton.js` (pointer-tracking CSS transform), `StickyQuotePill.js` (scroll-revealed bottom-right CTA). Zero `framer-motion` in initial page bundles; `framer-motion` is dynamically loaded only for the interactive Polaroid gallery (`gallery/PolaroidGalleryLoader.js`) and the on-demand service comparison modal (`home/CompareServices.js`).
 - `app/components/service/` — `ServiceHero.js`, `AtAGlance.js`, `ProcessSteps.js`, `IncludedChecklist.js`, `PricingGrid.js`, `BeforeAfter.js`, `ServiceFAQ.js`, `CrossSell.js`, `CTABand.js`. Section components that take icons as props (AtAGlance, ProcessSteps, IncludedChecklist, PricingGrid, CrossSell) are SERVER components — leave the `'use client'` directive off so icon function refs don't cross the RSC boundary.
 - `app/components/city/` — `LocalContext.js` (typography + highlight chips), `ServiceAreaMap.js` (stylized SVG map with neighborhood pins), `NeighborhoodGrid.js` (chip grid).
 - `app/components/faq/FAQAccordion.js` — categorized accordion w/ search and FAQPage JSON-LD.
@@ -51,7 +51,7 @@ Routes:
 ## RSC server/client boundary rules (Phase 1 lesson)
 - Page files in `app/(marketing)/**/page.jsx` are SERVER components so `export const metadata` works and JSON-LD `<script>` tags can be inlined without hydration cost.
 - When a server page passes a `lucide-react` icon (a forwardRef component) as a *prop* to a client component, Next.js fails with "Functions cannot be passed directly to Client Components." Fix: keep the receiving component as a server component (no `'use client'`), so the icon ref stays server-side and renders to SVG before the children prop crosses to any inner client primitive (`Reveal`, `StaggerItem`, `motion.*`).
-- Components that DO need `'use client'`: anything with `useState`/`useEffect`/event handlers/Framer Motion hooks (`useScroll`, `useTransform`, `useReducedMotion`). All `motion/*` primitives, `BeforeAfter.js`, `ServiceFAQ.js`, `FAQAccordion.js`, `ServiceAreaMap.js`, `SiteHeader.js`, `Breadcrumbs.js` are client.
+- Components that DO need `'use client'`: anything with `useState`/`useEffect`/event handlers (`motion/*`, `BeforeAfter.js`, `ServiceFAQ.js`, `FAQAccordion.js`, `SiteHeader.js`, `HomeHeader.js`, `SmoothScroll.js`, `PolaroidGalleryLoader.js`). `Layout.js`, `PageShell.js`, `Breadcrumbs.js`, `ServiceHero.js`, `CTABand.js`, `ServiceAreaMap.js`, and `StaticPolaroidPreview.js` are server components.
 
 ## Styling Conventions
 - Brand colors in `tailwind.config.js` (`diva-pink`, `diva-cyan`, `diva-navy`, `diva-gold`, `diva-sand`).

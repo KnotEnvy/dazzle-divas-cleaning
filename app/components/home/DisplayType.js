@@ -2,11 +2,15 @@
 
 import { useEffect } from 'react';
 
-// Leave the network free for the hero photo and Inter before loading the
-// two variable display faces. The server renders all copy immediately.
+// Leave the initial network window free for HTML, CSS, and the LCP hero image
+// before downloading display serif fonts on slow connections. No-JS visitors use
+// web fonts directly via the @media (scripting: enabled) guard in globals.css.
 export default function DisplayType() {
   useEffect(() => {
-    document.documentElement.classList.add('display-ready');
+    const id = window.requestAnimationFrame(() => {
+      document.documentElement.classList.add('display-ready');
+    });
+    return () => window.cancelAnimationFrame(id);
   }, []);
 
   return null;

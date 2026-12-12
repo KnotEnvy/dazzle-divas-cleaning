@@ -1,14 +1,31 @@
 // next.config.js (at project root)
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
   images: {
     // Let Next.js serve WebP/AVIF, resize per device, and lazy-load.
     // Site deploys to Vercel, which supports the built-in optimizer.
     unoptimized: false,
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
+    deviceSizes: [480, 640, 750, 1080, 1440, 1920],
+    imageSizes: [48, 96, 256, 384],
+    qualities: [60, 65, 70, 75],
+    minimumCacheTTL: 60 * 60 * 24 * 365, // 1 year
+  },
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=2592000, stale-while-revalidate=86400",
+          },
+        ],
+      },
+    ];
   },
   poweredByHeader: false,
   compress: true,

@@ -1,9 +1,7 @@
 'use client';
 
 import { scrollBehavior } from '../hooks/useSmoothScroll';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { useReducedMotion } from '../hooks/useReducedMotion';
+import React, { useEffect, useState } from 'react';
 import {
   CreditCard,
   CalendarClock,
@@ -37,39 +35,30 @@ function ProgressBar({ progress = 0 }) {
   );
 }
 
+const SPARKLE_DOTS = new Array(14).fill(0).map((_, i) => ({
+  id: i,
+  left: `${(i * 37 + 11) % 100}%`,
+  size: 4 + (i * 3 % 9),
+  duration: `${10 + (i * 7 % 17)}s`,
+  delay: `${(i * 11 % 40) / 10}s`,
+  opacity: 0.12 + (i * 13 % 21) / 100,
+}));
+
 function FloatingSparkles() {
-  const prefersReduced = useReducedMotion();
-  const dots = useMemo(
-    () =>
-      new Array(14).fill(0).map((_, i) => ({
-        id: i,
-        left: `${(i * 37 + 11) % 100}%`,
-        size: 4 + (i * 3 % 9),
-        duration: 10 + (i * 7 % 17),
-        delay: (i * 11 % 40) / 10,
-        opacity: 0.12 + (i * 13 % 21) / 100,
-      })),
-    []
-  );
-
-  if (prefersReduced) return null;
-
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {dots.map((d) => (
-        <motion.span
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      {SPARKLE_DOTS.map((d) => (
+        <span
           key={d.id}
-          initial={{ y: '110%', opacity: 0 }}
-          animate={{ y: '-10%', opacity: d.opacity }}
-          transition={{
-            repeat: Infinity,
-            repeatType: 'reverse',
-            duration: d.duration,
-            delay: d.delay,
-            ease: 'easeInOut',
+          className="sparkle-dot absolute top-0 rounded-full bg-gradient-to-br from-diva-pink-500 to-diva-navy-950 blur-[2px]"
+          style={{
+            left: d.left,
+            width: d.size,
+            height: d.size,
+            '--sparkle-duration': d.duration,
+            '--sparkle-delay': d.delay,
+            '--sparkle-opacity': d.opacity,
           }}
-          className="absolute rounded-full bg-gradient-to-br from-diva-pink-500 to-diva-navy-950 blur-[2px]"
-          style={{ left: d.left, width: d.size, height: d.size }}
         />
       ))}
     </div>
@@ -277,12 +266,7 @@ export default function TermsOfService() {
             <MobileJump sections={sections} />
 
             {/* Intro */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
-            >
+            <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8">
               <h2 id="intro" className="section-title scroll-mt-28 text-diva-navy-950 mb-4">
                 Terms of service
               </h2>
@@ -299,13 +283,10 @@ export default function TermsOfService() {
                 vacation rental and residential cleaning services. By engaging our services, you agree to be
                 bound by these Terms.
               </p>
-            </motion.section>
+            </section>
 
             {/* Payment */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="payment" icon={CreditCard} title="Payment terms" onCopy={handleCopy} />
@@ -338,13 +319,10 @@ export default function TermsOfService() {
                 </div>
               </div>
               {copied === 'payment' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Scheduling & Cancellations */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="scheduling" icon={CalendarClock} title="Scheduling & cancellations" onCopy={handleCopy} />
@@ -391,13 +369,10 @@ export default function TermsOfService() {
                 </div>
               </div>
               {copied === 'scheduling' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Scope */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="scope" icon={Home} title="Service scope & standards" onCopy={handleCopy} />
@@ -433,13 +408,10 @@ export default function TermsOfService() {
                 </div>
               </div>
               {copied === 'scope' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Vacation rental terms */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="vacation" icon={KeyRound} title="Vacation rental specific terms" onCopy={handleCopy} />
@@ -491,13 +463,10 @@ export default function TermsOfService() {
                 </div>
               </div>
               {copied === 'vacation' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Liability */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="liability" icon={ShieldCheck} title="Liability & insurance" onCopy={handleCopy} />
@@ -523,13 +492,10 @@ export default function TermsOfService() {
                 </div>
               </div>
               {copied === 'liability' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Confidentiality */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="confidentiality" icon={EyeOff} title="Privacy & confidentiality" onCopy={handleCopy} />
@@ -564,13 +530,10 @@ export default function TermsOfService() {
                 </div>
               </div>
               {copied === 'confidentiality' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Guarantee */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="guarantee" icon={Star} title="Quality guarantee" onCopy={handleCopy} />
@@ -590,13 +553,10 @@ export default function TermsOfService() {
                 </div>
               </div>
               {copied === 'guarantee' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Dispute */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="dispute" icon={FileText} title="Termination & dispute resolution" onCopy={handleCopy} />
@@ -622,13 +582,10 @@ export default function TermsOfService() {
                 </div>
               </div>
               {copied === 'dispute' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Contact */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-diva-navy-950 text-white rounded-lg shadow-sm p-8 mb-8"
             >
               <SectionHeader id="contact" icon={Phone} title="Questions or concerns?" onCopy={handleCopy} titleClassName="text-diva-pink-300"
@@ -649,7 +606,7 @@ export default function TermsOfService() {
                   </div>
                 </div>
               </div>
-            </motion.section>
+            </section>
 
             {/* Legal Footer */}
             <div className="bg-gray-100 rounded-lg p-6 text-center">

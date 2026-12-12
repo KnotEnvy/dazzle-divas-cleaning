@@ -82,7 +82,8 @@ function HostService({ service, featured = false }) {
             src="/images/master2_divas.jpg"
             alt="Oceanfront bedroom ready for guests"
             fill
-            sizes="(min-width: 1536px) 704px, (min-width: 1024px) 45vw, (min-width: 768px) 720px, 90vw"
+            quality={60}
+            sizes="(min-width: 1536px) 704px, (min-width: 1024px) 45vw, (min-width: 768px) 720px, calc(100vw - 48px)"
             className="object-cover object-[center_82%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />

@@ -47,6 +47,8 @@ export default function HeroSection() {
                 fill
                 sizes="(min-width: 1536px) 534px, (min-width: 1280px) 489px, (min-width: 1024px) 373px, (min-width: 640px) 558px, calc(100vw - 66px)"
                 preload
+                fetchPriority="high"
+                quality={70}
                 className="object-cover object-[center_68%] lg:object-[center_78%]"
               />
             </div>

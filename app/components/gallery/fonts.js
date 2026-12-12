@@ -7,7 +7,7 @@ import { Caveat } from 'next/font/google';
  */
 export const polaroidHandwriting = Caveat({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: '600',
   display: 'swap',
   preload: false,
   fallback: ['Bradley Hand', 'Segoe Print', 'Chalkboard SE', 'cursive'],

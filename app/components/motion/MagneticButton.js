@@ -1,46 +1,40 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 
 export default function MagneticButton({
   children,
   strength = 0.25,
   href,
-  className,
+  className = '',
   onClick,
   type,
   ariaLabel,
   ...rest
 }) {
   const ref = useRef(null);
-  const prefersReduced = useReducedMotion();
-  const mvX = useMotionValue(0);
-  const mvY = useMotionValue(0);
-  const springConfig = { stiffness: 200, damping: 18, mass: 0.6 };
-  const x = useSpring(mvX, springConfig);
-  const y = useSpring(mvY, springConfig);
 
   const handleMove = (e) => {
-    if (prefersReduced || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    mvX.set((e.clientX - cx) * strength);
-    mvY.set((e.clientY - cy) * strength);
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = el.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+    el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
   };
 
   const handleLeave = () => {
-    mvX.set(0);
-    mvY.set(0);
+    if (ref.current) {
+      ref.current.style.transform = 'translate3d(0, 0, 0)';
+    }
   };
 
   const shared = {
     ref,
     onMouseMove: handleMove,
     onMouseLeave: handleLeave,
-    style: { x, y },
-    className,
+    className: `${className} transition-[transform,color,background-color,border-color,box-shadow] duration-300 ease-out will-change-transform`.trim(),
     onClick,
     'aria-label': ariaLabel,
     ...rest,
@@ -48,14 +42,14 @@ export default function MagneticButton({
 
   if (href) {
     return (
-      <motion.a href={href} {...shared}>
+      <a href={href} {...shared}>
         {children}
-      </motion.a>
+      </a>
     );
   }
   return (
-    <motion.button type={type || 'button'} {...shared}>
+    <button type={type || 'button'} {...shared}>
       {children}
-    </motion.button>
+    </button>
   );
 }

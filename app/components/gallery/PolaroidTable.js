@@ -401,6 +401,7 @@ export default function PolaroidTable({
   showHint = true,
   headingId,
   className = '',
+  initialAction = null,
 }) {
   const prefersReducedMotion = useSafeReducedMotion();
   const isTabletOrDesktop = useTabletOrDesktop();
@@ -411,18 +412,36 @@ export default function PolaroidTable({
   const stackCardRef = useRef(null);
   const dealRef = useRef(null);
 
-  const [handIndex, setHandIndex] = useState(0);
-  const [dealGeneration, setDealGeneration] = useState(0);
-  const [activeIndex, setActiveIndex] = useState(null);
+  const initialOpenIndex =
+    initialAction?.type === 'open' &&
+    initialAction.index >= 0 &&
+    initialAction.index < items.length
+      ? initialAction.index
+      : null;
+
+  const [handIndex, setHandIndex] = useState(() =>
+    initialAction?.type === 'deal' ? 1 : 0
+  );
+  const [dealGeneration, setDealGeneration] = useState(() =>
+    initialAction?.type === 'deal' ? 1 : 0
+  );
+  const [activeIndex, setActiveIndex] = useState(initialOpenIndex);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [modalAnnouncement, setModalAnnouncement] = useState('');
+  const [modalAnnouncement, setModalAnnouncement] = useState(() =>
+    initialOpenIndex !== null
+      ? `Picked up ${items[initialOpenIndex].caption}, photo ${initialOpenIndex + 1} of ${items.length}.`
+      : ''
+  );
   const [tableAnnouncement, setTableAnnouncement] = useState('');
   const [zOverrides, setZOverrides] = useState({});
 
   const topZRef = useRef(18);
-  const isOpenRef = useRef(false);
-  const wasOpenRef = useRef(false);
+  const isOpenRef = useRef(initialOpenIndex !== null);
+  const wasOpenRef = useRef(initialOpenIndex !== null);
   const originalTriggerRef = useRef(null);
+  const originalTriggerIdRef = useRef(
+    initialOpenIndex !== null ? items[initialOpenIndex].id : null
+  );
 
   const isModalOpen = activeIndex !== null;
 
@@ -447,15 +466,17 @@ export default function PolaroidTable({
   useEffect(() => {
     if (wasOpenRef.current && !isModalOpen) {
       const target = originalTriggerRef.current;
+      const targetId = target?.dataset?.polaroidId || originalTriggerIdRef.current;
       // Crossing a breakpoint can replace the trigger or switch to the mobile stack.
       const print = Array.from(tableRef.current.querySelectorAll('[data-polaroid-id]'))
-        .find((button) => button.dataset.polaroidId === target?.dataset.polaroidId);
+        .find((button) => button.dataset.polaroidId === targetId);
       if (stackCardRef.current?.offsetParent) {
         stackCardRef.current.focus();
       } else {
         (print || dealRef.current)?.focus();
       }
       originalTriggerRef.current = null;
+      originalTriggerIdRef.current = null;
     }
     wasOpenRef.current = isModalOpen;
   }, [isModalOpen]);
@@ -493,6 +514,7 @@ export default function PolaroidTable({
     (index, triggerEl = null) => {
       if (index < 0 || index >= items.length) return;
       originalTriggerRef.current = triggerEl || document.activeElement;
+      originalTriggerIdRef.current = items[index].id;
       isOpenRef.current = true;
       setIsFlipped(false);
       setActiveIndex(index);
@@ -610,6 +632,7 @@ export default function PolaroidTable({
               items={items}
               reducedMotion={prefersReducedMotion}
               onAnnounce={setTableAnnouncement}
+              initialAction={initialAction}
             />
           )}
         </div>

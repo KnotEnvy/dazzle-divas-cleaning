@@ -1,9 +1,7 @@
 'use client';
 
 import { scrollBehavior } from '../hooks/useSmoothScroll';
-import React, { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
-import { useReducedMotion } from '../hooks/useReducedMotion';
+import React, { useEffect, useState } from 'react';
 import {
   ShieldCheck,
   Lock,
@@ -35,39 +33,30 @@ function ProgressBar({ progress = 0 }) {
   );
 }
 
+const SPARKLE_DOTS = new Array(14).fill(0).map((_, i) => ({
+  id: i,
+  left: `${(i * 37 + 11) % 100}%`,
+  size: 4 + (i * 3 % 9),
+  duration: `${10 + (i * 7 % 17)}s`,
+  delay: `${(i * 11 % 40) / 10}s`,
+  opacity: 0.12 + (i * 13 % 21) / 100,
+}));
+
 function FloatingSparkles() {
-  const prefersReduced = useReducedMotion();
-  const dots = useMemo(
-    () =>
-      new Array(14).fill(0).map((_, i) => ({
-        id: i,
-        left: `${(i * 37 + 11) % 100}%`,
-        size: 4 + (i * 3 % 9),
-        duration: 10 + (i * 7 % 17),
-        delay: (i * 11 % 40) / 10,
-        opacity: 0.12 + (i * 13 % 21) / 100,
-      })),
-    []
-  );
-
-  if (prefersReduced) return null;
-
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {dots.map((d) => (
-        <motion.span
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      {SPARKLE_DOTS.map((d) => (
+        <span
           key={d.id}
-          initial={{ y: '110%', opacity: 0 }}
-          animate={{ y: '-10%', opacity: d.opacity }}
-          transition={{
-            repeat: Infinity,
-            repeatType: 'reverse',
-            duration: d.duration,
-            delay: d.delay,
-            ease: 'easeInOut',
+          className="sparkle-dot absolute top-0 rounded-full bg-gradient-to-br from-diva-pink-500 to-diva-navy-950 blur-[2px]"
+          style={{
+            left: d.left,
+            width: d.size,
+            height: d.size,
+            '--sparkle-duration': d.duration,
+            '--sparkle-delay': d.delay,
+            '--sparkle-opacity': d.opacity,
           }}
-          className="absolute rounded-full bg-gradient-to-br from-diva-pink-500 to-diva-navy-950 blur-[2px]"
-          style={{ left: d.left, width: d.size, height: d.size }}
         />
       ))}
     </div>
@@ -274,12 +263,7 @@ export default function PrivacyPolicy() {
             <MobileJump sections={sections} />
 
             {/* Intro */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
-            >
+            <section className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8">
               <h2 id="intro" className="section-title scroll-mt-28 text-diva-navy-950 mb-4">
                 Privacy policy
               </h2>
@@ -296,13 +280,10 @@ export default function PrivacyPolicy() {
                 and protects your information when you visit our website, contact us, or use our services.
                 By using our services, you consent to this Policy.
               </p>
-            </motion.section>
+            </section>
 
             {/* Collect */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="collect" icon={Database} title="Information we collect" onCopy={handleCopy} />
@@ -334,13 +315,10 @@ export default function PrivacyPolicy() {
                 </div>
               </div>
               {copied === 'collect' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Use */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="use" icon={Info} title="How we use information" onCopy={handleCopy} />
@@ -358,13 +336,10 @@ export default function PrivacyPolicy() {
                 <li>Comply with legal obligations and enforce our Terms.</li>
               </ul>
               {copied === 'use' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Legal & Sharing */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="legal" icon={FileText} title="Legal bases & sharing" onCopy={handleCopy} />
@@ -399,13 +374,10 @@ export default function PrivacyPolicy() {
                 </div>
               </div>
               {copied === 'legal' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Cookies */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="cookies" icon={Cookie} title="Cookies & analytics" onCopy={handleCopy} />
@@ -422,13 +394,10 @@ export default function PrivacyPolicy() {
                 <li>Blocking some cookies may impact site functionality.</li>
               </ul>
               {copied === 'cookies' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Retention */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="retention" icon={Lock} title="Data retention & security" onCopy={handleCopy} />
@@ -443,13 +412,10 @@ export default function PrivacyPolicy() {
                 <li>We use reasonable administrative, technical, and physical safeguards to protect data.</li>
               </ul>
               {copied === 'retention' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Rights */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="rights" icon={User} title="Your rights & choices" onCopy={handleCopy} />
@@ -467,13 +433,10 @@ export default function PrivacyPolicy() {
                 To exercise rights, contact us using the details below.
               </p>
               {copied === 'rights' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* International */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
               <SectionHeader id="international" icon={Globe} title="International users" onCopy={handleCopy} />
@@ -486,13 +449,10 @@ export default function PrivacyPolicy() {
                 information may be processed in the U.S. and other countries with different data protection laws.
               </p>
               {copied === 'international' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Contact */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-diva-navy-950 text-white rounded-lg shadow-sm p-8 mb-8"
             >
               <SectionHeader id="contact" icon={Phone} title="Questions or privacy requests?" onCopy={handleCopy} titleClassName="text-diva-pink-300"
@@ -508,13 +468,10 @@ export default function PrivacyPolicy() {
                 </div>
               </div>
               {copied === 'contact' && <p className="mt-3 text-xs text-green-200">Link copied!</p>}
-            </motion.section>
+            </section>
 
             {/* Changes */}
-            <motion.section
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+            <section
               className="bg-gray-100 rounded-lg p-6 text-center"
             >
               <h3 id="changes" className="scroll-mt-28 text-xl font-semibold text-slate-700 mb-2">
@@ -531,7 +488,7 @@ export default function PrivacyPolicy() {
                 © {new Date().getFullYear()} Dazzle Divas Cleaning LLC
               </p>
               {copied === 'changes' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
-            </motion.section>
+            </section>
           </div>
         </div>
       </div>

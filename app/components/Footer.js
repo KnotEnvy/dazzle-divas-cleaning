@@ -41,7 +41,7 @@ function FooterLinks({ title, links }) {
       <h3 className="mb-1 font-semibold text-white">{title}</h3>
       <ul>
         {links.map(({ href, label }) => (
-          <li key={href}><Link href={href}>{label}</Link></li>
+          <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>
         ))}
       </ul>
     </div>
@@ -78,14 +78,14 @@ export default function Footer() {
             {serviceAreas.map(({ name, href }, index) => (
               <Fragment key={name}>
                 {index > 0 && ' · '}
-                {href ? <Link className="whitespace-nowrap" href={href}>{name}</Link> : name}
+                {href ? <Link className="whitespace-nowrap" href={href} prefetch={false}>{name}</Link> : name}
               </Fragment>
             ))}
           </p>
         </div>
         <div className="mt-4 flex flex-wrap justify-between gap-x-6 text-xs leading-6 text-slate-400">
           <p>© {new Date().getFullYear()} Dazzle Divas Cleaning LLC. All rights reserved.</p>
-          <p><Link href="/privacy-policy">Privacy policy</Link> · <Link href="/terms-of-service">Terms of service</Link></p>
+          <p><Link href="/privacy-policy" prefetch={false}>Privacy policy</Link> · <Link href="/terms-of-service" prefetch={false}>Terms of service</Link></p>
         </div>
       </div>
     </footer>

@@ -64,10 +64,20 @@ export default function PolaroidStack({
   reducedMotion,
   onAnnounce,
   cardRef,
+  initialAction = null,
 }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [exitDirection, setExitDirection] = useState(-1);
+  const [currentIndex, setCurrentIndex] = useState(() => {
+    if (items.length <= 1) return 0;
+    if (initialAction?.type === 'stack-next') return 1;
+    if (initialAction?.type === 'stack-prev') return items.length - 1;
+    return 0;
+  });
+  const [isFlipped, setIsFlipped] = useState(
+    () => initialAction?.type === 'stack-flip'
+  );
+  const [exitDirection, setExitDirection] = useState(() =>
+    initialAction?.type === 'stack-prev' ? 1 : -1
+  );
 
   // Keep the same three photo fronts in SSR. Build the flip animation and
   // checklist only as the stack approaches the viewport or is activated.
