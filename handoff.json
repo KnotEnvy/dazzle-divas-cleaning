@@ -1,8 +1,8 @@
 {
   "handoff": {
-    "version": "1.3",
-    "generatedAt": "2026-11-01",
-    "generatedBy": "Astra coordinating Sol 6.1 medium implementation agents",
+    "version": "1.4",
+    "generatedAt": "2026-12-12",
+    "generatedBy": "Codex",
     "audience": "Next engineering/SEO team taking over site enhancements",
     "companionDocs": {
       "REVAMP-PLAN.md": "What and when — phases, status, open questions",
@@ -13,7 +13,7 @@
       "gotchas — three of these cost real debugging time in the last pass",
       "nextActions — prioritized, with the reasoning behind the ordering"
     ],
-    "oneLineSummary": "Phases 1–3 live since September 2026. PR #3 (Next 16.4.3 / React 19.3.1, server-side quote delivery with honeypot/validation/rate limiting, mobile fixes) merged and deployed to production 2026-11-01; all 27 sitemap pages verified 200. Owner updated EmailJS and the Google Business Profile 2026-11-01. Turnstile is optional and not yet enabled. Phase 4 on hold until the owner resumes it."
+    "oneLineSummary": "Phases 1–3 live since September 2026. PR #3 (Next 16.4.3 / React 19.3.1, server-side quote delivery with honeypot/validation/rate limiting, mobile fixes) merged and deployed to production 2026-11-01; all 27 sitemap pages verified 200. Owner updated EmailJS and the Google Business Profile 2026-11-01. Turnstile is optional and not yet enabled. Phase 4 foundation is in draft on phase4/foundation. The separate gallery replacement and production rollout are pending."
   },
   "project": {
     "name": "Dazzle Divas Cleaning",
@@ -42,9 +42,9 @@
   "currentState": {
     "lastDeployedCommit": "d464f24 — merge of PR #3 (secure quote delivery + Next 16)",
     "lastDeployedDate": "2026-11-01",
-    "branchInProgress": "none — fix/secure-quotes-next16 merged via PR #3",
-    "buildStatus": "Local Next 16.4.3 Webpack production build passes on Node 24.21.0; ESLint clean; 12 contact regression tests pass. Rebuilt local server: all 27 sitemap pages return 200 with one h1, canonical and raw JSON-LD; invalid/honeypot quote requests rejected without dispatch; 404 works.",
-    "securityAdvisory": "Production now runs Next 16.4.3; production dependencies audited clean (0 vulnerabilities) at merge. 16 moderate development-tool findings remain (not shipped).",
+    "branchInProgress": "phase4/foundation — draft against master, no production deployment",
+    "buildStatus": "2026-12-12 phase4/foundation on Node 24.21.0. ESLint clean, 12 mocked quote tests passed and production build passed after retrying the Next.js advisory reminder. All 27 sitemap pages returned 200 with one H1, unchanged titles and 151 unchanged JSON-LD blocks. No horizontal overflow or page errors at 375px and 1366px. Home hero and all eight FAQ answers present without JavaScript.",
+    "securityAdvisory": "Local npm audit on 2026-12-12 reported one moderate production dependency (Next.js) and eight development findings including a critical cross-spawn finding. Review upgrades separately. Dependency versions unchanged in this draft.",
     "phase1": "complete, merged, live, verified against production",
     "measurement": "fully live — GA4, Vercel Web Analytics, Vercel Speed Insights all confirmed firing in production 2026-09-02",
     "googleBusinessProfile": "live — place ID ChIJI7fTrsScs64RTY0NoDuFenI; direct review link https://g.page/r/CU2NDaA7hXpyEBM/review. Owner reports 2026-11-01 that the flagged fixes are done (primary category, 8 AM hours, Website button to www).",
@@ -52,7 +52,7 @@
     "pendingChanges": {
       "status": "DEPLOYED 2026-11-01 via PR #3. Kept for the record.",
       "contact": "Server-only dispatch, honeypot, bounded validation, rate limit, duplicate suppression, optional Turnstile. Owner updated EmailJS settings 2026-11-01. Production check 2026-11-01: invalid request -> 422, honeypot -> 202 ignored, neither dispatched. A real end-to-end test lead from the owner is still the final confirmation.",
-      "documentation": "Existing claims recorded as owner-confirmed third-party verified; Phase 4 on hold.",
+      "documentation": "Historical PR #3 record. Existing claims recorded as owner-confirmed third-party verified. The owner has since resumed Phase 4.",
       "mobile": "Compact mobile hero/badges/CTAs; shrinkable contact grid and controls; section clips horizontal entrance animation overflow. Homepage copy/claims verified unchanged by source comparison; rendered verification pending.",
       "framework": "Next 16.4.3, React 19.3.1, ESLint 9 flat config, TypeScript 5.9.3. Explicit Webpack builds for existing favicon compatibility. No deployment yet.",
       "lint": "Clean after deterministic decorative sparkle values, Next Link internal navigation and removal of obsolete lint suppressions.",
@@ -66,7 +66,8 @@
         "browser": "2026-11-01: local production build rendered in headless Chromium at 375px and 1366px on 5 templates — no horizontal overflow; mobile hero, form and sticky bar fit. One React #418 hydration warning seen once on a cold first load and not reproducible in 7 further runs; watch for it.",
         "production": "2026-11-01: 27/27 sitemap URLs 200, 7 JSON-LD blocks and one h1 in home HTML, robots.txt has no Disallow, 404 page works."
       }
-    }
+    },
+    "phase4": "Server-rendered home, immediate hero copy, photo verification and reporting links, existing sink pair, preserved marketing claims, reduced motion, shared palette and type scale. Keep info@dazzledivascleaning.com."
   },
   "environment": {
     "required": [
@@ -250,16 +251,11 @@
     {
       "id": 4,
       "name": "Visual revamp",
-      "status": "on_hold_by_owner_2026-10-31",
-      "estimate": "2-3 weeks; design exploration can start any time",
-      "blockedBy": "Phase 0 baseline must be captured first, or the revamp is unmeasurable",
+      "status": "foundation_in_review",
       "items": [
-        "Consolidate the design system — one color source of truth, one type scale; retire the legacy CSS variables in globals.css",
-        "Decompose app/components/testSite.js (~1,040 lines, one client component) into section components",
-        "Convert static sections to server components — currently ~200 KB compressed JS to render what is mostly a brochure",
-        "Real photography: before/after pairs from actual turnovers, plus the team. Current portfolio is 2024 decor shots, not evidence of cleaning",
-        "Motion discipline; honour prefers-reduced-motion throughout",
-        "Rebuild home around one question: does a host understand in 5 seconds what we do and how to book it"
+        "Server-rendered home, immediate hero copy, photo verification and reporting links, existing sink pair, preserved marketing claims, reduced motion, shared palette and type scale. Keep info@dazzledivascleaning.com.",
+        "Nine-photo portfolio isolated in app/components/home/GallerySection.js for the separate gallery work. Further turnover and team photography pending.",
+        "Record GA4 and GSC baselines and repeat production Lighthouse measurements after deployment."
       ],
       "doneWhen": "Live, and GA4 shows a higher call+form conversion rate than the Phase 0 baseline"
     }
@@ -271,8 +267,8 @@
       "severity": "do-not-undo"
     },
     {
-      "rule": "Phase 4 visual revamp is on hold",
-      "detail": "Owner 2026-10-31 authorized contact protection/reliability, framework security upgrade and targeted mobile repairs only.",
+      "rule": "Phase 4 foundation authorized, owner direction updated 2026-12-12",
+      "detail": "Prioritize short-term rental hosts and small property managers. Keep both header treatments, all claims and the public info@dazzledivascleaning.com address.",
       "severity": "scope"
     },
     {
@@ -294,11 +290,11 @@
       "rule": "The home header is untinted glass — this is a decision, not a bug",
       "detail": "backdrop-blur-md with a fully transparent background and text-diva-pink-400 links. Three treatments were built and tested on real devices (solid bg-white/95, frosted bg-white/70 + blur, and untinted); the owner chose untinted. Pink-400 on a white section measures 2.65:1, below the WCAG AA 4.5:1 minimum. This trade-off is known and accepted. If it must ever pass AA, the lever is a DARKER LINK COLOR (diva-pink-700 measures 6.0:1), not a background tint — the tint is the part that was rejected.",
       "severity": "do-not-undo",
-      "file": "app/components/testSite.js"
+      "file": "app/components/home/HomeHeader.js"
     },
     {
       "rule": "Marketing pages and home deliberately do not match",
-      "detail": "shell/SiteHeader.js uses dark glass (bg-slate-900/90, white text); home uses untinted light glass. Owner confirmed both should stay. Unifying them is a Phase 4 design decision, not a bug fix.",
+      "detail": "shell/SiteHeader.js uses dark glass (bg-slate-900/90, white text); home uses untinted light glass. Owner confirmed both should stay.",
       "severity": "do-not-undo"
     },
     {
@@ -309,7 +305,7 @@
     },
     {
       "rule": "Accordion answers stay mounted in the DOM",
-      "detail": "Never {isOpen && <answer/>}. Open/closed is a CSS grid-template-rows 0fr/1fr transition on a wrapper with overflow-hidden. Applies to FAQ.js, faq/FAQAccordion.js, service/ServiceFAQ.js. This single change took /faq from 355 to 1,117 crawlable words.",
+      "detail": "Never {isOpen && <answer/>}. Open/closed is a CSS grid-template-rows 0fr/1fr transition on a wrapper with overflow-hidden. Applies to home/FAQAccordion.js, faq/FAQAccordion.js, service/ServiceFAQ.js. This single change took /faq from 355 to 1,117 crawlable words.",
       "severity": "regression-risk"
     },
     {
@@ -334,7 +330,7 @@
     },
     {
       "rule": "Every new route updates five places",
-      "detail": "app/sitemap.js, public/llms.txt, the relevant home-page array in testSite.js, the dropdown lists in shell/SiteHeader.js (services / cities / resources), and the Footer arrays. Exception: a new guide only needs an entry in app/components/guides/guides.js plus an llms.txt line — the sitemap imports the registry.",
+      "detail": "app/sitemap.js, public/llms.txt, the relevant array in home/ServicesSection.js or home/AreasSection.js, the dropdown lists in shell/SiteHeader.js (services / cities / resources), and the Footer arrays. Exception: a new guide only needs an entry in app/components/guides/guides.js plus an llms.txt line — the sitemap imports the registry.",
       "severity": "consistency"
     },
     {
@@ -360,14 +356,13 @@
   ],
   "architecture": {
     "entryPoints": {
-      "home": "app/page.js -> app/components/Main.js -> app/components/testSite.js (wrapped in Layout)",
+      "home": "app/page.js -> app/components/Main.js -> home/ sections and FAQ.js inside Layout",
       "marketingPages": "app/(marketing)/layout.jsx -> PageShell (SiteHeader + Footer + StickyQuotePill + MotionConfig)",
-      "note": "Home does NOT use the marketing route group — it owns its own header inside testSite.js"
+      "note": "Home uses home/HomeHeader.js with untinted glass. Marketing pages retain shell/SiteHeader.js."
     },
     "keyFiles": {
       "app/layout.js": "Root metadata, title template, LocalBusiness + WebSite + Organization JSON-LD (plain script tags)",
       "app/page.js": "Server component. Computes lastYear, sets revalidate = 86400",
-      "app/components/testSite.js": "The entire home page, ~1,040 lines, one client component. Phase 4 decomposition target.",
       "app/components/Analytics.js": "GA4 + Vercel Analytics + Speed Insights + delegated click tracking",
       "app/lib/analytics.js": "track() helper and EVENTS map",
       "app/api/quote/route.js": "Server-side lead capture — validation, honeypot, IP rate limit, logging, optional webhook",
@@ -380,7 +375,8 @@
       "docs/review-engine.md": "Owner playbook: short links, post-job ask flow, SMS/email templates, GBP completeness checklist",
       "public/llms.txt": "AI-agent discoverability file — keep in sync with routes",
       "app/manifest.js": "Web app manifest",
-      "AGENTS.md": "Conventions and decisions — read before editing anything"
+      "AGENTS.md": "Conventions and decisions — read before editing anything",
+      "app/components/home/": "Main.js composes server sections. HomeHeader, CompareServices, GallerySection, ReviewCarousel and FAQAccordion handle interaction. Keep hero text visible without JavaScript."
     },
     "routes": [
       "/",
@@ -504,6 +500,23 @@
       "capturedAt": "2026-11-01",
       "method": "Lighthouse 12 CLI, simulated throttling, median of 3, production",
       "mobileLCPNote": "Home mobile LCP 6.7 s is 93% render delay on the hero paragraph (opacity-0 entrance animation waiting on hydration), not image load."
+    },
+    "phase4HomeMobile": {
+      "capturedAt": "2026-12-12",
+      "method": "Local production builds, Lighthouse 12.8.2, simulated throttling, median of 3. Production includes Cloudflare and analytics.",
+      "before": {
+        "performance": 89,
+        "lcpSeconds": 3.7
+      },
+      "foundation": {
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpSeconds": 2.53,
+        "cls": 0,
+        "tbtMs": 104
+      }
     }
   },
   "gotchas": [
@@ -605,7 +618,7 @@
       "priority": 3,
       "action": "Capture the GSC/GA4 baseline rows",
       "detail": "Lighthouse done 2026-11-01. Pull GSC impressions/average position and the GA4 60-day call+form conversion rate.",
-      "why": "The rank snapshot exists; Lighthouse and the dashboard rows are the missing baseline pieces.",
+      "why": "The rank snapshot and Lighthouse baseline exist. The dashboard figures are still missing.",
       "effort": "an hour",
       "owner": "next team"
     },
@@ -628,11 +641,11 @@
     {
       "priority": 6,
       "action": "Phase 4 visual revamp",
-      "detail": "Design system consolidation, testSite.js decomposition, server-component conversion, real photography.",
+      "detail": "Review the draft foundation and separate gallery. Collect more before/after and team photos.",
       "why": "Multiplies conversion on the traffic Phases 2 and 3 bring in. Deliberately last.",
       "effort": "2-3 weeks",
       "owner": "next team",
-      "gate": "On hold by explicit owner instruction 2026-10-31. Do not start until owner resumes, even if baseline exists."
+      "gate": "Owner review and release decision pending."
     }
   ]
 }

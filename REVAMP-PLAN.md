@@ -1,11 +1,11 @@
 # Dazzle Divas — Revamp Plan
 
-**Status reconciled 1 Nov 2026:** Phases 1, 2 engineering, and 3 content are live. PR #3 —
+**Status reconciled 12 Dec 2026.** Phases 1, 2 engineering, and 3 content are live. PR #3 —
 server-side quote delivery and spam protection, Next.js 16 / React 19, mobile fixes — merged and
 deployed 1 Nov; all 27 sitemap pages verified 200 in production. The owner updated EmailJS and
 fixed the Google Business Profile items (category, 8 AM hours, www Website button) on 1 Nov.
-Phase 0 instrumentation is live; Lighthouse and dashboard baselines remain incomplete.
-Phase 2 business activities continue. **Phase 4 is on hold at the owner's request.**
+Phase 0 instrumentation is live. The Lighthouse baseline is recorded. GA4 and GSC figures are pending.
+Phase 2 business activities continue. **Phase 4 foundation is in draft on `phase4/foundation`.**
 Existing marketing claims are third-party verified for this market, reaffirmed by the owner
 31 Oct; preserve them.
 
@@ -183,19 +183,34 @@ never explicitly targeted.
 
 ---
 
-## Phase 4 — Visual revamp (2–3 weeks; design exploration can start any time)
+## Phase 4 — Visual revamp
 
-- [ ] Consolidate the design system — one colour source of truth, one type scale; retire the legacy
-      CSS variables in `globals.css`
-- [ ] Decompose `testSite.js` (~1,040 lines, one client component) into section components
-- [ ] Convert static sections to server components — currently ~200 KB compressed JS to render what
-      is mostly a brochure
-- [ ] Real photography: before/after pairs from actual turnovers, plus the team. Current portfolio
-      is 2024 decor shots, not evidence of cleaning
-- [ ] Motion discipline; honour `prefers-reduced-motion` throughout
-- [ ] Rebuild home around one question: does a host understand in 5 seconds what we do and how to
-      book it
-- [ ] **Do not** restyle the home header without reading AGENTS.md → Header treatment first
+**Foundation in review, 12 Dec 2026.** These checks describe the branch. Production remains unchanged.
+
+- [x] Centralize the brand colors, warm sand and fluid type scale in `tailwind.config.js`. Retire the duplicate CSS variables.
+- [x] Replace `testSite.js` with server-rendered home sections composed in `Main.js`. Isolate menu, modal, gallery, review and FAQ state.
+- [x] Show the service, turnaround, photo verification, property management reports and quote link immediately. Keep the existing claims, computed year and public email.
+- [x] Move the service page’s existing sink photos ahead of the service cards. Pair the swan photo with a navy hero and use pink for accents.
+- [x] Render hero copy without animation or hydration. Respect reduced motion for Framer Motion, decoration and scrolling.
+- [x] Preserve the untinted glass and pink-400 links. Use the existing collapsed menu at tablet widths to avoid overlap.
+- [ ] Review the separate gallery replacement for `home/GallerySection.js`. The nine original images, captions and order remain in this draft.
+- [ ] Collect further turnover pairs and team photos from the owner.
+- [ ] Capture the GA4 and GSC baseline and repeat Lighthouse against production after deployment.
+
+**Local verification, 12 Dec 2026.** Lint, 12 mocked contact tests and the production build passed.
+All 27 sitemap pages returned 200. Headless Chromium showed one H1 and no horizontal overflow
+on every page at 375px and 1366px. Titles and all 151 JSON-LD blocks matched the original HTML.
+With JavaScript disabled the hero remained visible and all eight FAQ answers were in the DOM.
+
+| Home mobile, Lighthouse 12 | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| Production, 1 Nov | 63 | 98 | 79 | 100 | 6.7 s | 0 | 341 ms |
+| Local before, 12 Dec | 89 | 98 | 96 | 100 | 3.7 s | 0 | 122 ms |
+| Local foundation, 12 Dec | 97 | 100 | 96 | 100 | 2.5 s | 0 | 104 ms |
+
+Each value is the median of three runs with simulated throttling. The local builds omit production
+analytics and Cloudflare. The local comparison best isolates the design change. Mobile LCP moved
+from the animated paragraph to the swan photo.
 
 **Done when:** live, and GA4 shows a higher call+form conversion rate than the Phase 0 baseline.
 
