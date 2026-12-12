@@ -53,34 +53,31 @@ const faqSchema = {
 
 export default function FAQ() {
   return (
-    <section id="faq" className="py-20 bg-white" aria-labelledby="faq-heading">
+    <section id="faq" className="py-20 bg-diva-sand-50 md:py-28" aria-labelledby="faq-heading">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <div className="container mx-auto grid gap-10 px-6 lg:grid-cols-[2fr_3fr] lg:gap-20">
-        <div>
-          <p className="eyebrow">Frequently Asked Questions</p>
-          <h2 id="faq-heading" className="section-title mt-3">Cleaning Questions, Answered</h2>
-          <p className="mt-5 text-lead text-slate-600">
-            Everything you need to know about booking Dazzle Divas Cleaning for
-            your Volusia County home or vacation rental.
-          </p>
+      <div className="container mx-auto grid items-start gap-10 px-6 lg:grid-cols-[2fr_3fr] lg:gap-20">
+        <div className="contents lg:sticky lg:top-28 lg:block">
+          <div>
+            <p className="eyebrow">Frequently Asked Questions</p>
+            <h2 id="faq-heading" className="section-title mt-3">Cleaning Questions, Answered</h2>
+            <p className="mt-5 text-lead text-slate-600">
+              Everything you need to know about booking Dazzle Divas Cleaning for
+              your Volusia County home or vacation rental.
+            </p>
+          </div>
+          <div className="order-last lg:mt-10">
+            <p className="mb-4 text-slate-600">
+              Don&apos;t see your question? Give us a call — we&apos;re happy to
+              talk through your property.
+            </p>
+            <a href="tel:+13863015775" className="quote-link">Call (386) 301-5775</a>
+          </div>
         </div>
         <FAQAccordion faqs={faqs} />
-      </div>
-      <div className="mt-12 px-6 text-center">
-        <p className="text-slate-600 mb-4">
-          Don&apos;t see your question? Give us a call — we&apos;re happy to
-          talk through your property.
-        </p>
-        <a
-          href="tel:+13863015775"
-          className="quote-link"
-        >
-          Call (386) 301-5775
-        </a>
       </div>
     </section>
   );

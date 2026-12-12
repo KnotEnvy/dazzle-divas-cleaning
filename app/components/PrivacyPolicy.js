@@ -2,7 +2,8 @@
 
 import { scrollBehavior } from '../hooks/useSmoothScroll';
 import React, { useEffect, useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   ShieldCheck,
   Lock,
@@ -253,7 +254,7 @@ export default function PrivacyPolicy() {
                 onClick={() => setSimpleMode((s) => !s)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs transition-colors ${
                   simpleMode
-                    ? 'bg-gradient-to-r from-diva-pink-500 to-diva-navy-950 text-white'
+                    ? 'bg-diva-navy-950 text-white'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -266,7 +267,7 @@ export default function PrivacyPolicy() {
       </header>
 
       {/* Main */}
-      <main id="policy-root" className="container mx-auto px-4 py-10 max-w-6xl">
+      <div id="policy-root" className="container mx-auto px-4 py-10 max-w-6xl">
         <div className="grid lg:grid-cols-[260px,1fr] gap-8">
           <Toc sections={sections} activeId={activeId} />
           <div>
@@ -332,7 +333,7 @@ export default function PrivacyPolicy() {
                   <p>Messages, emails, call notes related to scheduling, support, and service quality.</p>
                 </div>
               </div>
-              {copied === 'collect' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'collect' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Use */}
@@ -356,7 +357,7 @@ export default function PrivacyPolicy() {
                 <li>Protect our staff and clients; detect, prevent, or address fraud/security issues.</li>
                 <li>Comply with legal obligations and enforce our Terms.</li>
               </ul>
-              {copied === 'use' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'use' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Legal & Sharing */}
@@ -397,7 +398,7 @@ export default function PrivacyPolicy() {
                   </div>
                 </div>
               </div>
-              {copied === 'legal' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'legal' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Cookies */}
@@ -420,7 +421,7 @@ export default function PrivacyPolicy() {
                 <li>You can control cookies via your browser settings.</li>
                 <li>Blocking some cookies may impact site functionality.</li>
               </ul>
-              {copied === 'cookies' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'cookies' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Retention */}
@@ -441,7 +442,7 @@ export default function PrivacyPolicy() {
                 <li>Invoices and financial records retained as required by law (e.g., 7 years).</li>
                 <li>We use reasonable administrative, technical, and physical safeguards to protect data.</li>
               </ul>
-              {copied === 'retention' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'retention' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Rights */}
@@ -465,7 +466,7 @@ export default function PrivacyPolicy() {
               <p className="text-sm text-gray-600 mt-3">
                 To exercise rights, contact us using the details below.
               </p>
-              {copied === 'rights' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'rights' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* International */}
@@ -484,7 +485,7 @@ export default function PrivacyPolicy() {
                 We are based in the United States. If you access our services from outside the U.S., you understand your
                 information may be processed in the U.S. and other countries with different data protection laws.
               </p>
-              {copied === 'international' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'international' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Contact */}
@@ -494,7 +495,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-diva-navy-950 text-white rounded-lg shadow-sm p-8 mb-8"
             >
-              <SectionHeader id="contact" icon={Phone} title="Questions or Privacy Requests?" onCopy={handleCopy} titleClassName="text-diva-pink-500"
+              <SectionHeader id="contact" icon={Phone} title="Questions or Privacy Requests?" onCopy={handleCopy} titleClassName="text-diva-pink-300"
  />
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2 text-white/90">
@@ -526,14 +527,14 @@ export default function PrivacyPolicy() {
               <p className="text-sm text-gray-600 mb-2">
                 We may update this Policy as needed. We’ll revise the “Last Updated” date above when we do.
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-600">
                 © {new Date().getFullYear()} Dazzle Divas Cleaning LLC
               </p>
-              {copied === 'changes' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'changes' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

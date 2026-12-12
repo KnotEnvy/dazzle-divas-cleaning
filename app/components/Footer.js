@@ -3,6 +3,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   MapPin,
   Phone,
@@ -55,7 +56,7 @@ const ContactItem = ({ icon: Icon, children, href, delay = 0 }) => {
       {href ? (
         <a
           href={href}
-          className="flex items-center [overflow-wrap:anywhere] text-gray-300 hover:text-diva-pink-500 transition-colors duration-300 group-hover:translate-x-1 transform"
+          className="flex items-center [overflow-wrap:anywhere] text-gray-300 hover:text-diva-pink-300 transition-colors duration-300 group-hover:translate-x-1 transform"
         >
           <Icon className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform duration-300" />
           {children}
@@ -80,7 +81,7 @@ const ServiceLink = ({ icon: Icon, children, href = "/#services", delay = 0 }) =
     >
       <Link
         href={href}
-        className="flex items-center text-gray-300 hover:text-diva-pink-500 transition-colors duration-300 group hover:translate-x-1 transform"
+        className="flex items-center text-gray-300 hover:text-diva-pink-300 transition-colors duration-300 group hover:translate-x-1 transform"
       >
         <Icon className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform duration-300" />
         {children}
@@ -111,6 +112,38 @@ const SocialIcon = ({ icon: Icon, href, label, delay = 0 }) => {
     </motion.a>
   );
 };
+
+function FooterSparkles() {
+  const reducedMotion = useReducedMotion();
+  if (reducedMotion) return null;
+
+  return (
+    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+      {Array.from({ length: 6 }).map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute text-diva-pink-500 opacity-20"
+          style={{
+            left: `${(i * 37 + 11) % 100}%`,
+            top: `${(i * 53 + 17) % 100}%`,
+          }}
+          animate={{
+            scale: [0.5, 1, 0.5],
+            rotate: [0, 180, 360],
+            opacity: [0.1, 0.3, 0.1],
+          }}
+          transition={{
+            duration: 4 + (i * 7 % 20) / 10,
+            repeat: Infinity,
+            delay: (i * 3 % 20) / 10,
+          }}
+        >
+          <Sparkles className="w-6 h-6" />
+        </motion.div>
+      ))}
+    </div>
+  );
+}
 
 export default function Footer() {
   const [hoveredStar, setHoveredStar] = useState(null);
@@ -150,32 +183,8 @@ export default function Footer() {
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-diva-gold-500 opacity-5 rounded-full filter blur-3xl"></div>
         </div>
 
-        {/* Animated Sparkles */}
-        <div className="absolute inset-0 pointer-events-none motion-reduce:hidden">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute text-diva-pink-500 opacity-20"
-              style={{
-                left: `${(i * 37 + 11) % 100}%`,
-                top: `${(i * 53 + 17) % 100}%`,
-              }}
-              animate={{
-                scale: [0.5, 1, 0.5],
-                rotate: [0, 180, 360],
-                opacity: [0.1, 0.3, 0.1],
-              }}
-              transition={{
-                duration: 4 + (i * 7 % 20) / 10,
-                repeat: Infinity,
-                delay: (i * 3 % 20) / 10,
-              }}
-            >
-              <Sparkles className="w-6 h-6" />
-            </motion.div>
-          ))}
-        </div>
-        
+        <FooterSparkles />
+
         <div className="relative z-10 container mx-auto px-4 py-16">
           {/* Main Footer Content */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
@@ -251,7 +260,7 @@ export default function Footer() {
                 >
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-[44px] items-center text-gray-300 hover:text-diva-pink-500 transition-colors duration-300 hover:translate-x-1 transform"
+                    className="inline-flex min-h-[44px] items-center text-gray-300 hover:text-diva-pink-300 transition-colors duration-300 hover:translate-x-1 transform"
                   >
                     {link.label}
                   </Link>
@@ -329,7 +338,7 @@ export default function Footer() {
             viewport={{ once: true }}
             className="border-t border-gray-700 pt-8 mb-8"
           >
-            <h4 className="text-center text-lg font-semibold mb-4 text-diva-pink-500">
+            <h4 className="text-center text-lg font-semibold mb-4 text-diva-pink-300">
               Proudly Serving Volusia County
             </h4>
             <div className="flex flex-wrap justify-center items-center gap-4 text-sm text-gray-300">
@@ -371,10 +380,10 @@ export default function Footer() {
                 © {currentYear} Dazzle Divas Cleaning LLC. All rights reserved.
               </div>
               <div className="flex items-center space-x-6 text-sm text-gray-400">
-                <Link href="/privacy-policy" className="hover:text-diva-pink-500 transition-colors duration-300">
+                <Link href="/privacy-policy" className="hover:text-diva-pink-300 transition-colors duration-300">
                   Privacy Policy
                 </Link>
-                <Link href="/terms-of-service" className="hover:text-diva-pink-500 transition-colors duration-300">
+                <Link href="/terms-of-service" className="hover:text-diva-pink-300 transition-colors duration-300">
                   Terms of Service
                 </Link>
                 <span className="flex items-center">

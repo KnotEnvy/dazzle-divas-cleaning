@@ -70,7 +70,7 @@ export default function GallerySection() {
                   </div>
                   <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <div className="bg-pink-500 text-xs px-2 py-1 rounded-full inline-block mb-2">{image.category}</div>
-                    <h3 className="font-bold text-lg">{image.title}</h3>
+                    <span className="block font-bold text-lg">{image.title}</span>
                   </div>
                   <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <Camera className="w-6 h-6 text-white" />

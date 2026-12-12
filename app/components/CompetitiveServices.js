@@ -11,7 +11,7 @@ import {
   ChevronRight, Play, ExternalLink, MessageCircle, Mail, ChevronDown
 } from 'lucide-react';
 
-const CompetitiveServicesPage = ({ onClose }) => {
+const CompetitiveServicesPage = ({ onClose, lastYear }) => {
   const [activeTab, setActiveTab] = useState('overview');
 
   // Competitive positioning against others
@@ -63,7 +63,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
       guarantee: "Guest review protection",
       availability: "Same-day available",
       badge: "Most Popular",
-      badgeColor: "bg-pink-500",
+      badgeColor: "bg-pink-700",
       gradient: "from-pink-500 to-pink-600",
       description: "While other cleaning services treat your vacation rental like a regular house, we understand that your guest reviews and booking success depend on hospitality-grade cleanliness. Every surface, every detail, every amenity is prepared to hospitality industry standards.",
       detailedFeatures: [
@@ -126,7 +126,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
       guarantee: "Same response time",
       availability: "24/7 including holidays",
       badge: "Emergency Ready",
-      badgeColor: "bg-red-500",
+      badgeColor: "bg-red-700",
       gradient: "from-red-500 to-red-600",
       description: "Unexpected checkout mess? Last-minute booking? Guest complaint about cleanliness? We're the only service in Volusia County with guaranteed same-day emergency turnovers. When your reviews and revenue are on the line, we respond immediately.",
       detailedFeatures: [
@@ -189,7 +189,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
       guarantee: "Portfolio performance tracking",
       availability: "Priority scheduling",
       badge: "Pro Service",
-      badgeColor: "bg-blue-500",
+      badgeColor: "bg-blue-700",
       gradient: "from-blue-500 to-blue-600",
       description: "Managing multiple vacation rentals requires a different approach than single-property owners. We provide dedicated account management, volume pricing, priority scheduling, and performance tracking specifically designed for property management companies and multi-unit owners.",
       detailedFeatures: [
@@ -252,7 +252,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
       guarantee: "Move-in ready standard",
       availability: "Scheduled in advance",
       badge: "Seasonal Special",
-      badgeColor: "bg-purple-500",
+      badgeColor: "bg-purple-700",
       gradient: "from-purple-500 to-purple-600",
       description: "More than deep cleaning - we completely reset and refresh your vacation rental for the new season. This includes deep cleaning, maintenance check, seasonal decor updates, guest amenity restocking, and photography-ready staging.",
       detailedFeatures: [
@@ -313,48 +313,42 @@ const CompetitiveServicesPage = ({ onClose }) => {
       icon: Award,
       title: "Vacation Rental Specialists",
       description: "Unlike general cleaners, we understand guest expectations, hospitality standards, and what creates 5-star reviews.",
-      stat: "98% guest satisfaction vs 78% industry average",
-      color: "text-pink-600"
+      stat: "98% guest satisfaction vs 78% industry average"
     },
     {
       icon: Clock,
       title: "Fastest Turnovers in Market",
       description: "2-4 hour guaranteed turnovers vs 4-8 hours from competitors. Your property is ready when guests arrive.",
-      stat: "50% faster than traditional services",
-      color: "text-blue-600"
+      stat: "50% faster than traditional services"
     },
     {
       icon: Shield,
       title: "Review Protection Guarantee",
       description: "Your guest reviews are guaranteed. If cleanliness affects a review, we'll re-clean for free and work with you to address concerns.",
-      stat: "Zero negative cleanliness reviews in 2024",
-      color: "text-green-600"
+      stat: `Zero negative cleanliness reviews in ${lastYear}`
     },
     {
       icon: Zap,
       title: "24/7 Emergency Availability",
       description: "Last-minute booking? Checkout disaster? We're the only service with true emergency availability in Volusia County.",
-      stat: "2-hour emergency response time",
-      color: "text-red-600"
+      stat: "2-hour emergency response time"
     },
     {
       icon: TrendingUp,
       title: "Proven Revenue Impact",
       description: "Clean, well-maintained properties book for 15-20% higher rates and get more bookings. We're an investment, not an expense.",
-      stat: "$2,400 average annual revenue increase",
-      color: "text-purple-600"
+      stat: "~20% average revenue increase reported by hosts"
     },
     {
       icon: Users,
       title: "Hospitality Industry Training",
       description: "Our team is trained in hospitality standards, not just house cleaning. We think like hotel housekeepers, not house cleaners.",
-      stat: "500+ hours of specialized training per team member",
-      color: "text-cyan-600"
+      stat: "500+ hours of specialized training per team member"
     }
   ];
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 overflow-y-auto">
+    <div className="h-full overflow-y-auto overscroll-contain bg-white">
       <div className="min-h-screen bg-white">
         
         {/* Header */}
@@ -365,13 +359,13 @@ const CompetitiveServicesPage = ({ onClose }) => {
                 <Image src="/images/Divas_logo-pink.jpg" alt="Dazzle Divas" width={40} height={40} className="h-10 w-10 rounded-full" />
                 <div>
                   <h2 className="text-lg font-bold text-slate-900">Our Services</h2>
-                  <p className="text-xs text-slate-600">Vacation Rental Cleaning Specialists</p>
+                  <p className="hidden text-xs text-slate-600 sm:block">Vacation Rental Cleaning Specialists</p>
                 </div>
               </div>
               
-              <div className="flex items-center space-x-4">
-                <a href="tel:+13863015775" className="bg-gradient-to-r from-pink-600 to-pink-700 text-white px-4 py-2 rounded-full font-semibold text-sm hover:shadow-lg transition-all duration-300">
-                  Call (386) 301-5775
+              <div className="flex items-center gap-1 sm:gap-4">
+                <a href="tel:+13863015775" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-diva-pink-700 px-4 text-sm font-semibold text-white">
+                  Call<span className="hidden sm:inline">&nbsp;(386) 301-5775</span>
                 </a>
                 <button 
                   onClick={onClose}
@@ -393,8 +387,8 @@ const CompetitiveServicesPage = ({ onClose }) => {
                 onClick={() => setActiveTab('overview')}
                 className={`py-4 px-2 border-b-2 font-medium text-sm whitespace-nowrap transition-colors duration-200 ${
                   activeTab === 'overview' 
-                    ? 'border-pink-500 text-pink-600' 
-                    : 'border-transparent text-slate-500 hover:text-slate-700'
+                    ? 'border-pink-600 text-pink-700'
+                    : 'border-transparent text-slate-600 hover:text-slate-700'
                 }`}
               >
                 Service Overview
@@ -403,8 +397,8 @@ const CompetitiveServicesPage = ({ onClose }) => {
                 onClick={() => setActiveTab('comparison')}
                 className={`py-4 px-2 border-b-2 font-medium text-sm whitespace-nowrap transition-colors duration-200 ${
                   activeTab === 'comparison' 
-                    ? 'border-pink-500 text-pink-600' 
-                    : 'border-transparent text-slate-500 hover:text-slate-700'
+                    ? 'border-pink-600 text-pink-700'
+                    : 'border-transparent text-slate-600 hover:text-slate-700'
                 }`}
               >
                 vs Competition
@@ -413,8 +407,8 @@ const CompetitiveServicesPage = ({ onClose }) => {
                 onClick={() => setActiveTab('details')}
                 className={`py-4 px-2 border-b-2 font-medium text-sm whitespace-nowrap transition-colors duration-200 ${
                   activeTab === 'details' 
-                    ? 'border-pink-500 text-pink-600' 
-                    : 'border-transparent text-slate-500 hover:text-slate-700'
+                    ? 'border-pink-600 text-pink-700'
+                    : 'border-transparent text-slate-600 hover:text-slate-700'
                 }`}
               >
                 Service Details
@@ -423,8 +417,8 @@ const CompetitiveServicesPage = ({ onClose }) => {
                 onClick={() => setActiveTab('why-us')}
                 className={`py-4 px-2 border-b-2 font-medium text-sm whitespace-nowrap transition-colors duration-200 ${
                   activeTab === 'why-us' 
-                    ? 'border-pink-500 text-pink-600' 
-                    : 'border-transparent text-slate-500 hover:text-slate-700'
+                    ? 'border-pink-600 text-pink-700'
+                    : 'border-transparent text-slate-600 hover:text-slate-700'
                 }`}
               >
                 Why Choose Us
@@ -474,7 +468,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
                       </div>
                       <div>
                         <h3 className="text-lg font-bold text-slate-900">{service.title}</h3>
-                        <p className="text-sm text-slate-500">{service.subtitle}</p>
+                        <p className="text-sm text-slate-600">{service.subtitle}</p>
                       </div>
                     </div>
 
@@ -482,16 +476,16 @@ const CompetitiveServicesPage = ({ onClose }) => {
 
                     <div className="space-y-2 mb-6">
                       <div className="flex justify-between text-sm">
-                        <span className="text-slate-500">Price:</span>
+                        <span className="text-slate-600">Price:</span>
                         <span className="font-semibold text-slate-900">{service.price}</span>
                       </div>
                       <div className="flex justify-between text-sm">
-                        <span className="text-slate-500">Duration:</span>
+                        <span className="text-slate-600">Duration:</span>
                         <span className="font-semibold text-slate-900">{service.duration}</span>
                       </div>
                       <div className="flex justify-between text-sm">
-                        <span className="text-slate-500">Availability:</span>
-                        <span className="font-semibold text-green-600">{service.availability}</span>
+                        <span className="text-slate-600">Availability:</span>
+                        <span className="font-semibold text-green-700">{service.availability}</span>
                       </div>
                     </div>
 
@@ -519,7 +513,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <button 
                     onClick={onClose}
-                    className="bg-white text-pink-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-colors duration-300 shadow-lg"
+                    className="bg-white text-pink-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-colors duration-300 shadow-lg"
                   >
                     Get Free Quote
                   </button>
@@ -555,7 +549,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
 
               {/* Comparison table */}
               <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden mb-12">
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Cleaning service comparison">
                   <table className="w-full">
                     <thead className="bg-slate-50">
                       <tr>
@@ -639,7 +633,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
                       "Revenue impact focus vs cost focus"
                     ].map((item, index) => (
                       <li key={index} className="flex items-start space-x-2 text-sm">
-                        <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />
+                        <CheckCircle className="w-4 h-4 text-green-700 flex-shrink-0 mt-0.5" />
                         <span className="text-green-800">{item}</span>
                       </li>
                     ))}
@@ -677,7 +671,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
                           </div>
                           <div>
                             <p className="font-semibold text-sm">{service.title}</p>
-                            <p className="text-xs text-slate-500">{service.price}</p>
+                            <p className="text-xs text-slate-600">{service.price}</p>
                           </div>
                         </div>
                       </button>
@@ -694,22 +688,22 @@ const CompetitiveServicesPage = ({ onClose }) => {
                       </div>
                       <div>
                         <h2 className="text-2xl font-bold text-slate-900">{selectedService.title}</h2>
-                        <p className="text-slate-500">{selectedService.subtitle}</p>
+                        <p className="text-slate-600">{selectedService.subtitle}</p>
                       </div>
                     </div>
 
                     <div className="grid md:grid-cols-3 gap-4 mb-8">
                       <div className="bg-slate-50 rounded-lg p-4">
-                        <p className="text-sm text-slate-500">Starting Price</p>
+                        <p className="text-sm text-slate-600">Starting Price</p>
                         <p className="text-lg font-bold text-slate-900">{selectedService.price}</p>
                       </div>
                       <div className="bg-slate-50 rounded-lg p-4">
-                        <p className="text-sm text-slate-500">Duration</p>
+                        <p className="text-sm text-slate-600">Duration</p>
                         <p className="text-lg font-bold text-slate-900">{selectedService.duration}</p>
                       </div>
                       <div className="bg-slate-50 rounded-lg p-4">
-                        <p className="text-sm text-slate-500">Availability</p>
-                        <p className="text-lg font-bold text-green-600">{selectedService.availability}</p>
+                        <p className="text-sm text-slate-600">Availability</p>
+                        <p className="text-lg font-bold text-green-700">{selectedService.availability}</p>
                       </div>
                     </div>
 
@@ -719,10 +713,10 @@ const CompetitiveServicesPage = ({ onClose }) => {
 
                     {/* Detailed features */}
                     <div className="space-y-6 mb-8">
-                      <h4 className="text-lg font-bold text-slate-900">What&apos;s Included</h4>
+                      <h3 className="text-lg font-bold text-slate-900">What&apos;s Included</h3>
                       {selectedService.detailedFeatures.map((category, index) => (
                         <div key={index} className="border border-slate-200 rounded-lg p-4">
-                          <h5 className="font-semibold text-slate-900 mb-3">{category.category}</h5>
+                          <h4 className="font-semibold text-slate-900 mb-3">{category.category}</h4>
                           <ul className="grid md:grid-cols-2 gap-2">
                             {category.items.map((item, itemIndex) => (
                               <li key={itemIndex} className="flex items-start space-x-2 text-sm">
@@ -736,8 +730,8 @@ const CompetitiveServicesPage = ({ onClose }) => {
                     </div>
 
                     {/* Competitive advantages */}
-                    <div className="bg-gradient-to-r from-pink-50 to-cyan-50 rounded-xl p-6 mb-8">
-                      <h4 className="text-lg font-bold text-slate-900 mb-4">Why This Service Beats Competition</h4>
+                    <div className="bg-diva-sand-100 rounded-xl p-6 mb-8">
+                      <h3 className="text-lg font-bold text-slate-900 mb-4">Why This Service Beats Competition</h3>
                       <div className="grid md:grid-cols-2 gap-3">
                         {selectedService.competitiveAdvantages.map((advantage, index) => (
                           <div key={index} className="flex items-start space-x-2">
@@ -750,7 +744,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
 
                     {/* Ideal for */}
                     <div>
-                      <h4 className="text-lg font-bold text-slate-900 mb-4">Ideal For</h4>
+                      <h3 className="text-lg font-bold text-slate-900 mb-4">Ideal For</h3>
                       <div className="grid md:grid-cols-3 gap-2">
                         {selectedService.idealFor.map((type, index) => (
                           <div key={index} className="bg-slate-100 rounded-lg px-3 py-2">
@@ -793,13 +787,13 @@ const CompetitiveServicesPage = ({ onClose }) => {
                     transition={{ duration: 0.6, delay: index * 0.1 }}
                     className="bg-white rounded-2xl p-6 shadow-lg border border-slate-200 hover:shadow-xl transition-all duration-300"
                   >
-                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full mb-4 ${benefit.color.replace('text-', 'bg-').replace('-600', '-100')}`}>
-                      <benefit.icon className={`w-6 h-6 ${benefit.color}`} />
+                    <div className="mb-4 inline-flex size-12 items-center justify-center rounded-full bg-diva-sand-100">
+                      <benefit.icon className="size-6 text-diva-pink-700" />
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 mb-3">{benefit.title}</h3>
                     <p className="text-slate-600 mb-4 leading-relaxed">{benefit.description}</p>
-                    <div className={`bg-slate-50 rounded-lg p-3 border-l-4 ${benefit.color.replace('text-', 'border-')}`}>
-                      <p className={`font-semibold text-sm ${benefit.color}`}>{benefit.stat}</p>
+                    <div className="rounded-lg border-l-4 border-diva-pink-600 bg-slate-50 p-3">
+                      <p className="text-sm font-semibold text-slate-800">{benefit.stat}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -817,7 +811,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <button 
                       onClick={onClose}
-                      className="bg-white text-pink-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-colors duration-300 shadow-lg"
+                      className="bg-white text-pink-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-colors duration-300 shadow-lg"
                     >
                       Get Your Free Quote
                     </button>

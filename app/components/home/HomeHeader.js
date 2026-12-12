@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { ArrowUp, Menu, X } from 'lucide-react';
 import { scrollBehavior } from '../../hooks/useSmoothScroll';
 
@@ -16,7 +17,12 @@ const navigation = [
   { name: 'Contact', href: '#contact' }
 ];
 
+function NavLink({ href, ...props }) {
+  return href.startsWith('#') ? <a href={href} {...props} /> : <Link href={href} {...props} />;
+}
+
 export default function HomeHeader() {
+  const reducedMotion = useReducedMotion();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -52,14 +58,11 @@ export default function HomeHeader() {
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'backdrop-blur-md shadow-lg' : 'bg-transparent'}`}>
         <nav className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            {/* Explicit label: the two spans below concatenate into
-                "Dazzle Divas CleaningVacation Rental Specialists" otherwise.
-                Matches the pattern already used in shell/SiteHeader.js. */}
-            <Link href="/" aria-label="Dazzle Divas Cleaning home" className="flex items-center space-x-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2">
+            <Link href="/" aria-label="Dazzle Divas Cleaning Vacation Rental Specialists home" className="flex items-center space-x-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2">
               <Image src="/images/Divas_logo-pink.jpg" alt="Dazzle Divas Cleaning logo" width={48} height={48} className="h-12 w-12 rounded-full" />
               <div>
                 <span className="block text-lg font-bold text-diva-pink-400">
-                  Dazzle Divas Cleaning
+                  Dazzle Divas Cleaning{' '}
                 </span>
                 <span className="block text-xs text-diva-pink-600">
                   Vacation Rental Specialists
@@ -69,13 +72,13 @@ export default function HomeHeader() {
 
             <div className="hidden lg:flex items-center space-x-8">
               {navigation.map((item) => (
-                <a
+                <NavLink
                   key={item.name}
                   href={item.href}
                   className="text-diva-pink-400 hover:text-pink-600 font-medium transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2"
                 >
                   {item.name}
-                </a>
+                </NavLink>
               ))}
               <a href="tel:+13863015775" className="bg-gradient-to-r from-pink-600 to-pink-700 text-white px-6 py-2 rounded-full font-semibold hover:shadow-lg transition-all duration-300">
                 Call Now
@@ -101,19 +104,20 @@ export default function HomeHeader() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
+              transition={reducedMotion ? { duration: 0 } : undefined}
               id="mobile-menu"
               className="lg:hidden bg-diva-navy-950 border-t border-white/10 overflow-hidden"
             >
               <div className="container mx-auto px-6 py-4 space-y-1">
                 {navigation.map((item) => (
-                  <a
+                  <NavLink
                     key={item.name}
                     href={item.href}
                     className="block text-white hover:text-diva-pink-300 font-medium py-3 min-h-[44px]"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {item.name}
-                  </a>
+                  </NavLink>
                 ))}
                 <a href="tel:+13863015775" className="!mt-4 block bg-pink-600 text-white px-6 py-3 rounded-full font-semibold text-center min-h-[44px]">
                   Call (386) 301-5775

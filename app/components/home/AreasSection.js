@@ -41,7 +41,7 @@ const serviceAreas = [
 
 export default function AreasSection() {
   return (
-    <section id="areas" className="bg-diva-sand-50 py-20 md:py-28">
+    <section id="areas" className="bg-white py-20 md:py-28">
       <div className="container mx-auto px-6">
         <p className="eyebrow">Service Areas</p>
         <h2 className="section-title mt-3 max-w-3xl">Vacation rental cleaning across Volusia County</h2>
@@ -54,13 +54,17 @@ export default function AreasSection() {
             <p className="font-semibold"><span className="text-section font-bold lg:block">15+</span> Cities Covered</p>
           </div>
           {serviceAreas.map(({ name, tagline, href }) => (
-            <Link key={href} href={href} className="group flex flex-col border-t border-diva-sand-200 pt-5 hover:border-diva-pink-600">
+            <article key={href} className="group relative flex flex-col border-t border-diva-sand-200 pt-5 hover:border-diva-pink-600">
               <h3 className="text-lg font-bold">{name}</h3>
               <p className="mb-4 mt-2 text-sm leading-relaxed text-slate-600">{tagline}</p>
-              <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-diva-pink-700 group-hover:underline">
-                View {name} cleaning details <ArrowRight aria-hidden size={16} className="shrink-0" />
-              </span>
-            </Link>
+              <Link
+                href={href}
+                aria-label={`City guide — View ${name} cleaning details`}
+                className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-diva-pink-700 after:absolute after:inset-0 group-hover:underline"
+              >
+                City guide <ArrowRight aria-hidden size={16} className="shrink-0" />
+              </Link>
+            </article>
           ))}
         </div>
       </div>

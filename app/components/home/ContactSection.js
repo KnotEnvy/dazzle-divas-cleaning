@@ -3,7 +3,7 @@ import ContactForm from '../ContactForm';
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="bg-slate-900 py-20 text-white md:py-28">
+    <section id="contact" className="border-b border-white/20 bg-slate-900 py-20 text-white md:py-28">
       <div className="container mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-2 lg:gap-20">
         <div className="min-w-0">
           <h2 className="section-title">Ready to Transform Your Vacation Rental?</h2>
@@ -46,19 +46,19 @@ export default function ContactSection() {
               </div>
             </div>
           </div>
-        </div>
-        <div className="min-w-0 text-center">
-          <ContactForm />
-        </div>
-        <div className="border-t border-white/20 pt-10 text-center lg:col-span-2">
-          <div className="flex items-center justify-center space-x-4 mb-4">
-            <Shield className="w-8 h-8 text-diva-pink-300" />
-            <h3 className="text-xl font-bold">100% Satisfaction Guarantee</h3>
+          <div className="mt-9 border-t border-white/20 pt-7">
+            <div className="flex items-center space-x-4 mb-4">
+              <Shield className="w-8 h-8 text-diva-pink-300" />
+              <h3 className="text-xl font-bold">100% Satisfaction Guarantee</h3>
+            </div>
+            <p className="leading-relaxed text-slate-200">
+              If you&apos;re not completely satisfied with our service, we&apos;ll return the next day and re-clean for free.
+              Your guest reviews are our priority.
+            </p>
           </div>
-          <p className="mx-auto max-w-2xl text-white/90">
-            If you&apos;re not completely satisfied with our service, we&apos;ll return the next day and re-clean for free.
-            Your guest reviews are our priority.
-          </p>
+        </div>
+        <div className="min-w-0">
+          <ContactForm />
         </div>
       </div>
     </section>

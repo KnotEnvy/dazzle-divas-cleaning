@@ -17,7 +17,7 @@ export default function Main({ lastYear }) {
       <HomeHeader />
       <HeroSection />
       <ProofSection />
-      <ServicesSection />
+      <ServicesSection lastYear={lastYear} />
       <GallerySection />
       <BenefitsSection lastYear={lastYear} />
       <TestimonialsSection />

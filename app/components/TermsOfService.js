@@ -2,7 +2,8 @@
 
 import { scrollBehavior } from '../hooks/useSmoothScroll';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   CreditCard,
   CalendarClock,
@@ -256,7 +257,7 @@ export default function TermsOfService() {
                 onClick={() => setSimpleMode((s) => !s)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs transition-colors ${
                   simpleMode
-                    ? 'bg-gradient-to-r from-diva-pink-500 to-diva-navy-950 text-white'
+                    ? 'bg-diva-navy-950 text-white'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -269,7 +270,7 @@ export default function TermsOfService() {
       </header>
 
       {/* Main */}
-      <main id="policy-root" className="container mx-auto px-4 py-10 max-w-6xl">
+      <div id="policy-root" className="container mx-auto px-4 py-10 max-w-6xl">
         <div className="grid lg:grid-cols-[260px,1fr] gap-8">
           <Toc sections={sections} activeId={activeId} />
           <div>
@@ -336,7 +337,7 @@ export default function TermsOfService() {
                   </p>
                 </div>
               </div>
-              {copied === 'payment' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'payment' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Scheduling & Cancellations */}
@@ -389,7 +390,7 @@ export default function TermsOfService() {
                   </div>
                 </div>
               </div>
-              {copied === 'scheduling' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'scheduling' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Scope */}
@@ -431,7 +432,7 @@ export default function TermsOfService() {
                   </p>
                 </div>
               </div>
-              {copied === 'scope' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'scope' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Vacation rental terms */}
@@ -489,7 +490,7 @@ export default function TermsOfService() {
                   </p>
                 </div>
               </div>
-              {copied === 'vacation' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'vacation' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Liability */}
@@ -521,7 +522,7 @@ export default function TermsOfService() {
                   <p><strong>Key/Access Liability:</strong> Client assumes responsibility for providing secure access methods. Lost or damaged keys/access devices are client’s responsibility.</p>
                 </div>
               </div>
-              {copied === 'liability' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'liability' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Confidentiality */}
@@ -562,7 +563,7 @@ export default function TermsOfService() {
                   </div>
                 </div>
               </div>
-              {copied === 'confidentiality' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'confidentiality' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Guarantee */}
@@ -577,7 +578,7 @@ export default function TermsOfService() {
                 Not thrilled? Tell us within 24 hours and we’ll come back to make it right at no extra charge.
               </WhatThisMeans>
 
-              <div className="bg-gradient-to-r from-diva-pink-500 to-blue-300/60 rounded-lg p-6">
+              <div className="rounded-xl border border-diva-sand-200 bg-diva-sand-50 p-6">
                 <h4 className="font-semibold text-gray-800 mb-3">24-Hour Satisfaction Guarantee</h4>
                 <p className="text-gray-700 mb-4">
                   If you&apos;re not completely satisfied with our service, contact us within 24 hours and we&apos;ll return to
@@ -588,7 +589,7 @@ export default function TermsOfService() {
                     Additional service requests are subject to extra charges.</p>
                 </div>
               </div>
-              {copied === 'guarantee' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'guarantee' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Dispute */}
@@ -620,7 +621,7 @@ export default function TermsOfService() {
                   </p>
                 </div>
               </div>
-              {copied === 'dispute' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'dispute' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Contact */}
@@ -630,7 +631,7 @@ export default function TermsOfService() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-diva-navy-950 text-white rounded-lg shadow-sm p-8 mb-8"
             >
-              <SectionHeader id="contact" icon={Phone} title="Questions or Concerns?" onCopy={handleCopy} titleClassName="text-diva-pink-500"
+              <SectionHeader id="contact" icon={Phone} title="Questions or Concerns?" onCopy={handleCopy} titleClassName="text-diva-pink-300"
   />
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
@@ -655,13 +656,13 @@ export default function TermsOfService() {
               <p className="text-sm text-gray-600 mb-2">
                 <strong>Dazzle Divas Cleaning LLC</strong> — Licensed & Insured Cleaning Services
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-600">
                 These terms are subject to change with 30 days’ notice. Current version effective {effectiveDate}.
               </p>
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

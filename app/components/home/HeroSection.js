@@ -21,19 +21,19 @@ export default function HeroSection() {
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-200 sm:gap-x-8 sm:text-base">
             <Link href="/services/vacation-rental-turnover" prefetch={false} className="group flex min-h-11 flex-col justify-center gap-1">
-              <span className="flex items-center gap-2 font-semibold underline-offset-4 group-hover:underline">
+              <span className="flex items-center gap-2 font-semibold underline decoration-diva-pink-300/70 underline-offset-4 group-hover:decoration-white">
                 <Camera className="text-diva-pink-300" size={18} aria-hidden /> Photo verification
               </span>
               <span className="text-xs text-slate-300 sm:text-sm">Vacation Rental Turnover</span>
             </Link>
             <Link href="/services/property-management" prefetch={false} className="group flex min-h-11 flex-col justify-center gap-1">
-              <span className="flex items-center gap-2 font-semibold underline-offset-4 group-hover:underline">
+              <span className="flex items-center gap-2 font-semibold underline decoration-diva-pink-300/70 underline-offset-4 group-hover:decoration-white">
                 <ClipboardList className="text-diva-pink-300" size={18} aria-hidden /> Monthly reports
               </span>
               <span className="text-xs text-slate-300 sm:text-sm">Property Management</span>
             </Link>
           </div>
-          <div className="mt-4 flex flex-col gap-2 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3 lg:text-sm xl:text-base">
+          <div id="hero-actions" className="mt-4 flex flex-col gap-2 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3 lg:text-sm xl:text-base">
             <a href="#contact" className="quote-link">
               Get Free Quote (24 Hours) <ArrowRight size={18} aria-hidden />
             </a>

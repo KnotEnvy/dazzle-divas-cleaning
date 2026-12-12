@@ -9,12 +9,25 @@
 }
 
 @layer components {
+  /* Offset all home anchors, including the replaceable portfolio. */
+  main section:is(#services, #portfolio, #why-choose-us, #testimonials, #areas, #faq, #contact) {
+    @apply scroll-mt-20;
+  }
+
   .section-title {
     @apply text-section font-bold text-balance;
   }
 
   .eyebrow {
     @apply text-sm font-semibold uppercase tracking-wider text-diva-pink-700;
+  }
+
+  .quote-field {
+    @apply w-full min-w-0 max-w-full rounded-xl border bg-white px-4 py-3 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-diva-pink-600;
+  }
+
+  .quote-field option {
+    @apply bg-white text-slate-900;
   }
 
   .quote-link {
