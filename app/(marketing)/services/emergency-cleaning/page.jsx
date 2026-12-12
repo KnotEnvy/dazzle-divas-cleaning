@@ -83,7 +83,7 @@ const steps = [
 const categories = [
   {
     icon: CalendarX,
-    name: 'Surprise Bookings',
+    name: 'Surprise bookings',
     items: [
       'Last-minute reservation just landed',
       'Rapid full turnover within window',
@@ -94,7 +94,7 @@ const categories = [
   },
   {
     icon: CloudRain,
-    name: 'Storm & Disaster',
+    name: 'Storm & disaster',
     items: [
       'Post-hurricane sanitization',
       'Water extraction coordination',
@@ -105,7 +105,7 @@ const categories = [
   },
   {
     icon: UserX,
-    name: 'Replacement Service',
+    name: 'Replacement service',
     items: [
       'No-show cleaner takeover',
       'Mid-turnover handoff possible',
@@ -116,7 +116,7 @@ const categories = [
   },
   {
     icon: ClipboardCheck,
-    name: 'Inspection Prep',
+    name: 'Inspection prep',
     items: [
       'Pre-inspection deep clean',
       'Code-ready bathrooms & kitchen',
@@ -129,7 +129,7 @@ const categories = [
 
 const tiers = [
   {
-    name: 'Same-Day',
+    name: 'Same-day',
     tagline: 'Booked by noon, done before guest arrival',
     price: 'Standard',
     priceSuffix: 'turnover rates',
@@ -143,7 +143,7 @@ const tiers = [
     ],
   },
   {
-    name: 'Within 4 Hours',
+    name: 'Within 4 hours',
     tagline: 'Most-booked emergency tier',
     price: 'Standard',
     priceSuffix: 'rate + emergency fee',
@@ -158,7 +158,7 @@ const tiers = [
     ],
   },
   {
-    name: 'Within 2 Hours',
+    name: 'Within 2 hours',
     tagline: 'True emergency dispatch',
     price: 'Standard',
     priceSuffix: 'rate + emergency fee',
@@ -209,21 +209,21 @@ const faqs = [
 const crossSell = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Scheduled turnovers with the same hospitality-grade standard, photo verification, and 2-4 hour guest-ready guarantee.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Building,
-    title: 'Property Management Service',
+    title: 'Property management service',
     description:
       'Multi-property hosts get a dedicated manager, calendar sync, monthly reporting, and reserved peak-season capacity.',
     href: '/services/property-management',
   },
   {
     icon: Sparkles,
-    title: 'Deep Cleaning',
+    title: 'Deep cleaning',
     description:
       'A top-to-bottom reset once the emergency has passed: baseboards, ceiling fans, grout, and appliance interiors.',
     href: '/services/deep-cleaning',
@@ -274,7 +274,7 @@ export default function EmergencyCleaningPage() {
       />
       <ServiceHero
         eyebrow="24/7 Response"
-        title="Emergency & Same-Day Cleaning"
+        title="Emergency & same-day cleaning"
         subtitle="Last-minute booking? Cleaner fell through? Hurricane just rolled through? We answer the phone — including weekends, holidays, and 2 a.m."
         image="/images/livingroom_divas.jpg"
         imageAlt="Clean, staged living room ready for vacation rental guests"

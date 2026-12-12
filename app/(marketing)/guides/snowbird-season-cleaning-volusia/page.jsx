@@ -275,7 +275,7 @@ const services = [
   },
   {
     icon: Sparkles,
-    title: 'Deep Cleaning',
+    title: 'Deep cleaning',
     description:
       'Inside appliances, baseboards, fans, and grout. Custom-quoted within 24 hours.',
     href: '/services/deep-cleaning',

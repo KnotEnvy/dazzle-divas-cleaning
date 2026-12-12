@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import Link from 'next/link';
 import { ArrowRight, Phone } from 'lucide-react';
 
@@ -16,9 +17,9 @@ export default function StickyQuotePill() {
       <div className="fixed bottom-6 right-6 z-40 hidden md:flex flex-col gap-2 items-end">
         <Link
           href="/#contact"
-          className="inline-flex items-center gap-2 bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white px-5 py-3 rounded-full font-semibold shadow-glow-pink"
+          className="inline-flex items-center gap-2 bg-diva-pink-700 text-white px-5 py-3 rounded-full font-semibold shadow-glow-pink"
         >
-          Get a Free Quote
+          Get a free quote
           <ArrowRight size={16} aria-hidden />
         </Link>
       </div>
@@ -32,9 +33,9 @@ export default function StickyQuotePill() {
     >
       <Link
         href="/#contact"
-        className="hidden md:inline-flex items-center gap-2 bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white px-5 py-3 rounded-full font-semibold shadow-glow-pink hover:shadow-2xl transition-shadow"
+        className="hidden md:inline-flex items-center gap-2 bg-diva-pink-700 text-white px-5 py-3 rounded-full font-semibold shadow-glow-pink hover:shadow-2xl transition-shadow"
       >
-        Get a Free Quote
+        Get a free quote
         <ArrowRight size={16} aria-hidden />
       </Link>
       <a

@@ -2,29 +2,27 @@
 
 import { useEffect } from 'react';
 
+export function scrollBehavior() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+}
+
 export function useSmoothScroll() {
   useEffect(() => {
-    const smoothScroll = (e) => {
-      e.preventDefault();
-      const targetId = e.currentTarget.getAttribute('href');
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        targetElement.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-    };
+    function smoothScroll(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
 
-    const links = document.querySelectorAll('a[href^="#"]');
-    links.forEach(link => {
-      link.addEventListener('click', smoothScroll);
-    });
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || link.target || link.hasAttribute('download')) return;
 
-    return () => {
-      links.forEach(link => {
-        link.removeEventListener('click', smoothScroll);
-      });
-    };
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+
+      event.preventDefault();
+      target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    }
+
+    document.addEventListener('click', smoothScroll);
+    return () => document.removeEventListener('click', smoothScroll);
   }, []);
 }

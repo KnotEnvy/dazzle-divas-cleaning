@@ -55,7 +55,7 @@ export default function ContactForm() {
     email: '',
     phone: '',
     message: '',
-    serviceType: 'residential'
+    serviceType: 'vacationTurnover'
   });
 
   // Honeypot. Hidden from people, irresistible to bots.
@@ -212,15 +212,15 @@ export default function ContactForm() {
       email: '',
       phone: '',
       message: '',
-      serviceType: 'residential'
+      serviceType: 'vacationTurnover'
     });
     setCompany('');
     setErrors({});
   };
 
   return (
-    <div className="min-w-0 bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6 border border-white/20">
-      <h3 className="text-2xl font-bold mb-6 text-white">Get Free Quote</h3>
+    <div className="min-w-0 rounded-3xl bg-white p-5 text-slate-900 sm:p-9">
+      <h3 className="mb-6 text-2xl font-bold tracking-tight">Get Free Quote</h3>
       <form onSubmit={handleSubmit} className="space-y-4" aria-live="polite">
         {/* Honeypot — visually hidden and skipped by assistive tech and
             autofill. Bots fill it; the server drops anything that has it. */}
@@ -238,7 +238,7 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="name" className="sr-only">Name *</label>
+          <label htmlFor="name" className="mb-1.5 block text-sm font-semibold">Name *</label>
           <input
             type="text"
             id="name"
@@ -247,14 +247,14 @@ export default function ContactForm() {
             value={formData.name}
             onChange={handleChange}
             onBlur={handleBlur}
-            className={`min-w-0 max-w-full w-full px-4 py-3 rounded-lg bg-white/20 border ${errors.name ? 'border-red-400/60' : 'border-white/30'} text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-pink-400`}
+            className={`quote-field ${errors.name ? 'border-red-600' : 'border-slate-300'}`}
             disabled={status.submitting}
-            placeholder="Sally Fields"
+            placeholder="Jane Smith"
             maxLength="100"
             autoComplete="name"
           />
           {errors.name && (
-            <div className="mt-1 text-red-200 text-sm flex items-center">
+            <div className="mt-1 text-red-800 text-sm flex items-center">
               <AlertCircle className="w-4 h-4 mr-1" />
               {errors.name}
             </div>
@@ -262,7 +262,7 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="email" className="sr-only">Email *</label>
+          <label htmlFor="email" className="mb-1.5 block text-sm font-semibold">Email *</label>
           <input
             type="email"
             id="email"
@@ -271,14 +271,14 @@ export default function ContactForm() {
             value={formData.email}
             onChange={handleChange}
             onBlur={handleBlur}
-            className={`min-w-0 max-w-full w-full px-4 py-3 rounded-lg bg-white/20 border ${errors.email ? 'border-red-400/60' : 'border-white/30'} text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-pink-400`}
+            className={`quote-field ${errors.email ? 'border-red-600' : 'border-slate-300'}`}
             disabled={status.submitting}
-            placeholder="needAclean@gmail.com"
+            placeholder="you@example.com"
             autoComplete="email"
             maxLength="254"
           />
           {errors.email && (
-            <div className="mt-1 text-red-200 text-sm flex items-center">
+            <div className="mt-1 text-red-800 text-sm flex items-center">
               <AlertCircle className="w-4 h-4 mr-1" />
               {errors.email}
             </div>
@@ -286,7 +286,7 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="phone" className="sr-only">Phone Number</label>
+          <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold">Phone Number</label>
           <input
             type="tel"
             id="phone"
@@ -294,14 +294,14 @@ export default function ContactForm() {
             value={formData.phone}
             onChange={handleChange}
             onBlur={handleBlur}
-            className={`min-w-0 max-w-full w-full px-4 py-3 rounded-lg bg-white/20 border ${errors.phone ? 'border-red-400/60' : 'border-white/30'} text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-pink-400`}
+            className={`quote-field ${errors.phone ? 'border-red-600' : 'border-slate-300'}`}
             disabled={status.submitting}
-            placeholder="555-303-8899"
+            placeholder="(386) 555-0123"
             maxLength="40"
             autoComplete="tel"
           />
           {errors.phone && (
-            <div className="mt-1 text-red-200 text-sm flex items-center">
+            <div className="mt-1 text-red-800 text-sm flex items-center">
               <AlertCircle className="w-4 h-4 mr-1" />
               {errors.phone}
             </div>
@@ -309,14 +309,14 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="serviceType" className="sr-only">Service Type *</label>
+          <label htmlFor="serviceType" className="mb-1.5 block text-sm font-semibold">Service Type *</label>
           <select
             id="serviceType"
             name="serviceType"
             required
             value={formData.serviceType}
             onChange={handleChange}
-            className="min-w-0 max-w-full w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white focus:outline-none focus:ring-2 focus:ring-pink-400"
+            className="quote-field border-slate-300"
             disabled={status.submitting}
           >
             <option value="vacationTurnover">Vacation rental turnover</option>
@@ -327,7 +327,7 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="message" className="sr-only">Message *</label>
+          <label htmlFor="message" className="mb-1.5 block text-sm font-semibold">Message *</label>
           <textarea
             id="message"
             name="message"
@@ -336,16 +336,16 @@ export default function ContactForm() {
             onChange={handleChange}
             onBlur={handleBlur}
             rows="4"
-            className={`min-w-0 max-w-full w-full px-4 py-3 rounded-lg bg-white/20 border ${errors.message ? 'border-red-400/60' : 'border-white/30'} text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-pink-400`}
+            className={`quote-field ${errors.message ? 'border-red-600' : 'border-slate-300'}`}
             disabled={status.submitting}
-            placeholder="Property details, special requests..."
+            placeholder="3BR condo in Ormond Beach, Saturday turnover…"
             maxLength="1000"
           />
-          <div className="text-xs text-white/80 mt-1">
+          <div className="mt-1 text-right text-xs text-slate-600">
             {formData.message.length}/1000 characters
           </div>
           {errors.message && (
-            <div className="mt-1 text-red-200 text-sm flex items-center">
+            <div className="mt-1 text-red-800 text-sm flex items-center">
               <AlertCircle className="w-4 h-4 mr-1" />
               {errors.message}
             </div>
@@ -359,7 +359,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status.submitting}
-          className="w-full bg-gradient-to-r from-pink-600 to-pink-700 text-white py-3 rounded-lg font-bold hover:shadow-lg transition-all duration-300 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+          className="quote-link w-full disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {status.submitting ? (
             <>
@@ -372,20 +372,20 @@ export default function ContactForm() {
         </button>
 
         {status.submitted && (
-          <div className="mt-4 p-4 rounded-md border border-green-400/30 bg-green-500/10 text-green-200">
+          <div className="mt-4 p-4 rounded-md border border-green-400/30 bg-green-500/10 text-green-800">
             Thank you for your message! We&apos;ll get back to you soon.
           </div>
         )}
 
         {status.error && (
-          <div className="mt-4 p-4 rounded-md border border-red-400/30 bg-red-500/10 text-red-200 flex items-center">
+          <div className="mt-4 p-4 rounded-md border border-red-400/30 bg-red-500/10 text-red-800 flex items-center">
             <AlertCircle className="w-5 h-5 mr-2" />
             {status.error}
           </div>
         )}
 
-        <p className="text-sm text-white mt-4 text-center">You can also call <a href="tel:+13863015775" className="underline">(386) 301-5775</a>.</p>
-        <p className="text-xs text-white/70 mt-4 text-center">Will respond within 24 hours</p>
+        <p className="text-sm text-slate-700 mt-4 text-center">You can also call <a href="tel:+13863015775" className="underline">(386) 301-5775</a>.</p>
+        <p className="text-xs text-slate-600 mt-4 text-center">Will respond within 24 hours</p>
       </form>
     </div>
   );

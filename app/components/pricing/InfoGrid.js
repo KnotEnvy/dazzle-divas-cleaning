@@ -27,15 +27,15 @@ export default function InfoGrid({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`py-20 md:py-28 ${dark ? 'bg-slate-900 text-white' : 'bg-slate-50'}`}
+      className={`py-20 md:py-28 ${dark ? 'bg-slate-900 text-white' : 'bg-diva-sand-100'}`}
     >
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-12">
           {eyebrow && (
             <Reveal>
               <span
-                className={`text-sm font-semibold tracking-wider uppercase ${
-                  dark ? 'text-diva-pink-300' : 'text-diva-pink-600'
+                className={`eyebrow ${
+                  dark ? 'text-diva-pink-300' : ''
                 }`}
               >
                 {eyebrow}
@@ -45,7 +45,7 @@ export default function InfoGrid({
           <Reveal delay={0.1}>
             <h2
               id={headingId}
-              className={`mt-3 text-3xl md:text-5xl font-bold leading-tight ${
+              className={`section-title mt-3 ${
                 dark ? 'text-white' : 'text-slate-900'
               }`}
             >

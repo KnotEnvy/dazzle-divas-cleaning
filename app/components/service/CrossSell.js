@@ -4,11 +4,11 @@ import Reveal, { StaggerGroup, StaggerItem } from '../motion/Reveal';
 
 export default function CrossSell({ title, items }) {
   return (
-    <section className="py-20 bg-slate-50">
+    <section className="py-20 bg-diva-sand-100">
       <div className="container mx-auto px-6">
         {title && (
           <Reveal>
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-10">
+            <h2 className="section-title text-slate-900 mb-10">
               {title}
             </h2>
           </Reveal>

@@ -74,7 +74,7 @@ export default function FAQAccordion({ items, categories }) {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                     active
-                      ? 'bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white shadow-glow-pink'
+                      ? 'bg-diva-pink-700 text-white shadow-glow-pink'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                   aria-pressed={active}
@@ -122,7 +122,7 @@ export default function FAQAccordion({ items, categories }) {
                   >
                     <span className="flex flex-col gap-1">
                       {item.category && (
-                        <span className="text-xs font-semibold uppercase tracking-wider text-diva-pink-600">
+                        <span className="eyebrow">
                           {item.category}
                         </span>
                       )}

@@ -31,13 +31,13 @@ export default function ServiceFAQ({ eyebrow, title, items }) {
         <div className="mb-12">
           {eyebrow && (
             <Reveal>
-              <span className="text-sm font-semibold tracking-wider uppercase text-diva-pink-600">
+              <span className="eyebrow">
                 {eyebrow}
               </span>
             </Reveal>
           )}
           <Reveal delay={0.1}>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="section-title mt-3 text-slate-900">
               {title}
             </h2>
           </Reveal>

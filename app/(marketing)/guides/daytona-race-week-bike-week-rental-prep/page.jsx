@@ -324,7 +324,7 @@ const services = [
   },
   {
     icon: Zap,
-    title: 'Emergency & Same-Day Cleaning',
+    title: 'Emergency & same-day cleaning',
     description:
       'Surprise bookings and no-show cleaners during event weeks. Emergency fees quoted before dispatch.',
     href: '/services/emergency-cleaning',

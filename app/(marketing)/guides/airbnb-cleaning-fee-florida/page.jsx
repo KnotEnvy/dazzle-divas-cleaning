@@ -285,7 +285,7 @@ const services = [
   },
   {
     icon: Building,
-    title: 'Property Management Cleaning',
+    title: 'Property management cleaning',
     description:
       '10% off at three to five properties, 15% off plus a dedicated manager at six to fifteen.',
     href: '/services/property-management',

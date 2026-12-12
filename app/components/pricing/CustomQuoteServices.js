@@ -16,12 +16,12 @@ export default function CustomQuoteServices({
   const headingId = id ? `${id}-heading` : undefined;
 
   return (
-    <section id={id} aria-labelledby={headingId} className="py-20 md:py-28 bg-slate-50">
+    <section id={id} aria-labelledby={headingId} className="py-20 md:py-28 bg-diva-sand-100">
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-12">
           {eyebrow && (
             <Reveal>
-              <span className="text-sm font-semibold tracking-wider uppercase text-diva-cyan-700">
+              <span className="eyebrow">
                 {eyebrow}
               </span>
             </Reveal>
@@ -29,7 +29,7 @@ export default function CustomQuoteServices({
           <Reveal delay={0.1}>
             <h2
               id={headingId}
-              className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight"
+              className="section-title mt-3 text-slate-900"
             >
               {title}
             </h2>
@@ -61,7 +61,7 @@ export default function CustomQuoteServices({
                       <Clock size={14} aria-hidden />
                       {service.quoteLabel || quoteLabel}
                     </p>
-                    <p className="mt-5 text-sm font-semibold uppercase tracking-wider text-slate-500">
+                    <p className="mt-5 eyebrow text-slate-600">
                       {factorsLabel}
                     </p>
                     <ul className="mt-3 space-y-2">

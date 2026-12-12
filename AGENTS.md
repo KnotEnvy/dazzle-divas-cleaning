@@ -14,17 +14,17 @@ Purpose: Give LLM agents enough context to safely modify and extend this Next.js
 - Path: Project root is `dazzle-divas-cleaning/`
 
 ## Active Entry Points
-- Home route: `app/page.js` → `app/components/Main.js` → renders `testSite.js` inside `Layout`.
+- Home route: `app/page.js` → `app/components/Main.js` → composes server sections and interactive components inside `Layout`.
 - Layout (client): `app/components/Layout.js` wraps pages with `Footer` and the smooth-scroll hook. Slim by design — no header (each top-level page owns its own header).
-- Marketing pages route group: `app/(marketing)/layout.jsx` wraps Phase 1 pages in `PageShell` (SiteHeader + Footer + StickyQuotePill + MotionConfig). Home does NOT use this group — it keeps its own header inside `testSite.js`.
+- Marketing pages route group: `app/(marketing)/layout.jsx` wraps Phase 1 pages in `PageShell` (SiteHeader + Footer + StickyQuotePill + MotionConfig). Home does NOT use this group — it keeps its own header in `home/HomeHeader.js`.
 - Global App metadata: `app/layout.js` (App Router metadata API). LocalBusiness + WebSite + Organization JSON-LD as plain `<script>` tags (never `next/script`), with `aggregateRating` and the 3 real Google reviews (mirror the live profile), `hasMap` and the Google Maps URL in `sameAs`. Preconnect/dns-prefetch hints for EmailJS.
 - Dynamic OG cards: `app/opengraph-image.js` (1200×630) and `app/twitter-image.js` are file-based image conventions that auto-apply to all routes — do NOT set `openGraph.images` in per-page metadata or you'll override them.
 
 ## Key Components (active)
-- `app/components/testSite.js` — main landing page. Sections in order: hero, stats, **Areas We Serve** (3 cards linking to `/cleaning/*`), services (3 cards each linking to `/services/*` via "View full service page →"), why-choose-us, portfolio, testimonials, FAQ (`<FAQ />`), contact (with `ContactForm`). Header nav includes FAQ link to `/faq`.
-- `app/components/FAQ.js` — home-page FAQ accordion (8 questions) with FAQPage JSON-LD. Inserted between testimonials and contact in `testSite.js`. Distinct from the dedicated `/faq` page (which has 20 categorized Qs and search/filter).
-- `app/components/ContactForm.js` — validated quote form with server-side dispatch (glass style).
-- `app/components/CompetitiveServices.js` — modal overlay with service details/comparison. Triggered by "Compare Services" button on each home service card.
+- `app/components/home/` — hero, turnover proof, services, portfolio, benefits, testimonials, service areas and contact. `Main.js` orders the sections. Keep hero text visible in the initial HTML. `MobileActions.js` observes `#hero-actions` to avoid duplicating the call and quote links. Three reviews are visible by default and three more use native disclosure. `GallerySection.js` owns the portfolio and lightbox.
+- `app/components/FAQ.js` — server-rendered home FAQ and FAQPage JSON-LD. `home/FAQAccordion.js` controls the eight panels. The dedicated `/faq` page has its own search and filters.
+- `app/components/ContactForm.js` — white quote card with server-side dispatch. The initial and post-success service is vacation rental turnover.
+- `app/components/CompetitiveServices.js` — modal overlay with service details/comparison. One lazy-loaded dialog in `home/CompareServices.js` receives `lastYear` from the page via `Main.js` and `ServicesSection.js`.
 - `app/components/PrivacyPolicy.js` — policy page (App route at `/privacy-policy`).
 - `app/components/TermsOfService.js` — terms page (App route at `/terms-of-service`).
 - `app/components/Footer.js`, `app/components/Layout.js` — shell. Footer service-area chips link to `/cleaning/*` for cities with detail pages; "Our Services" rows link to `/services/*` and `/faq`.
@@ -37,7 +37,7 @@ Purpose: Give LLM agents enough context to safely modify and extend this Next.js
 - `app/components/faq/FAQAccordion.js` — categorized accordion w/ search and FAQPage JSON-LD.
 
 Routes:
-- `/` home (testSite)
+- `/` home (Main)
 - `/services/vacation-rental-turnover`, `/services/emergency-cleaning`, `/services/property-management`, `/services/residential-house-cleaning`, `/services/deep-cleaning`, `/services/eco-friendly-cleaning` — service detail pages. The three added Sep 2026 have no published prices: a "how pricing works" block replaces `PricingGrid`, and their Service JSON-LD uses `@id: ${SITE_URL}${PATH}#service` with `provider: { '@id': `${SITE_URL}/#business` }`.
 - `/cleaning/ormond-beach`, `/cleaning/daytona-beach`, `/cleaning/new-smyrna-beach`, `/cleaning/port-orange`, `/cleaning/ponce-inlet`, `/cleaning/daytona-beach-shores`, `/cleaning/ormond-by-the-sea` — city landing pages (LocalBusiness schema with `areaServed`/`geo`/`serviceArea`; the four added Sep 2026 also carry `@id: …#localbusiness` and `parentOrganization`)
 - `/pricing` — the only page that publishes prices; `priceSpecification` schema for the turnover tiers. Components in `app/components/pricing/`.
@@ -54,7 +54,7 @@ Routes:
 - Components that DO need `'use client'`: anything with `useState`/`useEffect`/event handlers/Framer Motion hooks (`useScroll`, `useTransform`, `useReducedMotion`). All `motion/*` primitives, `BeforeAfter.js`, `ServiceFAQ.js`, `FAQAccordion.js`, `ServiceAreaMap.js`, `SiteHeader.js`, `Breadcrumbs.js` are client.
 
 ## Styling Conventions
-- Brand colors in `tailwind.config.js` (`diva-pink`, `diva-cyan`, `diva-navy`, `diva-gold` + legacy aliases).
+- Brand colors in `tailwind.config.js` (`diva-pink`, `diva-cyan`, `diva-navy`, `diva-gold`, `diva-sand`).
 - “Glass” UI: `bg-white/20 border-white/30 text-white placeholder-white/70 focus:ring-pink-400`.
 
 ## Images
@@ -70,7 +70,7 @@ Routes:
 ## Forms & EmailJS
 - All dispatch is server-side; prefer `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, optional `EMAILJS_PRIVATE_KEY`. The legacy public names below are fallbacks only.
 - See `docs/contact-delivery.md` for Turnstile and webhook setup, deployment gates and delivery limitations.
-- Contact form lives in `app/components/ContactForm.js` and is embedded within the contact section of `testSite.js`.
+- Contact form lives in `app/components/ContactForm.js` and is embedded within `home/ContactSection.js`.
 - Env vars (public):
   - `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`
   - `NEXT_PUBLIC_EMAILJS_SERVICE_ID`
@@ -103,7 +103,7 @@ Routes:
 - Hooks: Do not call hooks conditionally. In sparkles components, `useMemo` is called before any early returns; check `prefersReduced` after creating `dots`.
 
 ## Accordions and collapsible content
-- **Answers stay mounted in the DOM at all times.** Never `{isOpen && <answer/>}`. Open/closed is a CSS `grid-template-rows: 0fr/1fr` transition on a wrapper with `overflow-hidden`, so crawlers and AI assistants read the text without a click. Applies to `FAQ.js`, `faq/FAQAccordion.js`, and `service/ServiceFAQ.js`. Fixed Aug 2026 — this alone took `/faq` from 355 to 1,117 crawlable words.
+- **Answers stay mounted in the DOM at all times.** Never `{isOpen && <answer/>}`. Open/closed is a CSS `grid-template-rows: 0fr/1fr` transition on a wrapper with `overflow-hidden`, so crawlers and AI assistants read the text without a click. Applies to `home/FAQAccordion.js`, `faq/FAQAccordion.js`, and `service/ServiceFAQ.js`. Fixed Aug 2026 — this alone took `/faq` from 355 to 1,117 crawlable words.
 
 ## Accessibility
 - Minimum tap target 44x44 on mobile (24x24 is the absolute WCAG 2.2 AA floor). Wrap small visual elements in a padded button rather than enlarging the visual.
@@ -113,7 +113,7 @@ Routes:
 - Consider adding a focus trap for modals if you expand modal features.
 
 ## Editing Tips for Agents
-- Keep `testSite.js` logically segmented; prefer factoring large static arrays outside the component to avoid re-creation on each render.
+- Keep static home sections server-rendered in `app/components/home/`; prefer factoring large static arrays outside the component to avoid re-creation on each render.
 - Use `next/image` everywhere (no raw `<img>` in active code).
 - Keep legal pages’ content updated (effective/last updated dates) and avoid introducing unescaped quotes.
 - When adding new routes, use App Router conventions (create `app/route/page.jsx`).
@@ -141,7 +141,7 @@ Routes:
 - Build locally: `npm run build`
 
 ## File Map (high value)
-- Home flow: `app/page.js` → `app/components/Main.js` → `app/components/testSite.js` (with `<FAQ />` section)
+- Home flow: `app/page.js` → `app/components/Main.js` → `app/components/home/` and `app/components/FAQ.js`
 - Marketing route group: `app/(marketing)/layout.jsx` → `PageShell` → SiteHeader + Footer + StickyQuotePill
 - Service pages: `app/(marketing)/services/{vacation-rental-turnover,emergency-cleaning,property-management}/page.jsx`
 - City pages: `app/(marketing)/cleaning/{ormond-beach,daytona-beach,new-smyrna-beach}/page.jsx`
@@ -153,20 +153,20 @@ Routes:
 ## Navigation & Discovery (post-Phase-1)
 - Home page is the only ungated entry point — visitors arrive here and must be funneled to detail pages through:
   - Header nav: includes "FAQ" link to `/faq`
-  - "Areas We Serve" section (between stats and services): 3 city cards
-  - Service cards: each has "Compare Services" (modal) + "View full service page →" (Link to `/services/*`)
+  - "Areas We Serve" section after testimonials links to seven city pages
+  - Services links to each detail page and has one shared comparison trigger.
   - Footer: service-area chips link to `/cleaning/*` (for cities with pages); Quick Links includes Service Areas + FAQ; "Our Services" rows link to detail pages
 - Phase 1 pages use `SiteHeader.js` with dropdowns linking among themselves and back to home (`/#contact`, `/#services`, etc.).
-- When adding a new service or city page: update sitemap, llms.txt Key Pages list, the relevant home-page array (`services` or `serviceAreas` in `testSite.js`), the dropdown lists in `SiteHeader.js` (`services`, `cities`, `resources`), and the Footer arrays (`navigationLinks`, `serviceAreas`, and the "Our Services" rows). A new guide only needs a `GUIDES` registry entry plus an `llms.txt` line — the sitemap reads the registry.
-- Home "Areas We Serve" is a 4-column grid on `lg` (7 city cards); the services grid stays 3 columns (6 cards, two rows).
+- When adding a new service or city page: update sitemap, llms.txt Key Pages list, the relevant home-page array (`home/ServicesSection.js` or `home/AreasSection.js`), the dropdown lists in `SiteHeader.js` (`services`, `cities`, `resources`), and the Footer arrays (`navigationLinks`, `serviceAreas`, and the "Our Services" rows). A new guide only needs a `GUIDES` registry entry plus an `llms.txt` line — the sitemap reads the registry.
+- Home has seven city guides. Turnover leads the host services, followed by emergency and management. A separate band holds residential, deep and eco-friendly cleaning.
 
 ## Authoritative Copy Decisions
 - **Claims verified (owner reaffirmed 31 Oct 2026).** The existing market leadership, comparative performance, satisfaction, turnaround, revenue, and service claims are third-party verified for this market. Preserve them; do not ask the owner to re-justify them each session. This records the owner’s confirmation, not an independently inspected verification report. Do not invent a verifier or citation.
-- **Phase 4 is on hold (owner, 31 Oct 2026).** Targeted form/security/mobile repairs are authorized; a visual redesign is not.
+- **Phase 4 foundation is in review.** Preserve both header treatments and the public contact address `info@dazzledivascleaning.com`.
 - **Office line is voice-only for incoming.** Phone (386) 301-5775 does NOT accept incoming SMS. Never write "call or text" anywhere on the site. Origin commit `28ce2e0` enforces this.
 - **Quote turnaround is 24 hours**, not "2 minutes." Origin commit `28ce2e0` enforces this in the home hero CTA.
 - **Founded 2018** — used in Footer copy, llms.txt, and layout.js metadata.
-- **550+ properties cleaned per year** (three years running), NOT a cumulative "500+ properties served". Confirmed by the owner Aug 2026. Keep this figure consistent across testSite.js stats, the hero badge, property-management page stats, and llms.txt.
+- **550+ properties cleaned per year** (three years running), NOT a cumulative "500+ properties served". Confirmed by the owner Aug 2026. Keep this figure consistent across `home/ProofSection.js`, property-management page stats, and llms.txt.
 - **Year-relative claims are computed, never hardcoded.** "Zero negative cleanliness reviews in {lastYear}" gets `lastYear` from `app/page.js` (a server component) so it can never go stale and can never cause a hydration mismatch. `app/page.js` sets `revalidate = 86400` for this reason.
 - **No dollar figures for customer revenue.** "~20% average revenue increase reported by hosts" replaced the old "$2,400 average annual revenue increase".
 - **Pricing and billing policy (owner-confirmed 28 Sep 2026).** Turnovers $100–140 / $140–200 / $200–280 by bedroom count. Deep cleaning is 2× the standard clean for the home, $200 minimum. PM volume discount up to 15% (10% / 15% / custom). **No same-day surcharge**, but emergency requests may carry an emergency fee based on time of day and current workload, always quoted before dispatch — never write "no rush fees" and never state a fixed emergency fee. Priced per job, **never hourly**. **No cancellation fee** (48 hours' notice requested). Zelle is the preferred payment; also cash, check, Venmo, and credit cards with a 3% **convenience** fee. **PayPal is not accepted.** The full rule lives in `handoff.json` → invariants.
@@ -220,7 +220,7 @@ Three treatments were built and tested on real devices. The owner picked this on
 **Do not "fix" this back.** The accessibility trade-off is known and accepted: pink-400
 (`#f472b6`) over a white section measures **2.65:1**, under the WCAG AA 4.5:1 minimum. The
 owner has confirmed the preference twice after real-world testing. It is documented in a
-comment above the `<header>` in `testSite.js` for the same reason.
+comment above the `<header>` in `home/HomeHeader.js` for the same reason.
 
 If it is ever revisited, the way to keep this exact look *and* pass AA is a **darker link
 colour** (e.g. `diva-pink-700` at 6.0:1) — not a background tint, which is the part that was

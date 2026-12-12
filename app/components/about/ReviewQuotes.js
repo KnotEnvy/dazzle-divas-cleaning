@@ -16,12 +16,12 @@ export default function ReviewQuotes({
   const headingId = id ? `${id}-heading` : undefined;
 
   return (
-    <section id={id} aria-labelledby={headingId} className="py-20 md:py-28 bg-slate-50">
+    <section id={id} aria-labelledby={headingId} className="py-20 md:py-28 bg-diva-sand-100">
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-12">
           {eyebrow && (
             <Reveal>
-              <span className="text-sm font-semibold tracking-wider uppercase text-diva-pink-600">
+              <span className="eyebrow">
                 {eyebrow}
               </span>
             </Reveal>
@@ -29,7 +29,7 @@ export default function ReviewQuotes({
           <Reveal delay={0.1}>
             <h2
               id={headingId}
-              className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight"
+              className="section-title mt-3 text-slate-900"
             >
               {title}
             </h2>
@@ -54,7 +54,7 @@ export default function ReviewQuotes({
                     <Star key={s} size={18} fill="currentColor" aria-hidden />
                   ))}
                 </div>
-                <blockquote className="mt-5 flex-grow text-lg text-slate-800 leading-relaxed">
+                <blockquote className="pull-quote mt-5 flex-grow text-xl italic leading-snug text-slate-800">
                   <p>&ldquo;{review.quote}&rdquo;</p>
                 </blockquote>
                 <figcaption className="mt-6 border-t border-slate-100 pt-5">
@@ -72,7 +72,7 @@ export default function ReviewQuotes({
               {primaryLink && (
                 <Link
                   href={primaryLink.href}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white font-semibold hover:shadow-glow-pink transition-shadow"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-diva-pink-700 text-white font-semibold hover:shadow-glow-pink transition-shadow"
                 >
                   {primaryLink.label}
                   <ArrowRight size={16} aria-hidden />

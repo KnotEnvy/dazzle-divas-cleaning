@@ -1,7 +1,9 @@
 'use client';
 
+import { scrollBehavior } from '../hooks/useSmoothScroll';
 import React, { useEffect, useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   ShieldCheck,
   Lock,
@@ -26,7 +28,7 @@ function ProgressBar({ progress = 0 }) {
   return (
     <div className="fixed top-0 left-0 right-0 z-[200] h-1 bg-slate-100/80 backdrop-blur">
       <div
-        className="h-1 bg-gradient-to-r from-diva-pink to-diva-blue transition-[width] duration-150"
+        className="h-1 bg-gradient-to-r from-diva-pink-500 to-diva-navy-950 transition-[width] duration-150"
         style={{ width: `${progress}%` }}
       />
     </div>
@@ -64,7 +66,7 @@ function FloatingSparkles() {
             delay: d.delay,
             ease: 'easeInOut',
           }}
-          className="absolute rounded-full bg-gradient-to-br from-diva-pink to-diva-blue blur-[2px]"
+          className="absolute rounded-full bg-gradient-to-br from-diva-pink-500 to-diva-navy-950 blur-[2px]"
           style={{ left: d.left, width: d.size, height: d.size }}
         />
       ))}
@@ -111,7 +113,7 @@ function MobileJump({ sections }) {
         onChange={(e) => {
           const id = e.target.value;
           const el = document.getElementById(id);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (el) el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }}
       >
         <option value="">Jump to…</option>
@@ -124,11 +126,11 @@ function MobileJump({ sections }) {
 }
 
 function SectionHeader({ id, icon: Icon, title, onCopy, titleClassName }) {
-  const colorClass = titleClassName ?? 'text-diva-blue';
+  const colorClass = titleClassName ?? 'text-diva-navy-950';
   return (
     <div className="mb-6 flex items-center justify-between">
       <h3 id={id} className={`scroll-mt-28 text-2xl font-semibold ${colorClass} flex items-center`}>
-        {Icon ? <Icon className="mr-3 h-6 w-6 text-diva-pink" /> : null}
+        {Icon ? <Icon className="mr-3 h-6 w-6 text-diva-pink-500" /> : null}
         {title}
       </h3>
       <button
@@ -230,14 +232,14 @@ export default function PrivacyPolicy() {
       {/* Header */}
       <header className="bg-white shadow-sm border-b border-gray-200">
         <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-diva-pink to-diva-blue rounded-full flex items-center justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-diva-pink-500 to-diva-navy-950 rounded-full flex items-center justify-center">
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-diva-blue">Dazzle Divas Cleaning</h1>
-                <p className="text-gray-600">Privacy Policy</p>
+                <h1 className="display-title mt-6">Dazzle Divas Cleaning</h1>
+                <p className="text-gray-600">Privacy policy</p>
               </div>
             </div>
 
@@ -252,7 +254,7 @@ export default function PrivacyPolicy() {
                 onClick={() => setSimpleMode((s) => !s)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs transition-colors ${
                   simpleMode
-                    ? 'bg-gradient-to-r from-diva-pink to-diva-blue text-white'
+                    ? 'bg-diva-navy-950 text-white'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -265,7 +267,7 @@ export default function PrivacyPolicy() {
       </header>
 
       {/* Main */}
-      <main id="policy-root" className="container mx-auto px-4 py-10 max-w-6xl">
+      <div id="policy-root" className="container mx-auto px-4 py-10 max-w-6xl">
         <div className="grid lg:grid-cols-[260px,1fr] gap-8">
           <Toc sections={sections} activeId={activeId} />
           <div>
@@ -278,8 +280,8 @@ export default function PrivacyPolicy() {
               transition={{ duration: 0.25 }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <h2 id="intro" className="scroll-mt-28 text-3xl font-bold text-diva-blue mb-4">
-                Privacy Policy
+              <h2 id="intro" className="section-title scroll-mt-28 text-diva-navy-950 mb-4">
+                Privacy policy
               </h2>
               <div className="bg-blue-100/40 border-l-4 border-blue-300 p-4 mb-6">
                 <p className="text-gray-700"><strong>Effective Date:</strong> {effectiveDate}</p>
@@ -303,19 +305,19 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="collect" icon={Database} title="Information We Collect" onCopy={handleCopy} />
+              <SectionHeader id="collect" icon={Database} title="Information we collect" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 Contact info, service details, limited photos for proof of work, payment processing (handled by
                 third parties), and basic website analytics. No selling or creepy tracking.
               </WhatThisMeans>
 
               <div className="space-y-4 text-gray-700">
-                <div className="border-l-4 border-diva-pink pl-4">
-                  <h4 className="font-semibold mb-2">Contact & Booking Details</h4>
+                <div className="border-l-4 border-diva-pink-500 pl-4">
+                  <h4 className="font-semibold mb-2">Contact & booking details</h4>
                   <p>Name, email, phone, service address, access instructions, scheduling preferences.</p>
                 </div>
                 <div className="border-l-4 border-blue-300 pl-4">
-                  <h4 className="font-semibold mb-2">Service & Property Notes</h4>
+                  <h4 className="font-semibold mb-2">Service & property notes</h4>
                   <p>Unit specifics, inventory (linens, supplies), photos for before/after, lost-and-found logs.</p>
                 </div>
                 <div className="border-l-4 border-yellow-300 pl-4">
@@ -323,7 +325,7 @@ export default function PrivacyPolicy() {
                   <p>We process payments via third-party providers; we don’t store full card details on our servers.</p>
                 </div>
                 <div className="border-l-4 border-green-300 pl-4">
-                  <h4 className="font-semibold mb-2">Usage & Device Data</h4>
+                  <h4 className="font-semibold mb-2">Usage & device data</h4>
                   <p>IP address, browser type, pages visited, and similar analytics collected via cookies.</p>
                 </div>
                 <div className="border-l-4 border-purple-300 pl-4">
@@ -331,7 +333,7 @@ export default function PrivacyPolicy() {
                   <p>Messages, emails, call notes related to scheduling, support, and service quality.</p>
                 </div>
               </div>
-              {copied === 'collect' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'collect' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Use */}
@@ -341,7 +343,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="use" icon={Info} title="How We Use Information" onCopy={handleCopy} />
+              <SectionHeader id="use" icon={Info} title="How we use information" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 We use info to deliver/coordinate cleanings, send receipts, improve our services, and meet legal
                 obligations. No targeted ads; no sales of data.
@@ -355,7 +357,7 @@ export default function PrivacyPolicy() {
                 <li>Protect our staff and clients; detect, prevent, or address fraud/security issues.</li>
                 <li>Comply with legal obligations and enforce our Terms.</li>
               </ul>
-              {copied === 'use' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'use' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Legal & Sharing */}
@@ -365,7 +367,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="legal" icon={FileText} title="Legal Bases & Sharing" onCopy={handleCopy} />
+              <SectionHeader id="legal" icon={FileText} title="Legal bases & sharing" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 We share only with tools/providers that help run the business (payments, scheduling, analytics) and
                 only as needed. Sometimes the law requires disclosure.
@@ -396,7 +398,7 @@ export default function PrivacyPolicy() {
                   </div>
                 </div>
               </div>
-              {copied === 'legal' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'legal' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Cookies */}
@@ -406,7 +408,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="cookies" icon={Cookie} title="Cookies & Analytics" onCopy={handleCopy} />
+              <SectionHeader id="cookies" icon={Cookie} title="Cookies & analytics" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 We use essential cookies to run the site and basic analytics to improve it. You can limit cookies in
                 your browser—some features may be affected.
@@ -419,7 +421,7 @@ export default function PrivacyPolicy() {
                 <li>You can control cookies via your browser settings.</li>
                 <li>Blocking some cookies may impact site functionality.</li>
               </ul>
-              {copied === 'cookies' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'cookies' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Retention */}
@@ -429,7 +431,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="retention" icon={Lock} title="Data Retention & Security" onCopy={handleCopy} />
+              <SectionHeader id="retention" icon={Lock} title="Data retention & security" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 We keep records only as long as needed (or legally required) and use reasonable safeguards to protect
                 them.
@@ -440,7 +442,7 @@ export default function PrivacyPolicy() {
                 <li>Invoices and financial records retained as required by law (e.g., 7 years).</li>
                 <li>We use reasonable administrative, technical, and physical safeguards to protect data.</li>
               </ul>
-              {copied === 'retention' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'retention' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Rights */}
@@ -450,7 +452,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="rights" icon={User} title="Your Rights & Choices" onCopy={handleCopy} />
+              <SectionHeader id="rights" icon={User} title="Your rights & choices" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 Ask us to see, fix, delete, or export your info. Opt out of marketing. Extra rights may apply in your
                 region.
@@ -464,7 +466,7 @@ export default function PrivacyPolicy() {
               <p className="text-sm text-gray-600 mt-3">
                 To exercise rights, contact us using the details below.
               </p>
-              {copied === 'rights' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'rights' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* International */}
@@ -474,7 +476,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="international" icon={Globe} title="International Users" onCopy={handleCopy} />
+              <SectionHeader id="international" icon={Globe} title="International users" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 We’re US-based. If you’re outside the US, your data may be processed here under US laws.
               </WhatThisMeans>
@@ -483,7 +485,7 @@ export default function PrivacyPolicy() {
                 We are based in the United States. If you access our services from outside the U.S., you understand your
                 information may be processed in the U.S. and other countries with different data protection laws.
               </p>
-              {copied === 'international' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'international' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
 
             {/* Contact */}
@@ -491,9 +493,9 @@ export default function PrivacyPolicy() {
               initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
-              className="bg-diva-blue text-white rounded-lg shadow-sm p-8 mb-8"
+              className="bg-diva-navy-950 text-white rounded-lg shadow-sm p-8 mb-8"
             >
-              <SectionHeader id="contact" icon={Phone} title="Questions or Privacy Requests?" onCopy={handleCopy} titleClassName="text-diva-pink"
+              <SectionHeader id="contact" icon={Phone} title="Questions or privacy requests?" onCopy={handleCopy} titleClassName="text-diva-pink-300"
  />
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2 text-white/90">
@@ -516,7 +518,7 @@ export default function PrivacyPolicy() {
               className="bg-gray-100 rounded-lg p-6 text-center"
             >
               <h3 id="changes" className="scroll-mt-28 text-xl font-semibold text-slate-700 mb-2">
-                Changes to this Policy
+                Changes to this policy
               </h3>
               <WhatThisMeans show={simpleMode}>
                 If we update this policy, we’ll change the “Last Updated” date and, when appropriate, notify you.
@@ -525,14 +527,14 @@ export default function PrivacyPolicy() {
               <p className="text-sm text-gray-600 mb-2">
                 We may update this Policy as needed. We’ll revise the “Last Updated” date above when we do.
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-600">
                 © {new Date().getFullYear()} Dazzle Divas Cleaning LLC
               </p>
-              {copied === 'changes' && <p className="mt-3 text-xs text-green-600">Link copied!</p>}
+              {copied === 'changes' && <p className="mt-3 text-xs text-green-800">Link copied!</p>}
             </motion.section>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

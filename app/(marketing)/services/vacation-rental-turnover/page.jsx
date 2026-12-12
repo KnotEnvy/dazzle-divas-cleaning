@@ -116,7 +116,7 @@ const categories = [
   },
   {
     icon: Sofa,
-    name: 'Living & Outdoor',
+    name: 'Living & outdoor',
     items: [
       'Floors vacuumed & mopped',
       'Dust & surface wipe-down',
@@ -129,7 +129,7 @@ const categories = [
 
 const tiers = [
   {
-    name: 'Studio & 1 Bedroom',
+    name: 'Studio & 1 bedroom',
     tagline: 'Compact rentals, condos, in-laws',
     price: '$100–$140',
     priceSuffix: 'per turnover',
@@ -143,7 +143,7 @@ const tiers = [
     ],
   },
   {
-    name: '2 Bedroom',
+    name: '2 bedroom',
     tagline: 'Most-booked tier — typical Volusia rental',
     price: '$140–$200',
     priceSuffix: 'per turnover',
@@ -159,7 +159,7 @@ const tiers = [
     ],
   },
   {
-    name: '3 Bedroom+',
+    name: '3 bedroom+',
     tagline: 'Larger homes & oceanfront properties',
     price: '$200–$280',
     priceSuffix: 'per turnover',
@@ -211,21 +211,21 @@ const faqs = [
 const crossSell = [
   {
     icon: Zap,
-    title: 'Emergency & Same-Day Cleaning',
+    title: 'Emergency & same-day cleaning',
     description:
       'Surprise bookings, no-show cleaners, post-storm cleanup. 2-hour response goal, 24/7 phone line, emergency fees quoted upfront.',
     href: '/services/emergency-cleaning',
   },
   {
     icon: Building,
-    title: 'Property Management Service',
+    title: 'Property management service',
     description:
       'Multi-property hosts get a dedicated manager, calendar sync, monthly reporting, and up to 15% volume pricing.',
     href: '/services/property-management',
   },
   {
     icon: Home,
-    title: 'Residential House Cleaning',
+    title: 'Residential house cleaning',
     description:
       'Recurring or one-time cleaning for the home you live in, or for your second home between owner stays.',
     href: '/services/residential-house-cleaning',
@@ -298,7 +298,7 @@ export default function VacationRentalTurnoverPage() {
       />
       <ServiceHero
         eyebrow="Vacation Rental Specialists"
-        title="Vacation Rental Turnover Cleaning"
+        title="Vacation rental turnover cleaning"
         subtitle="Guest-ready in 2–4 hours. Photo-verified. Hospitality-trained crews who think like hotel housekeepers, not house cleaners."
         image="/images/master_divas.jpg"
         imageAlt="Pristine staged bedroom in a Volusia County vacation rental"

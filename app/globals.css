@@ -2,45 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Brand colour variables.
- * These MUST stay in sync with tailwind.config.js — `diva-blue`, `diva-sky`
- * and `diva-yellow` are declared in both places, and whichever loads last
- * wins. They previously disagreed (#000080 here vs #082f49 in the config),
- * which is why the footer rendered a different navy from everything else.
- */
-:root {
-  --diva-pink: #ec4899;   /* diva-pink-500  */
-  --diva-blue: #082f49;   /* diva-navy-950  */
-  --diva-sky: #06b6d4;    /* diva-cyan-500  */
-  --diva-yellow: #f59e0b; /* diva-gold-500  */
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
 }
 
-/*
- * The site is a light-only design. Every section sets its own background and
- * text colour explicitly, so the body just needs a plain white ground — the
- * old prefers-color-scheme override flipped body text to white and made any
- * unstyled text invisible on dark-mode devices.
- */
-body {
-  background-color: #ffffff;
-  color: #0f172a;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  /* Offset all home anchors, including the replaceable portfolio. */
+  main section:is(#services, #portfolio, #why-choose-us, #testimonials, #areas, #faq, #contact) {
+    @apply scroll-mt-20;
+  }
+
+  .display-title, .section-title, .stat-number, .pull-quote {
+    @apply font-display font-normal;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 45;
+  }
+
+  /* Limit the first-paint fallback to home. Browsers without scripting
+     use the display faces directly, as do subsequent navigations. */
+  @media (scripting: enabled) {
+    /* Defer below-the-fold display and handwriting fonts as well. */
+    html:not(.display-ready):has(#hero-actions) main section * {
+      font-family: inherit;
+    }
+
+    html:not(.display-ready):has(#hero-actions) main section :is(.display-title, .section-title, .pull-quote, .stat-number) {
+      font-family: Georgia, serif;
+    }
+  }
+
+  .display-title {
+    @apply text-display text-balance;
+    overflow-wrap: anywhere;
+  }
+
+  .section-title {
+    @apply text-section text-balance;
+    overflow-wrap: anywhere;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.18em] text-diva-pink-700;
+  }
+
+  .quote-field {
+    @apply w-full min-w-0 max-w-full rounded-xl border bg-white px-4 py-3 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-diva-pink-600;
+  }
+
+  .quote-field option {
+    @apply bg-white text-slate-900;
+  }
+
+  .quote-link {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-diva-pink-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-diva-pink-800;
+  }
 }
-
-/* Legacy brand utilities still used by the footer and the policy pages. */
-.text-diva-pink { color: var(--diva-pink); }
-.bg-diva-pink { background-color: var(--diva-pink); }
-
-.text-diva-blue { color: var(--diva-blue); }
-.bg-diva-blue { background-color: var(--diva-blue); }
-
-.text-diva-sky { color: var(--diva-sky); }
-.bg-diva-sky { background-color: var(--diva-sky); }
-
-.text-diva-yellow { color: var(--diva-yellow); }
-.bg-diva-yellow { background-color: var(--diva-yellow); }
 
 /* Respect the OS "reduce motion" setting everywhere, including CSS
    transitions Framer Motion does not manage. */

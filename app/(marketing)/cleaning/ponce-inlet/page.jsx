@@ -90,21 +90,21 @@ const mapPins = [
 const services = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Photo-verified turnovers for oceanfront and riverfront units, typically done in 2–4 hours between checkout and check-in.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Zap,
-    title: 'Emergency & Same-Day',
+    title: 'Emergency & same-day',
     description:
       'A 24/7 line for late checkouts, spills, and cancelled cleaners, with any emergency fee quoted before we dispatch.',
     href: '/services/emergency-cleaning',
   },
   {
     icon: Building,
-    title: 'Property Management',
+    title: 'Property management',
     description:
       'Volume pricing from 3 properties and a dedicated manager from 6, for owners with units in Ponce Inlet and beyond.',
     href: '/services/property-management',
@@ -186,7 +186,7 @@ export default function PonceInletPage() {
       />
       <ServiceHero
         eyebrow="Service Area"
-        title="Vacation Rental Cleaning in Ponce Inlet"
+        title="Vacation rental cleaning in Ponce Inlet"
         subtitle="Oceanfront condos on South Atlantic Avenue and riverfront homes near Inlet Harbor, turned over with the care a small, high-end rental market expects."
         image="/images/master_divas.jpg"
         imageAlt="Bed made with fresh linens and staged towels in a Volusia County vacation rental"
