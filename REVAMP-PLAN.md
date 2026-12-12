@@ -198,8 +198,10 @@ never explicitly targeted.
 - [x] Delay mobile actions until the hero buttons scroll away. Offset all seven home anchors, including links opened from the mobile menu.
 - [x] Move the FAQ call link into the desktop intro and default the white quote card to vacation rental turnover. Preserve the honeypot and dispatch logic.
 - [x] Repair legal-page contrast and landmarks. The guarantee text measures 7.25:1 or better.
-- [ ] Review the separate gallery replacement for `home/GallerySection.js`. The nine original images, captions and order remain in this draft.
-- [ ] Collect further turnover pairs and team photos from the owner.
+- [x] Replace the home gallery with the polaroid table. It holds 43 prints: 40 owner-approved checklist-app photos plus the sink pair, oceanfront stairs and dining room. Photos are EXIF-stripped and 1600px max in `public/images/gallery/`. Captions describe only what is visible. Hands of 8–9 prints are dealt, and the modal browses all 43. Undealt photos are never requested, and the mobile stack mounts only three prints.
+- [ ] Collect further before/after pairs and team photos from the owner. The sink is still the only real pair. Every app photo is an after shot.
+
+**Gallery expansion, 12 Dec 2026.** Neon built it and Astra cross-reviewed it, fixing six bugs: a stranded hand after dealing, modal focus during slow loads and resizes, stale drag on tablet taps, checklist overlap at 320px, oversized image `sizes`, and deferred mobile font and flip work. Lint, 12 contact tests and the build passed. Axe found zero violations. No caption is covered in any hand at 768–1366px. Lighthouse mobile on home with a warm image cache scored 94, 96, 95 and 95 (median 95), with LCP 2.4–2.8 s and CLS 0.
 - [ ] Capture the GA4 and GSC baseline and repeat Lighthouse against production after deployment.
 
 **Local verification, 12 Dec 2026.** Lint, 12 mocked contact tests and the production build passed.

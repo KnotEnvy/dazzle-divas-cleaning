@@ -42,7 +42,7 @@
   "currentState": {
     "lastDeployedCommit": "d464f24 — merge of PR #3 (secure quote delivery + Next 16)",
     "lastDeployedDate": "2026-11-01",
-    "branchInProgress": "phase4/foundation — draft against master, no production deployment",
+    "branchInProgress": "phase4/integration (draft PR #6) — foundation + polaroid gallery (43 prints) + site polish; no production deployment",
     "buildStatus": "2026-12-12 phase4/foundation on Node 24.21.0. ESLint clean, 12 mocked quote tests passed and production build passed after retrying the Next.js advisory reminder. All 27 sitemap pages returned 200 with one H1, unchanged titles and 151 unchanged JSON-LD blocks. No horizontal overflow or page errors at 375px, 768px and 1366px. Home hero and all eight FAQ answers present without JavaScript. Compared all 26 inner pages to master at 375px and 1366px. Zero axe violations across nine home, terms and privacy scans and four 375px comparison tabs. The terms guarantee has at least 7.25:1 contrast.",
     "securityAdvisory": "Local npm audit on 2026-12-12 reported one moderate production dependency (Next.js) and eight development findings including a critical cross-spawn finding. Review upgrades separately. Dependency versions unchanged in this draft.",
     "phase1": "complete, merged, live, verified against production",
@@ -67,7 +67,8 @@
         "production": "2026-11-01: 27/27 sitemap URLs 200, 7 JSON-LD blocks and one h1 in home HTML, robots.txt has no Disallow, 404 page works."
       }
     },
-    "phase4": "Server-rendered home, immediate hero copy, photo verification and reporting links, existing sink pair, preserved marketing claims, reduced motion, shared palette and type scale. Keep info@dazzledivascleaning.com. Round 2 prioritizes host services, uses one comparison dialog, features three server-rendered reviews with three more expandable, and defaults the white quote form to vacation turnover. Mobile actions appear once the hero buttons scroll away."
+    "phase4": "Server-rendered home, immediate hero copy, photo verification and reporting links, existing sink pair, preserved marketing claims, reduced motion, shared palette and type scale. Keep info@dazzledivascleaning.com. Round 2 prioritizes host services, uses one comparison dialog, features three server-rendered reviews with three more expandable, and defaults the white quote form to vacation turnover. Mobile actions appear once the hero buttons scroll away.",
+    "galleryPhotos": "40 owner-approved photos from the checklist app's Convex prod export, EXIF-stripped, in public/images/gallery/. Originals and the manifest are kept privately outside the repo. Owner rules: toilet seats are left up on purpose, and photos show decorations only with no personal info. Captions describe only what is visible."
   },
   "environment": {
     "required": [
