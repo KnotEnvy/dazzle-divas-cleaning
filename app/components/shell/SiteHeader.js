@@ -47,7 +47,7 @@ export default function SiteHeader() {
       />
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3 group" aria-label="Dazzle Divas Cleaning home">
+          <Link href="/" className="flex items-center space-x-3 group" aria-label="Dazzle Divas Cleaning Vacation Rental Specialists home">
             <Image
               src="/images/Divas_logo-pink.jpg"
               alt=""
@@ -56,7 +56,7 @@ export default function SiteHeader() {
               className="h-12 w-12 rounded-full transition-transform group-hover:scale-105"
             />
             <div className="hidden sm:block">
-              <span className="block text-lg font-bold text-white leading-tight">Dazzle Divas Cleaning</span>
+              <span className="block text-lg font-bold text-white leading-tight">Dazzle Divas Cleaning{' '}</span>
               <span className="block text-xs text-diva-pink-300">Vacation Rental Specialists</span>
             </div>
           </Link>

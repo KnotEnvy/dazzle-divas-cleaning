@@ -277,14 +277,14 @@ const faqs = [
 const services = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Guest-ready in 2–4 hours on average, with laundry, restock, and a 30-point photo set on every turnover.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Building,
-    title: 'Property Management Cleaning',
+    title: 'Property management cleaning',
     description:
       'Volume pricing, calendar sync, and a dedicated manager for hosts running three or more rentals.',
     href: '/services/property-management',

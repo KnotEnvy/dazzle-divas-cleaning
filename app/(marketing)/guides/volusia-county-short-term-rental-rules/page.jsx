@@ -376,7 +376,7 @@ const services = [
   },
   {
     icon: ClipboardCheck,
-    title: 'Emergency & Same-Day Cleaning',
+    title: 'Emergency & same-day cleaning',
     description:
       'Pre-inspection cleans, surprise bookings, and no-show replacements, with any emergency fee quoted upfront.',
     href: '/services/emergency-cleaning',

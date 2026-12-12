@@ -19,7 +19,7 @@ export default function TurnoverRateTable({
         <div className="max-w-3xl mb-12">
           {eyebrow && (
             <Reveal>
-              <span className="text-sm font-semibold tracking-wider uppercase text-diva-gold-600">
+              <span className="eyebrow">
                 {eyebrow}
               </span>
             </Reveal>
@@ -27,7 +27,7 @@ export default function TurnoverRateTable({
           <Reveal delay={0.1}>
             <h2
               id={headingId}
-              className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight"
+              className="section-title mt-3 text-slate-900"
             >
               {title}
             </h2>
@@ -40,7 +40,7 @@ export default function TurnoverRateTable({
         </div>
 
         <Reveal delay={0.15}>
-          <div className="max-w-4xl overflow-x-auto rounded-3xl border border-slate-200 shadow-sm">
+          <div role="region" aria-label="Turnover prices" tabIndex={0} className="max-w-4xl overflow-x-auto rounded-3xl border border-slate-200 shadow-sm">
             <table className="w-full text-left">
               <caption className="caption-bottom border-t border-slate-200 bg-slate-50 px-4 md:px-6 py-4 text-left text-sm text-slate-600">
                 {caption}
@@ -80,7 +80,7 @@ export default function TurnoverRateTable({
                       className={`px-4 md:px-6 py-5 align-top text-right ${
                         row.custom
                           ? 'text-sm md:text-base font-semibold text-diva-pink-700'
-                          : 'text-lg md:text-2xl font-bold text-slate-900 whitespace-nowrap'
+                          : 'stat-number text-lg md:text-2xl text-slate-900 whitespace-nowrap'
                       }`}
                     >
                       {row.price}

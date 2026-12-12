@@ -238,8 +238,8 @@ export default function PrivacyPolicy() {
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-diva-navy-950">Dazzle Divas Cleaning</h1>
-                <p className="text-gray-600">Privacy Policy</p>
+                <h1 className="display-title mt-6">Dazzle Divas Cleaning</h1>
+                <p className="text-gray-600">Privacy policy</p>
               </div>
             </div>
 
@@ -280,8 +280,8 @@ export default function PrivacyPolicy() {
               transition={{ duration: 0.25 }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <h2 id="intro" className="scroll-mt-28 text-3xl font-bold text-diva-navy-950 mb-4">
-                Privacy Policy
+              <h2 id="intro" className="section-title scroll-mt-28 text-diva-navy-950 mb-4">
+                Privacy policy
               </h2>
               <div className="bg-blue-100/40 border-l-4 border-blue-300 p-4 mb-6">
                 <p className="text-gray-700"><strong>Effective Date:</strong> {effectiveDate}</p>
@@ -305,7 +305,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="collect" icon={Database} title="Information We Collect" onCopy={handleCopy} />
+              <SectionHeader id="collect" icon={Database} title="Information we collect" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 Contact info, service details, limited photos for proof of work, payment processing (handled by
                 third parties), and basic website analytics. No selling or creepy tracking.
@@ -313,11 +313,11 @@ export default function PrivacyPolicy() {
 
               <div className="space-y-4 text-gray-700">
                 <div className="border-l-4 border-diva-pink-500 pl-4">
-                  <h4 className="font-semibold mb-2">Contact & Booking Details</h4>
+                  <h4 className="font-semibold mb-2">Contact & booking details</h4>
                   <p>Name, email, phone, service address, access instructions, scheduling preferences.</p>
                 </div>
                 <div className="border-l-4 border-blue-300 pl-4">
-                  <h4 className="font-semibold mb-2">Service & Property Notes</h4>
+                  <h4 className="font-semibold mb-2">Service & property notes</h4>
                   <p>Unit specifics, inventory (linens, supplies), photos for before/after, lost-and-found logs.</p>
                 </div>
                 <div className="border-l-4 border-yellow-300 pl-4">
@@ -325,7 +325,7 @@ export default function PrivacyPolicy() {
                   <p>We process payments via third-party providers; we don’t store full card details on our servers.</p>
                 </div>
                 <div className="border-l-4 border-green-300 pl-4">
-                  <h4 className="font-semibold mb-2">Usage & Device Data</h4>
+                  <h4 className="font-semibold mb-2">Usage & device data</h4>
                   <p>IP address, browser type, pages visited, and similar analytics collected via cookies.</p>
                 </div>
                 <div className="border-l-4 border-purple-300 pl-4">
@@ -343,7 +343,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="use" icon={Info} title="How We Use Information" onCopy={handleCopy} />
+              <SectionHeader id="use" icon={Info} title="How we use information" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 We use info to deliver/coordinate cleanings, send receipts, improve our services, and meet legal
                 obligations. No targeted ads; no sales of data.
@@ -367,7 +367,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="legal" icon={FileText} title="Legal Bases & Sharing" onCopy={handleCopy} />
+              <SectionHeader id="legal" icon={FileText} title="Legal bases & sharing" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 We share only with tools/providers that help run the business (payments, scheduling, analytics) and
                 only as needed. Sometimes the law requires disclosure.
@@ -408,7 +408,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="cookies" icon={Cookie} title="Cookies & Analytics" onCopy={handleCopy} />
+              <SectionHeader id="cookies" icon={Cookie} title="Cookies & analytics" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 We use essential cookies to run the site and basic analytics to improve it. You can limit cookies in
                 your browser—some features may be affected.
@@ -431,7 +431,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="retention" icon={Lock} title="Data Retention & Security" onCopy={handleCopy} />
+              <SectionHeader id="retention" icon={Lock} title="Data retention & security" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 We keep records only as long as needed (or legally required) and use reasonable safeguards to protect
                 them.
@@ -452,7 +452,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="rights" icon={User} title="Your Rights & Choices" onCopy={handleCopy} />
+              <SectionHeader id="rights" icon={User} title="Your rights & choices" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 Ask us to see, fix, delete, or export your info. Opt out of marketing. Extra rights may apply in your
                 region.
@@ -476,7 +476,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <SectionHeader id="international" icon={Globe} title="International Users" onCopy={handleCopy} />
+              <SectionHeader id="international" icon={Globe} title="International users" onCopy={handleCopy} />
               <WhatThisMeans show={simpleMode}>
                 We’re US-based. If you’re outside the US, your data may be processed here under US laws.
               </WhatThisMeans>
@@ -495,7 +495,7 @@ export default function PrivacyPolicy() {
               viewport={{ once: true, margin: '-80px' }}
               className="bg-diva-navy-950 text-white rounded-lg shadow-sm p-8 mb-8"
             >
-              <SectionHeader id="contact" icon={Phone} title="Questions or Privacy Requests?" onCopy={handleCopy} titleClassName="text-diva-pink-300"
+              <SectionHeader id="contact" icon={Phone} title="Questions or privacy requests?" onCopy={handleCopy} titleClassName="text-diva-pink-300"
  />
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2 text-white/90">
@@ -518,7 +518,7 @@ export default function PrivacyPolicy() {
               className="bg-gray-100 rounded-lg p-6 text-center"
             >
               <h3 id="changes" className="scroll-mt-28 text-xl font-semibold text-slate-700 mb-2">
-                Changes to this Policy
+                Changes to this policy
               </h3>
               <WhatThisMeans show={simpleMode}>
                 If we update this policy, we’ll change the “Last Updated” date and, when appropriate, notify you.

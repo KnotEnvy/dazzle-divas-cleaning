@@ -92,21 +92,21 @@ const mapPins = [
 const services = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Published tiers from $100–140 for a studio or 1BR. Guest-ready in 2–4 hours, with a photo checklist.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Zap,
-    title: 'Emergency & Same-Day',
+    title: 'Emergency & same-day',
     description:
       'A 2-hour dispatch goal in business hours for early check-ins and no-show cleaners, with no same-day surcharge.',
     href: '/services/emergency-cleaning',
   },
   {
     icon: Building,
-    title: 'Property Management',
+    title: 'Property management',
     description:
       '10% off at 3–5 properties and 15% off plus a dedicated manager at 6–15, for owners with mainland and beachside rentals.',
     href: '/services/property-management',
@@ -188,7 +188,7 @@ export default function PortOrangePage() {
       />
       <ServiceHero
         eyebrow="Service Area"
-        title="Vacation Rental Cleaning in Port Orange"
+        title="Vacation rental cleaning in Port Orange"
         subtitle="Turnovers for mainland rentals and second homes, from the Spruce Creek Fly-In to the Halifax riverfront, by the crews that also clean beachside condos across the causeway."
         image="/images/diningRoom_divas.jpg"
         imageAlt="Dining room with plantation shutters in a Volusia County rental home"

@@ -11,15 +11,15 @@ module.exports = {
       colors: {
         'diva-pink': colors.pink,
         'diva-cyan': colors.cyan,
-        'diva-navy': { ...colors.sky, midnight: '#00010b' },
+        'diva-navy': colors.sky,
         'diva-gold': colors.amber,
         'diva-sand': { 50: '#fcfaf6', 100: '#f6f0e6', 200: '#e7dac7' },
       },
-      // Fluid equivalents of the inner pages' responsive heading and lead sizes.
+      // Shared fluid scale for display headings, sections and introductory copy.
       // Body, small text and labels use the rest of Tailwind's rem scale.
       fontSize: {
-        display: ['clamp(2.125rem, 4.6vw, 4.5rem)', { lineHeight: '1.08', letterSpacing: '-0.04em' }],
-        section: ['clamp(1.875rem, 3.6vw, 3rem)', { lineHeight: '1.13', letterSpacing: '-0.035em' }],
+        display: ['clamp(2.5rem, 5.2vw, 4.75rem)', { lineHeight: '1.02', letterSpacing: '-0.02em' }],
+        section: ['clamp(2rem, 3.6vw, 3.25rem)', { lineHeight: '1.1', letterSpacing: '-0.015em' }],
         lead: ['clamp(1rem, 1.45vw, 1.25rem)', { lineHeight: '1.6' }],
       },
       animation: {
@@ -41,6 +41,7 @@ module.exports = {
         'glow-pink': `0 0 20px ${colors.pink[500]}4d`,
       },
       fontFamily: {
+        display: ['var(--font-display)', 'Georgia', 'serif'],
         sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif'],
       },
     },

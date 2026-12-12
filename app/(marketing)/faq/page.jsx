@@ -154,7 +154,7 @@ export default function FAQPage() {
     <>
       <ServiceHero
         eyebrow="Help Center"
-        title="Frequently Asked Questions"
+        title="Frequently asked questions"
         subtitle="Everything Volusia County hosts ask about vacation rental cleaning — booking, scope, pricing, local quirks, and 24/7 dispatch. Search or filter by category below."
         image="/images/cleanSink_divas.jpg"
         imageAlt="Clean kitchen sink in a vacation rental"

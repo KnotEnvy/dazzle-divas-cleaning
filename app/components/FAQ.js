@@ -53,17 +53,17 @@ const faqSchema = {
 
 export default function FAQ() {
   return (
-    <section id="faq" className="py-20 bg-diva-sand-50 md:py-28" aria-labelledby="faq-heading">
+    <section id="faq" className="py-12 bg-white md:py-28" aria-labelledby="faq-heading">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <div className="container mx-auto grid items-start gap-10 px-6 lg:grid-cols-[2fr_3fr] lg:gap-20">
+      <div className="container mx-auto grid items-start gap-6 sm:gap-10 px-6 lg:grid-cols-[2fr_3fr] lg:gap-20">
         <div className="contents lg:sticky lg:top-28 lg:block">
           <div>
-            <p className="eyebrow">Frequently Asked Questions</p>
-            <h2 id="faq-heading" className="section-title mt-3">Cleaning Questions, Answered</h2>
+            <p className="eyebrow">Frequently asked questions</p>
+            <h2 id="faq-heading" className="section-title mt-3">Cleaning questions, answered</h2>
             <p className="mt-5 text-lead text-slate-600">
               Everything you need to know about booking Dazzle Divas Cleaning for
               your Volusia County home or vacation rental.

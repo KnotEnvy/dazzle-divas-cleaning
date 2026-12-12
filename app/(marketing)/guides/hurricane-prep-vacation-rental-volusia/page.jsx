@@ -282,14 +282,14 @@ const faqs = [
 const services = [
   {
     icon: CloudRain,
-    title: 'Emergency & Same-Day Cleaning',
+    title: 'Emergency & same-day cleaning',
     description:
       'Post-storm sanitization, debris clearing, and insurance documentation photos. 24/7 phone line.',
     href: '/services/emergency-cleaning',
   },
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Get back to guest-ready with a full turnover and a 30-point photo set once the property is safe.',
     href: '/services/vacation-rental-turnover',

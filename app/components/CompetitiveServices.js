@@ -2,7 +2,8 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { REVIEW_GUARANTEE } from './home/guarantee';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { 
@@ -18,33 +19,33 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
   const competitorComparison = {
     "Regular House Cleaners": {
       approach: "One-size-fits-all cleaning",
-      time: "4-6 hours",
+      time: "4–6 hours",
       focus: "Basic cleaning tasks",
       guarantee: "Standard satisfaction",
       expertise: "General residential",
-      pricing: "$80-100",
+      pricing: "$80–100",
       availability: "Limited scheduling",
       icon: "❌",
       color: "text-red-500"
     },
     "Corporate Chains (Cleaning Authority)": {
       approach: "Rotation system for all homes",
-      time: "3-5 hours", 
+      time: "3–5 hours",
       focus: "Checklist completion",
       guarantee: "Corporate policies",
       expertise: "Volume-based service",
-      pricing: "$90-120",
+      pricing: "$90–120",
       availability: "Standard business hours",
       icon: "⚠️",
       color: "text-yellow-500"
     },
     "Dazzle Divas": {
       approach: "Vacation rental specialization",
-      time: "2-4 hours",
+      time: "2–4 hours",
       focus: "Guest-ready standards",
       guarantee: "Your reviews guaranteed",
       expertise: "Hospitality industry experts",
-      pricing: "$100-180",
+      pricing: "$100–180",
       availability: "24/7 emergency service",
       icon: "✨",
       color: "text-green-500"
@@ -55,20 +56,18 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
     {
       id: 'vacation-rental-turnover',
       icon: Calendar,
-      title: "Vacation Rental Turnover",
-      subtitle: "Our Signature Specialty",
-      shortDescription: "2-4 hour guest-ready guarantee with hospitality standards",
+      title: "Vacation rental turnover",
+      subtitle: "Our signature specialty",
+      shortDescription: "2–4 hour guest-ready guarantee with hospitality standards",
       price: "Starting at $100",
-      duration: "2-4 hours",
+      duration: "2–4 hours",
       guarantee: "Guest review protection",
       availability: "Same-day available",
       badge: "Most Popular",
-      badgeColor: "bg-pink-700",
-      gradient: "from-pink-500 to-pink-600",
       description: "While other cleaning services treat your vacation rental like a regular house, we understand that your guest reviews and booking success depend on hospitality-grade cleanliness. Every surface, every detail, every amenity is prepared to hospitality industry standards.",
       detailedFeatures: [
         {
-          category: "Guest Experience Focus",
+          category: "Guest experience focus",
           items: [
             "Welcome area staging and presentation",
             "Guest amenity verification and restocking",
@@ -78,7 +77,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
           ]
         },
         {
-          category: "Review Protection",
+          category: "Review protection",
           items: [
             "Photo documentation of completed work", 
             "Guest-ready checklist verification",
@@ -88,7 +87,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
           ]
         },
         {
-          category: "Property Management",
+          category: "Property management",
           items: [
             "Maintenance issue reporting",
             "Inventory tracking and alerts",
@@ -118,20 +117,18 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
     {
       id: 'emergency-service',
       icon: Zap,
-      title: "Emergency Same-Day Service",
+      title: "Emergency same-day service",
       subtitle: "Unique to Volusia County",
-      shortDescription: "Last-minute turnovers and disaster cleanup in 2-4 hours",
+      shortDescription: "Last-minute turnovers and disaster cleanup in 2–4 hours",
       price: "Standard rates apply",
-      duration: "2-4 hours",
+      duration: "2–4 hours",
       guarantee: "Same response time",
-      availability: "24/7 including holidays",
+      availability: "Around the clock, including holidays",
       badge: "Emergency Ready",
-      badgeColor: "bg-red-700",
-      gradient: "from-red-500 to-red-600",
       description: "Unexpected checkout mess? Last-minute booking? Guest complaint about cleanliness? We're the only service in Volusia County with guaranteed same-day emergency turnovers. When your reviews and revenue are on the line, we respond immediately.",
       detailedFeatures: [
         {
-          category: "Emergency Response",
+          category: "Emergency response",
           items: [
             "2-hour guaranteed response time",
             "Available 365 days per year",
@@ -141,7 +138,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
           ]
         },
         {
-          category: "Disaster Recovery",
+          category: "Disaster recovery",
           items: [
             "Water damage cleanup and restoration prep",
             "Post-party intensive cleaning",
@@ -151,7 +148,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
           ]
         },
         {
-          category: "Last-Minute Bookings",
+          category: "Last-minute bookings",
           items: [
             "Same-day booking preparation",
             "Rush turnover without quality compromise",
@@ -162,7 +159,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
         }
       ],
       competitiveAdvantages: [
-        "Only 24/7 emergency service in Volusia County",
+        "Only round-the-clock emergency service in Volusia County",
         "No same-day surcharge",
         "2-hour response guarantee",
         "Disaster cleanup expertise",
@@ -181,20 +178,18 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
     {
       id: 'property-management',
       icon: Building,
-      title: "Property Management Packages",
-      subtitle: "Multi-Property Specialists",
+      title: "Property management packages",
+      subtitle: "Multi-property specialists",
       shortDescription: "Bulk services and dedicated support for rental portfolios",
       price: "Custom packages from $95/unit",
       duration: "Varies by portfolio",
       guarantee: "Portfolio performance tracking",
       availability: "Priority scheduling",
       badge: "Pro Service",
-      badgeColor: "bg-blue-700",
-      gradient: "from-blue-500 to-blue-600",
       description: "Managing multiple vacation rentals requires a different approach than single-property owners. We provide dedicated account management, volume pricing, priority scheduling, and performance tracking specifically designed for property management companies and multi-unit owners.",
       detailedFeatures: [
         {
-          category: "Account Management",
+          category: "Account management",
           items: [
             "Dedicated account manager assigned",
             "Direct communication line for urgent issues",
@@ -204,17 +199,17 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
           ]
         },
         {
-          category: "Operational Efficiency",
+          category: "Operational efficiency",
           items: [
             "Priority scheduling across all properties",
-            "Bulk service discounts (15-25% savings)",
+            "Bulk service discounts (15–25% savings)",
             "Centralized billing and reporting",
             "Property-specific checklists and requirements",
             "Staff continuity - same teams per property"
           ]
         },
         {
-          category: "Performance Tracking",
+          category: "Performance tracking",
           items: [
             "Monthly cleanliness and maintenance reports",
             "Guest satisfaction tracking by property",
@@ -225,7 +220,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
         }
       ],
       competitiveAdvantages: [
-        "15-25% volume discounts not available elsewhere",
+        "15–25% volume discounts not available elsewhere",
         "Dedicated account management (competitors don't offer)",
         "Portfolio-wide performance tracking and reporting",
         "Priority scheduling guarantees",
@@ -244,20 +239,18 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
     {
       id: 'deep-clean-reset',
       icon: Sparkles,
-      title: "Deep Clean & Seasonal Reset",
-      subtitle: "Beyond Basic Deep Cleaning",
+      title: "Deep clean & seasonal reset",
+      subtitle: "Beyond basic deep cleaning",
       shortDescription: "Complete property refresh with staging and photography prep",
       price: "Starting at $200",
-      duration: "4-6 hours",
+      duration: "4–6 hours",
       guarantee: "Move-in ready standard",
       availability: "Scheduled in advance",
       badge: "Seasonal Special",
-      badgeColor: "bg-purple-700",
-      gradient: "from-purple-500 to-purple-600",
       description: "More than deep cleaning - we completely reset and refresh your vacation rental for the new season. This includes deep cleaning, maintenance check, seasonal decor updates, guest amenity restocking, and photography-ready staging.",
       detailedFeatures: [
         {
-          category: "Complete Deep Clean",
+          category: "Complete deep clean",
           items: [
             "Every surface cleaned and sanitized",
             "All appliances deep cleaned inside and out",
@@ -267,7 +260,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
           ]
         },
         {
-          category: "Property Reset & Staging",
+          category: "Property reset & staging",
           items: [
             "Seasonal decor installation and arrangement",
             "Guest amenity complete restocking",
@@ -277,7 +270,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
           ]
         },
         {
-          category: "Maintenance Integration",
+          category: "Maintenance integration",
           items: [
             "Comprehensive property condition assessment",
             "Maintenance issue identification and reporting",
@@ -311,37 +304,37 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
   const whyChooseDazzleDivas = [
     {
       icon: Award,
-      title: "Vacation Rental Specialists",
+      title: "Vacation rental specialists",
       description: "Unlike general cleaners, we understand guest expectations, hospitality standards, and what creates 5-star reviews.",
       stat: "98% guest satisfaction vs 78% industry average"
     },
     {
       icon: Clock,
-      title: "Fastest Turnovers in Market",
-      description: "2-4 hour guaranteed turnovers vs 4-8 hours from competitors. Your property is ready when guests arrive.",
+      title: "Fastest turnovers in market",
+      description: "2–4 hour guaranteed turnovers vs 4–8 hours from competitors. Your property is ready when guests arrive.",
       stat: "50% faster than traditional services"
     },
     {
       icon: Shield,
-      title: "Review Protection Guarantee",
-      description: "Your guest reviews are guaranteed. If cleanliness affects a review, we'll re-clean for free and work with you to address concerns.",
+      title: "Review protection guarantee",
+      description: REVIEW_GUARANTEE,
       stat: `Zero negative cleanliness reviews in ${lastYear}`
     },
     {
       icon: Zap,
-      title: "24/7 Emergency Availability",
+      title: "Emergency availability",
       description: "Last-minute booking? Checkout disaster? We're the only service with true emergency availability in Volusia County.",
       stat: "2-hour emergency response time"
     },
     {
       icon: TrendingUp,
-      title: "Proven Revenue Impact",
-      description: "Clean, well-maintained properties book for 15-20% higher rates and get more bookings. We're an investment, not an expense.",
+      title: "Proven revenue impact",
+      description: "Clean, well-maintained properties book for 15–20% higher rates and get more bookings. We're an investment, not an expense.",
       stat: "~20% average revenue increase reported by hosts"
     },
     {
       icon: Users,
-      title: "Hospitality Industry Training",
+      title: "Hospitality industry training",
       description: "Our team is trained in hospitality standards, not just house cleaning. We think like hotel housekeepers, not house cleaners.",
       stat: "500+ hours of specialized training per team member"
     }
@@ -358,7 +351,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
               <div className="flex items-center space-x-3">
                 <Image src="/images/Divas_logo-pink.jpg" alt="Dazzle Divas" width={40} height={40} className="h-10 w-10 rounded-full" />
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">Our Services</h2>
+                  <h2 className="font-display text-xl font-normal text-slate-900">Our services</h2>
                   <p className="hidden text-xs text-slate-600 sm:block">Vacation Rental Cleaning Specialists</p>
                 </div>
               </div>
@@ -439,10 +432,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
             >
               <div className="text-center mb-12">
                 <h2 className="section-title text-slate-900 mb-6">
-                  Vacation Rental Cleaning
-                  <span className="block">
-                    Done Right
-                  </span>
+                  Vacation rental cleaning done right
                 </h2>
                 <p className="text-xl text-slate-600 max-w-3xl mx-auto">
                   While other services treat your rental like a regular house, we understand that <strong>your guest reviews depend on perfection.</strong>
@@ -456,36 +446,34 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+                    className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6"
                   >
-                    <div className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-white ${service.badgeColor} mb-4`}>
+                    <div className="eyebrow mb-4">
                       {service.badge}
                     </div>
 
-                    <div className="flex items-center space-x-3 mb-4">
-                      <div className={`p-3 rounded-xl bg-gradient-to-r ${service.gradient} text-white`}>
-                        <service.icon className="w-5 h-5" />
-                      </div>
+                    <div className="mb-4 flex items-start space-x-3 md:min-h-24">
+                      <service.icon className="size-5 shrink-0 text-diva-pink-700" aria-hidden />
                       <div>
-                        <h3 className="text-lg font-bold text-slate-900">{service.title}</h3>
+                        <h3 className="text-lg font-semibold text-slate-900">{service.title}</h3>
                         <p className="text-sm text-slate-600">{service.subtitle}</p>
                       </div>
                     </div>
 
                     <p className="text-slate-600 mb-4 text-sm leading-relaxed">{service.shortDescription}</p>
 
-                    <div className="space-y-2 mb-6">
-                      <div className="flex justify-between text-sm">
+                    <div className="mb-3 mt-auto space-y-2">
+                      <div className="flex justify-between gap-2 text-sm [&>span:last-child]:text-right">
                         <span className="text-slate-600">Price:</span>
                         <span className="font-semibold text-slate-900">{service.price}</span>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between gap-2 text-sm [&>span:last-child]:text-right">
                         <span className="text-slate-600">Duration:</span>
                         <span className="font-semibold text-slate-900">{service.duration}</span>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between gap-2 text-sm [&>span:last-child]:text-right">
                         <span className="text-slate-600">Availability:</span>
-                        <span className="font-semibold text-green-700">{service.availability}</span>
+                        <span className="font-semibold text-slate-900">{service.availability}</span>
                       </div>
                     </div>
 
@@ -494,9 +482,9 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
                         setSelectedService(service);
                         setActiveTab('details');
                       }}
-                      className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 rounded-lg text-sm font-semibold transition-colors duration-200"
+                      className="inline-flex min-h-11 items-center gap-2 self-start font-semibold text-diva-pink-700 hover:underline"
                     >
-                      View Details
+                      View details <ArrowRight size={17} aria-hidden />
                     </button>
                   </motion.div>
                 ))}
@@ -504,22 +492,17 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
 
               {/* CTA Section */}
               <div className="bg-slate-900 rounded-3xl p-8 md:p-12 text-white text-center">
-                <h3 className="text-3xl md:text-4xl font-bold mb-4">
-                  Ready to Transform Your Vacation Rental?
+                <h3 className="section-title mb-4">
+                  Let&apos;s get your rental guest-ready
                 </h3>
                 <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
                   Join the Volusia County hosts who trust Dazzle Divas for guest-ready properties.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <button 
-                    onClick={onClose}
-                    className="bg-white text-pink-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-colors duration-300 shadow-lg"
-                  >
-                    Get Free Quote
-                  </button>
+                  <a href="#contact" onClick={onClose} className="quote-link">Get a free quote</a>
                   <a
                     href="tel:+13863015775"
-                    className="border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-colors duration-300"
+                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-5 font-semibold hover:bg-white/10"
                   >
                     Call (386) 301-5775
                   </a>
@@ -537,10 +520,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
             >
               <div className="text-center mb-12">
                 <h2 className="section-title text-slate-900 mb-6">
-                  How We Compare to
-                  <span className="block">
-                    Other Cleaning Services
-                  </span>
+                  How we compare to other cleaning services
                 </h2>
                 <p className="text-xl text-slate-600 max-w-3xl mx-auto">
                   See why vacation rental owners choose Dazzle Divas over house cleaners and corporate chains.
@@ -567,7 +547,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
                           <td className="px-6 py-4">
                             <div className="flex items-center space-x-2">
                               <span className="text-lg" aria-hidden="true">{type === 'Dazzle Divas' ? '✓' : (type.startsWith('Corporate') ? '△' : '✗')}</span>
-                              <span className={`font-semibold ${type === "Dazzle Divas" ? "text-green-800" : "text-slate-700"}`}>
+                              <span className={`font-semibold ${type === "Dazzle Divas" ? "text-slate-900" : "text-slate-700"}`}>
                                 {type}
                               </span>
                             </div>
@@ -586,8 +566,8 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
 
               {/* Key differentiators */}
               <div className="grid md:grid-cols-3 gap-8">
-                <div className="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-6 border border-pink-200">
-                  <h3 className="text-xl font-bold text-pink-800 mb-4">vs House Cleaners</h3>
+                <div className="rounded-2xl border border-diva-sand-200 bg-diva-sand-100 p-6">
+                  <h3 className="text-xl font-semibold text-slate-900 mb-4">Compared with house cleaners</h3>
                   <ul className="space-y-2">
                     {[
                       "Vacation rental specialization vs general cleaning",
@@ -598,14 +578,14 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
                     ].map((item, index) => (
                       <li key={index} className="flex items-start space-x-2 text-sm">
                         <CheckCircle className="w-4 h-4 text-pink-600 flex-shrink-0 mt-0.5" />
-                        <span className="text-pink-800">{item}</span>
+                        <span className="text-slate-900">{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200">
-                  <h3 className="text-xl font-bold text-blue-800 mb-4">vs Corporate Chains</h3>
+                <div className="rounded-2xl border border-diva-sand-200 bg-diva-sand-100 p-6">
+                  <h3 className="text-xl font-semibold text-slate-900 mb-4">Compared with corporate chains</h3>
                   <ul className="space-y-2">
                     {[
                       "Local ownership and accountability",
@@ -616,17 +596,17 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
                     ].map((item, index) => (
                       <li key={index} className="flex items-start space-x-2 text-sm">
                         <CheckCircle className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
-                        <span className="text-blue-800">{item}</span>
+                        <span className="text-slate-900">{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 border border-green-200">
-                  <h3 className="text-xl font-bold text-green-800 mb-4">Unique Advantages</h3>
+                <div className="rounded-2xl border border-diva-sand-200 bg-diva-sand-100 p-6">
+                  <h3 className="text-xl font-semibold text-slate-900 mb-4">Unique advantages</h3>
                   <ul className="space-y-2">
                     {[
-                      "Only 24/7 emergency service in Volusia County",
+                      "Only round-the-clock emergency service in Volusia County",
                       "Guest review protection guarantee",
                       "Property management integration",
                       "Photo verification of completed work",
@@ -634,7 +614,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
                     ].map((item, index) => (
                       <li key={index} className="flex items-start space-x-2 text-sm">
                         <CheckCircle className="w-4 h-4 text-green-700 flex-shrink-0 mt-0.5" />
-                        <span className="text-green-800">{item}</span>
+                        <span className="text-slate-900">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -653,7 +633,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
               <div className="grid lg:grid-cols-3 gap-8">
                 {/* Service selector */}
                 <div className="lg:col-span-1">
-                  <h3 className="text-lg font-bold text-slate-900 mb-4">Select Service</h3>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-4">Select service</h3>
                   <div className="space-y-2">
                     {detailedServices.map((service) => (
                       <button
@@ -661,14 +641,12 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
                         onClick={() => setSelectedService(service)}
                         className={`w-full text-left p-4 rounded-lg border transition-all duration-200 ${
                           selectedService.id === service.id
-                            ? 'border-pink-300 bg-pink-50 text-pink-800'
+                            ? 'border-pink-300 bg-pink-50 text-slate-900'
                             : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                         }`}
                       >
                         <div className="flex items-center space-x-3">
-                          <div className={`p-2 rounded-lg bg-gradient-to-r ${service.gradient} text-white`}>
-                            <service.icon className="w-4 h-4" />
-                          </div>
+                          <service.icon className="size-5 shrink-0 text-diva-pink-700" aria-hidden />
                           <div>
                             <p className="font-semibold text-sm">{service.title}</p>
                             <p className="text-xs text-slate-600">{service.price}</p>
@@ -683,11 +661,9 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
                 <div className="lg:col-span-2">
                   <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8">
                     <div className="flex items-center space-x-4 mb-6">
-                      <div className={`p-4 rounded-xl bg-gradient-to-r ${selectedService.gradient} text-white`}>
-                        <selectedService.icon className="w-8 h-8" />
-                      </div>
+                      <selectedService.icon className="size-5 shrink-0 text-diva-pink-700" aria-hidden />
                       <div>
-                        <h2 className="text-2xl font-bold text-slate-900">{selectedService.title}</h2>
+                        <h2 className="section-title text-slate-900">{selectedService.title}</h2>
                         <p className="text-slate-600">{selectedService.subtitle}</p>
                       </div>
                     </div>
@@ -695,15 +671,15 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
                     <div className="grid md:grid-cols-3 gap-4 mb-8">
                       <div className="bg-slate-50 rounded-lg p-4">
                         <p className="text-sm text-slate-600">Starting Price</p>
-                        <p className="text-lg font-bold text-slate-900">{selectedService.price}</p>
+                        <p className="text-lg font-semibold text-slate-900">{selectedService.price}</p>
                       </div>
                       <div className="bg-slate-50 rounded-lg p-4">
                         <p className="text-sm text-slate-600">Duration</p>
-                        <p className="text-lg font-bold text-slate-900">{selectedService.duration}</p>
+                        <p className="text-lg font-semibold text-slate-900">{selectedService.duration}</p>
                       </div>
                       <div className="bg-slate-50 rounded-lg p-4">
                         <p className="text-sm text-slate-600">Availability</p>
-                        <p className="text-lg font-bold text-green-700">{selectedService.availability}</p>
+                        <p className="text-lg font-semibold text-slate-900">{selectedService.availability}</p>
                       </div>
                     </div>
 
@@ -713,7 +689,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
 
                     {/* Detailed features */}
                     <div className="space-y-6 mb-8">
-                      <h3 className="text-lg font-bold text-slate-900">What&apos;s Included</h3>
+                      <h3 className="text-lg font-semibold text-slate-900">What&apos;s included</h3>
                       {selectedService.detailedFeatures.map((category, index) => (
                         <div key={index} className="border border-slate-200 rounded-lg p-4">
                           <h4 className="font-semibold text-slate-900 mb-3">{category.category}</h4>
@@ -731,7 +707,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
 
                     {/* Competitive advantages */}
                     <div className="bg-diva-sand-100 rounded-xl p-6 mb-8">
-                      <h3 className="text-lg font-bold text-slate-900 mb-4">Why This Service Beats Competition</h3>
+                      <h3 className="text-lg font-semibold text-slate-900 mb-4">What sets this service apart</h3>
                       <div className="grid md:grid-cols-2 gap-3">
                         {selectedService.competitiveAdvantages.map((advantage, index) => (
                           <div key={index} className="flex items-start space-x-2">
@@ -744,7 +720,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
 
                     {/* Ideal for */}
                     <div>
-                      <h3 className="text-lg font-bold text-slate-900 mb-4">Ideal For</h3>
+                      <h3 className="text-lg font-semibold text-slate-900 mb-4">Ideal for</h3>
                       <div className="grid md:grid-cols-3 gap-2">
                         {selectedService.idealFor.map((type, index) => (
                           <div key={index} className="bg-slate-100 rounded-lg px-3 py-2">
@@ -768,10 +744,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
             >
               <div className="text-center mb-12">
                 <h2 className="section-title text-slate-900 mb-6">
-                  Why Dazzle Divas Beats
-                  <span className="block">
-                    Every Other Service
-                  </span>
+                  Why hosts switch to Dazzle Divas
                 </h2>
                   <p className="text-xl text-slate-600 max-w-3xl mx-auto">
                     We&apos;re not just cleaners - we&apos;re vacation rental success partners who understand the hospitality business.
@@ -790,7 +763,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
                     <div className="mb-4 inline-flex size-12 items-center justify-center rounded-full bg-diva-sand-100">
                       <benefit.icon className="size-6 text-diva-pink-700" />
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-3">{benefit.title}</h3>
+                    <h3 className="text-xl font-semibold text-slate-900 mb-3">{benefit.title}</h3>
                     <p className="text-slate-600 mb-4 leading-relaxed">{benefit.description}</p>
                     <div className="rounded-lg border-l-4 border-diva-pink-600 bg-slate-50 p-3">
                       <p className="text-sm font-semibold text-slate-800">{benefit.stat}</p>
@@ -802,22 +775,17 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
               {/* Final CTA */}
               <div className="mt-16 text-center">
                 <div className="bg-slate-900 rounded-3xl p-8 md:p-12 text-white">
-                  <h3 className="text-3xl md:text-4xl font-bold mb-4">
-                    Experience the Dazzle Divas Difference
+                  <h3 className="section-title mb-4">
+                    Experience the Dazzle Divas difference
                   </h3>
                   <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
                     Join the Volusia County hosts who&apos;ve transformed their properties and increased their revenue with our specialized services.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <button 
-                      onClick={onClose}
-                      className="bg-white text-pink-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-colors duration-300 shadow-lg"
-                    >
-                      Get Your Free Quote
-                    </button>
+                    <a href="#contact" onClick={onClose} className="quote-link">Get a free quote</a>
                     <a
                       href="tel:+13863015775"
-                      className="border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-colors duration-300"
+                      className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-5 font-semibold hover:bg-white/10"
                     >
                       Call (386) 301-5775
                     </a>

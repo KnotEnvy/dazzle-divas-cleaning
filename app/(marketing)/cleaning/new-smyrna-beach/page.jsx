@@ -86,21 +86,21 @@ const mapPins = [
 const services = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Guest-ready in 2–4 hours. Photo-verified. Boutique-rental scope including outdoor spaces and waterway-facing details.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Zap,
-    title: 'Emergency & Same-Day',
+    title: 'Emergency & same-day',
     description:
       'Surprise bookings, no-show cleaners, hurricane recovery. 24/7 dispatch across New Smyrna Beach and Bethune Beach.',
     href: '/services/emergency-cleaning',
   },
   {
     icon: Building,
-    title: 'Property Management',
+    title: 'Property management',
     description:
       'Built for NSB owners and small portfolios. Volume pricing, dedicated manager, calendar sync, monthly reporting.',
     href: '/services/property-management',
@@ -180,7 +180,7 @@ export default function NewSmyrnaBeachPage() {
       />
       <ServiceHero
         eyebrow="Service Area"
-        title="Vacation Rental Cleaning in New Smyrna Beach"
+        title="Vacation rental cleaning in New Smyrna Beach"
         subtitle="From Flagler Avenue beachside condos to canal-front houses along the Indian River. Boutique-rental focus, surf-tourism aware, photo-verified turnovers."
         image="/images/livingroom2_divas.jpg"
         imageAlt="Bright living space in a New Smyrna Beach vacation rental"

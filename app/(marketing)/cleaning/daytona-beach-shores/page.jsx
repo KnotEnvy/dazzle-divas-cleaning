@@ -90,21 +90,21 @@ const mapPins = [
 const services = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Guest-ready in 2–4 hours on most units, building rules followed, 30-point photo checklist included.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Zap,
-    title: 'Emergency & Same-Day',
+    title: 'Emergency & same-day',
     description:
       'A 24/7 line and a 2-hour dispatch goal in business hours for when the front desk says a unit is not ready.',
     href: '/services/emergency-cleaning',
   },
   {
     icon: Building,
-    title: 'Property Management',
+    title: 'Property management',
     description:
       '10% off at 3–5 units and 15% off plus a dedicated manager at 6–15, whether they share a tower or spread along A1A.',
     href: '/services/property-management',
@@ -186,7 +186,7 @@ export default function DaytonaBeachShoresPage() {
       />
       <ServiceHero
         eyebrow="Service Area"
-        title="Vacation Rental Cleaning in Daytona Beach Shores"
+        title="Vacation rental cleaning in Daytona Beach Shores"
         subtitle="High-rise condo turnovers along South Atlantic Avenue, with front-desk keys, elevator timing, and parking worked out before turnover day."
         image="/images/master2_divas.jpg"
         imageAlt="Oceanfront condo bedroom with a balcony view of the Atlantic"

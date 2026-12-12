@@ -1,10 +1,20 @@
 // app/layout.js
 
-import { Inter } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import Analytics from "./components/Analytics";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
+const display = Fraunces({
+  subsets: ["latin"],
+  // Let the hero photo start before the two variable display faces.
+  preload: false,
+  weight: "variable",
+  axes: ["opsz", "SOFT"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const SITE_URL = "https://www.dazzledivascleaning.com";
 const BUSINESS_NAME = "Dazzle Divas Cleaning";
@@ -359,7 +369,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://api.emailjs.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://api.emailjs.com" />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.className} ${display.variable}`}>
         {/*
           Plain <script> tags, NOT next/script.
           next/script with strategy="beforeInteractive" queues the tag through

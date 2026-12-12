@@ -108,7 +108,7 @@ export default function GuidesIndexPage() {
           const headingId = `guides-${category.toLowerCase().replace(/[^a-z]+/g, '-')}`;
           return (
             <section key={category} aria-labelledby={headingId} className="mt-14">
-              <h2 id={headingId} className="text-2xl font-bold text-slate-900 md:text-3xl">
+              <h2 id={headingId} className="section-title text-slate-900">
                 {category}
               </h2>
               <StaggerGroup className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">

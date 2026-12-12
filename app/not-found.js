@@ -29,12 +29,12 @@ const destinations = [
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-50 to-cyan-50">
+    <main className="min-h-screen bg-diva-sand-100">
       <div className="container mx-auto px-6 py-20 md:py-28 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-wider text-diva-pink-600">
           Error 404
         </p>
-        <h1 className="mt-3 text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
+        <h1 className="display-title mt-6">
           We couldn&apos;t find that page
         </h1>
         <p className="mt-5 text-lg text-slate-600 max-w-xl">
@@ -74,7 +74,7 @@ export default function NotFound() {
             href="/#contact"
             className="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-slate-300 px-6 font-bold text-slate-700 transition-colors hover:border-slate-400 hover:bg-white"
           >
-            Request a free quote
+            Get a free quote
           </Link>
         </div>
       </div>

@@ -88,21 +88,21 @@ const mapPins = [
 const services = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Guest-ready in 2–4 hours. Photo-verified. Same hospitality standards across every Ormond Beach property.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Zap,
-    title: 'Emergency & Same-Day',
+    title: 'Emergency & same-day',
     description:
       'Surprise bookings, no-show cleaners, hurricane recovery. 24/7 dispatch across Ormond Beach and Ormond-by-the-Sea.',
     href: '/services/emergency-cleaning',
   },
   {
     icon: Building,
-    title: 'Property Management',
+    title: 'Property management',
     description:
       'Built for Ormond hosts running 3+ rentals. Volume pricing, dedicated manager, calendar sync, monthly reporting.',
     href: '/services/property-management',
@@ -182,7 +182,7 @@ export default function OrmondBeachPage() {
       />
       <ServiceHero
         eyebrow="Service Area"
-        title="Vacation Rental Cleaning in Ormond Beach"
+        title="Vacation rental cleaning in Ormond Beach"
         subtitle="From oceanfront condos along Ocean Shore Boulevard to mainland homes in Halifax Plantation. Hospitality-grade turnovers, photo-verified, same-day available."
         image="/images/stairsOcean_divas.jpg"
         imageAlt="Ocean view from a Volusia County coastal vacation rental"
