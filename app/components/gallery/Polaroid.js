@@ -299,7 +299,7 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
     <div
       style={BACK_CARDSTOCK_STYLE}
       className={[
-        'relative flex h-full w-full select-none flex-col justify-between overflow-hidden rounded-[3px] border border-[#e3dbce] text-left',
+        'relative flex h-full w-full select-none flex-col justify-between overflow-hidden [container-type:inline-size] rounded-[3px] border border-[#e3dbce] text-left',
         'shadow-[inset_0_1px_0_rgba(255,255,255,0.92),inset_0_-1px_0_rgba(120,103,84,0.14)]',
         isModal
           ? 'p-4 sm:p-5 [@media(max-height:500px)]:p-2.5'
@@ -349,7 +349,7 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
           </dl>
         )}
 
-        <ul className="space-y-2 sm:space-y-2.5 [@media(max-height:500px)]:space-y-0.5">
+        <ul className="space-y-2 sm:space-y-2.5 [@container(max-width:250px)]:space-y-1 [@media(max-height:500px)]:space-y-0.5">
           {checklist.map((task) => (
             <li
               key={task}
@@ -365,8 +365,8 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
                   polaroidHandwriting.className,
                   'pr-1 font-semibold leading-[1.15] text-diva-navy-950',
                   isModal
-                    ? 'text-[22px] sm:text-[25px] [@media(max-height:500px)]:text-[15px]'
-                    : 'text-[20px]',
+                    ? 'text-[clamp(15px,7.25cqw,25px)] [@media(max-height:500px)]:text-[15px]'
+                    : 'text-[min(7.25cqw,20px)]',
                 ].join(' ')}
               >
                 {task}
@@ -378,7 +378,7 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
         {/* Tilted -8deg GUEST-READY rubber stamp (diva-pink-700 at 85% opacity) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none mt-2 flex justify-end pr-1 [@media(max-height:500px)]:hidden"
+          className="pointer-events-none mt-2 flex justify-end pr-1 [@container(max-width:250px)]:hidden [@media(max-height:500px)]:hidden"
         >
           <span
             style={{ transform: 'rotate(-8deg) skewX(-2deg)' }}
