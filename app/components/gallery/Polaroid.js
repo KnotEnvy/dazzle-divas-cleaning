@@ -8,12 +8,29 @@ import { polaroidHandwriting } from './fonts';
 import { getPolaroidScatter } from './scatter';
 
 // Sized to match actual rendered photo widths after page gutters, tabletop padding,
-// and Polaroid paper margins across 375px, 768px, 1024px, and 1366px+.
+// and Polaroid paper margins across 375px, 768px, 1024px, and 1280px+.
 const IMAGE_SIZES = {
-  table: '(max-width: 767px) 277px, (max-width: 1023px) 180px, (max-width: 1279px) 214px, 228px',
-  stack: '(max-width: 399px) calc(100vw - 88px), 286px',
-  modal: '(max-width: 639px) calc(100vw - 64px), (max-height: 500px) 220px, 480px',
+  table: '(max-width: 1023px) 176px, (max-width: 1279px) 182px, 214px',
+  tablePortrait: '(max-width: 1023px) 154px, (max-width: 1279px) 160px, 188px',
+  stack: '(max-width: 354px) calc(100vw - 68px), 286px',
+  modal: '(max-width: 639px) calc(86vw - 24px), (max-height: 500px) 212px, 488px',
+  modalPortrait: '(max-width: 639px) calc(78vw - 24px), (max-height: 500px) 174px, 368px',
 };
+
+export function isPortraitItem(item) {
+  return item?.orientation === 'portrait';
+}
+
+export function getPolaroidImageSizes(variant, item) {
+  const portrait = isPortraitItem(item);
+  if (variant === 'table') {
+    return portrait ? IMAGE_SIZES.tablePortrait : IMAGE_SIZES.table;
+  }
+  if (variant === 'modal') {
+    return portrait ? IMAGE_SIZES.modalPortrait : IMAGE_SIZES.modal;
+  }
+  return IMAGE_SIZES[variant] || IMAGE_SIZES.table;
+}
 
 // Crisp bright Polaroid photo paper (#fdfcf9) so prints pop cleanly against the dark navy table
 const PAPER_SURFACE_STYLE = {
@@ -50,6 +67,14 @@ function getOptionalMetaNotes(note) {
   return entries;
 }
 
+function getPhotoAspectClass(variant, portrait) {
+  if (!portrait) return 'aspect-square';
+  if (variant === 'modal') return 'aspect-[3/4]';
+  if (variant === 'table') return 'aspect-[4/5]';
+  // Mobile stack keeps a uniform 1:1 aperture across the 3 fanned prints while objectPosition frames the portrait cleanly
+  return 'aspect-square';
+}
+
 /**
  * Front face of a tactile Polaroid print ("after" photo + cleaner's handwritten caption).
  * Uses a fixed two-line caption block so card height never shifts when captions wrap,
@@ -62,15 +87,18 @@ export function PolaroidFront({
   className = '',
 }) {
   const isModal = variant === 'modal';
+  const portrait = isPortraitItem(item);
   const hasBefore = Boolean(item.before && item.before.src);
   const { captionRotation, captionSizeDelta } = getPolaroidScatter(item.id);
 
-  const baseSizePx = isModal ? 28 : 21;
+  const baseSizePx = isModal ? 28 : variant === 'stack' ? 21 : 19;
   const computedFontSize = `${baseSizePx + captionSizeDelta}px`;
+  const aspectClass = getPhotoAspectClass(variant, portrait);
 
   return (
     <div
       style={PAPER_SURFACE_STYLE}
+      data-polaroid-orientation={portrait ? 'portrait' : 'landscape'}
       className={[
         'relative w-full select-none overflow-hidden rounded-[3px] border border-[#eae5dc] text-left',
         'shadow-[inset_0_1px_0_rgba(255,255,255,0.98),inset_0_-1px_0_rgba(100,90,76,0.12)]',
@@ -87,14 +115,19 @@ export function PolaroidFront({
       />
 
       {/* Recessed instant-film photo window */}
-      <div className="relative aspect-square w-full overflow-hidden rounded-[2px] bg-[#e6dfd4] shadow-[inset_0_1px_4px_rgba(8,47,73,0.18)] ring-1 ring-black/10">
+      <div
+        className={[
+          'relative w-full overflow-hidden rounded-[2px] bg-[#e6dfd4] shadow-[inset_0_1px_4px_rgba(8,47,73,0.18)] ring-1 ring-black/10',
+          aspectClass,
+        ].join(' ')}
+      >
         <Image
           src={item.after.src}
           alt={item.after.alt}
           fill
-          loading="lazy"
+          loading={isModal ? 'eager' : 'lazy'}
           draggable={false}
-          sizes={IMAGE_SIZES[variant] || IMAGE_SIZES.table}
+          sizes={getPolaroidImageSizes(variant, item)}
           style={{ objectPosition: item.after.objectPosition || '50% 50%' }}
           className="object-cover"
         />
@@ -162,15 +195,17 @@ export function PolaroidFront({
  */
 export function PolaroidBack({ item, variant = 'modal', className = '' }) {
   const isModal = variant === 'modal';
+  const portrait = isPortraitItem(item);
   const hasBefore = Boolean(item.before && item.before.src);
   const optionalNotes = getOptionalMetaNotes(item.note);
   const checklist =
     Array.isArray(item.checklist) && item.checklist.length > 0
       ? item.checklist
       : DEFAULT_CHECKLIST;
+  const turnoverContext = item.note?.context || 'Volusia County turnover';
 
   if (hasBefore) {
-    // Registered square comparison matching PolaroidFront's exact padding & aperture
+    // Registered comparison matching PolaroidFront's exact padding & aperture
     return (
       <div
         style={PAPER_SURFACE_STYLE}
@@ -183,15 +218,20 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
           className,
         ].join(' ')}
       >
-        {/* Registered square "Before" photo window (identical aspect & framing to front "After") */}
-        <div className="relative aspect-square w-full overflow-hidden rounded-[2px] bg-[#e6dfd4] shadow-[inset_0_1px_4px_rgba(8,47,73,0.18)] ring-1 ring-black/10">
+        {/* Registered "Before" photo window (identical aspect & framing to front "After") */}
+        <div
+          className={[
+            'relative w-full overflow-hidden rounded-[2px] bg-[#e6dfd4] shadow-[inset_0_1px_4px_rgba(8,47,73,0.18)] ring-1 ring-black/10',
+            getPhotoAspectClass(variant, portrait),
+          ].join(' ')}
+        >
           <Image
             src={item.before.src}
             alt={item.before.alt}
             fill
             loading="lazy"
             draggable={false}
-            sizes={IMAGE_SIZES[variant] || IMAGE_SIZES.modal}
+            sizes={getPolaroidImageSizes(variant, item)}
             style={{ objectPosition: item.before.objectPosition || '50% 50%' }}
             className="object-cover"
           />
@@ -348,7 +388,7 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
             className="h-3.5 w-3.5 text-diva-pink-700"
             aria-hidden="true"
           />
-          Volusia County, FL
+          {turnoverContext}
         </span>
         <span
           aria-hidden="true"

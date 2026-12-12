@@ -1,12 +1,15 @@
 'use client';
 
 import { useEffect, useId, useRef } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, RotateCw, X } from 'lucide-react';
-import Polaroid from './Polaroid';
+import Polaroid, { getPolaroidImageSizes, isPortraitItem } from './Polaroid';
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const SWIPE_THRESHOLD_PX = 55;
 
 function isEditableTarget(target) {
   if (!target || typeof target !== 'object') return false;
@@ -22,8 +25,11 @@ function isEditableTarget(target) {
 
 export default function PolaroidModal({
   item,
+  prevItem = null,
+  nextItem = null,
   index,
   total,
+  isInCurrentHand = true,
   modalRotation = 1.25,
   isFlipped,
   reducedMotion,
@@ -39,6 +45,8 @@ export default function PolaroidModal({
   const captionId = useId();
   const dialogRef = useRef(null);
   const flipCardRef = useRef(null);
+  const touchStartRef = useRef(null);
+  const suppressTapFlipUntilRef = useRef(0);
 
   // Move focus into the dialog on mount and lock background scroll while open.
   useEffect(() => {
@@ -123,6 +131,40 @@ export default function PolaroidModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose, onNext, onPrev, onToggleFlip]);
 
+  const handleTouchStart = (event) => {
+    if (event.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (event) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || total <= 1 || event.changedTouches.length === 0) return;
+
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      suppressTapFlipUntilRef.current = performance.now() + 250;
+      if (dx < 0) {
+        onNext();
+      } else {
+        onPrev();
+      }
+    }
+  };
+
+  const handleCardButtonClick = () => {
+    if (performance.now() < suppressTapFlipUntilRef.current) return;
+    onToggleFlip();
+  };
+
+  const portrait = isPortraitItem(item);
   const hasBefore = Boolean(item.before && item.before.src);
   const flipActionLabel = isFlipped
     ? 'Show After Photo'
@@ -140,6 +182,23 @@ export default function PolaroidModal({
 
   const heldTilt = reducedMotion ? 0 : modalRotation;
 
+  // Prefetch only the ±1 modal neighbors using exact modal `sizes` so stepping is instant
+  const prefetchNeighbors = [];
+  if (prevItem && prevItem.id !== item.id) {
+    prefetchNeighbors.push(prevItem);
+  }
+  if (
+    nextItem &&
+    nextItem.id !== item.id &&
+    nextItem.id !== prevItem?.id
+  ) {
+    prefetchNeighbors.push(nextItem);
+  }
+
+  const cardStageWidthClass = portrait
+    ? 'w-[min(78vw,400px,calc((74dvh-96px)*0.75))] [@media(max-height:500px)]:w-[min(190px,36vw,calc((88dvh-64px)*0.75))]'
+    : 'w-[min(86vw,520px,calc(74dvh-84px))] [@media(max-height:500px)]:w-[min(228px,42vw,calc(88dvh-38px))]';
+
   return (
     <div
       className="fixed inset-0 z-[70] h-[100dvh] w-full overflow-y-auto overscroll-contain"
@@ -149,6 +208,27 @@ export default function PolaroidModal({
         }
       }}
     >
+      {/* Hidden ±1 neighbor prefetch mounted only while modal is open */}
+      {prefetchNeighbors.length > 0 && (
+        <div
+          aria-hidden="true"
+          data-testid="polaroid-modal-prefetch"
+          className="pointer-events-none fixed left-0 top-0 h-px w-px overflow-hidden opacity-0"
+        >
+          {prefetchNeighbors.map((neighbor) => (
+            <div key={neighbor.id} className="relative h-px w-px">
+              <Image
+                src={neighbor.after.src}
+                alt=""
+                fill
+                loading="eager"
+                sizes={getPolaroidImageSizes('modal', neighbor)}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
       <div
         className="flex min-h-[100dvh] w-full items-center justify-center p-3 sm:p-5 [@media(max-height:500px)]:p-2.5"
         onClick={(event) => {
@@ -164,6 +244,8 @@ export default function PolaroidModal({
           aria-labelledby={titleId}
           aria-describedby={descId}
           tabIndex={-1}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           className="relative flex w-full max-w-[680px] flex-col items-center outline-none [@media(max-height:500px)]:max-w-[640px] [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:items-center [@media(max-height:500px)]:justify-center [@media(max-height:500px)]:gap-5"
         >
           <h2 id={titleId} className="sr-only">
@@ -182,10 +264,10 @@ export default function PolaroidModal({
           </div>
 
           {/* Portrait / Desktop top bar (borderless counter pill + Put back down) */}
-          <div className="mb-3 flex w-full max-w-[min(86vw,520px,calc(74dvh-84px))] items-center justify-between gap-3 [@media(max-height:500px)]:hidden">
+          <div className="mb-4 flex w-full max-w-[min(86vw,520px,calc(74dvh-84px))] items-center justify-between gap-3 [@media(max-height:500px)]:hidden">
             <span
               data-testid="polaroid-modal-counter"
-              className="inline-flex items-center rounded-full bg-[#082f49]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-white"
+              className="inline-flex items-center rounded-full bg-[#082f49]/90 px-3.5 py-1.5 text-xs font-semibold tabular-nums tracking-wider text-white"
             >
               {index + 1} / {total}
             </span>
@@ -214,22 +296,33 @@ export default function PolaroidModal({
             )}
 
             {/* Outer button stays mounted across Next/Prev so keyboard focus never drops to BODY */}
-            <div className="w-[min(86vw,520px,calc(74dvh-84px))] [@media(max-height:500px)]:w-[min(228px,42vw,calc(88dvh-38px))]">
+            <div className={cardStageWidthClass}>
               <button
                 ref={flipCardRef}
                 type="button"
-                onClick={onToggleFlip}
+                onClick={handleCardButtonClick}
                 aria-pressed={isFlipped}
                 aria-describedby={cardDescId}
                 data-testid="polaroid-modal-card-button"
                 data-held-tilt={heldTilt}
+                data-orientation={portrait ? 'portrait' : 'landscape'}
                 className="group block w-full cursor-pointer rounded-[5px] text-left focus-visible:outline-none"
               >
                 <motion.div
                   key={item.id}
-                  layoutId={reducedMotion ? undefined : `polaroid-frame-${item.id}`}
-                  initial={reducedMotion ? { opacity: 0 } : false}
-                  animate={{ opacity: 1, rotate: heldTilt }}
+                  layoutId={
+                    !reducedMotion && isInCurrentHand
+                      ? `polaroid-frame-${item.id}`
+                      : undefined
+                  }
+                  initial={
+                    reducedMotion
+                      ? { opacity: 0 }
+                      : isInCurrentHand
+                        ? false
+                        : { opacity: 0, scale: 0.96 }
+                  }
+                  animate={{ opacity: 1, scale: 1, rotate: heldTilt }}
                   transition={
                     reducedMotion
                       ? { duration: 0.16, ease: 'easeOut' }
@@ -296,16 +389,16 @@ export default function PolaroidModal({
               )}
             </div>
 
-            {/* Plain subtle keyboard legend (no pill) */}
-            <p className="hidden text-[11px] font-medium tracking-wide text-white/60 sm:block">
-              F flip &nbsp;&middot;&nbsp; &larr; &rarr; browse &nbsp;&middot;&nbsp; Esc put down
+            {/* Plain subtle keyboard legend */}
+            <p className="hidden text-[11px] font-medium tracking-wide text-white/75 sm:block">
+              F flip &nbsp;&middot;&nbsp; &larr; &rarr; browse all {total} &nbsp;&middot;&nbsp; Esc put down
             </p>
           </div>
 
           {/* Compact landscape phone control rail (height <= 500px: 812x375, 568x320) */}
           <div className="hidden w-[220px] shrink-0 flex-col items-stretch gap-3 [@media(max-height:500px)]:flex">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center rounded-full bg-[#082f49]/90 px-3 py-1 text-xs font-semibold text-white">
+              <span className="inline-flex items-center rounded-full bg-[#082f49]/90 px-3 py-1 text-xs font-semibold tabular-nums text-white">
                 {index + 1} / {total}
               </span>
 

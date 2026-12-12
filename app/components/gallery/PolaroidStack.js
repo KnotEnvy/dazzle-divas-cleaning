@@ -310,7 +310,7 @@ export default function PolaroidStack({
       </div>
 
       {/* Single quiet counter line */}
-      <p className="mt-2.5 text-xs font-semibold text-[#2c4459]">
+      <p className="mt-2.5 text-xs font-semibold tabular-nums text-[#2c4459]">
         <span data-testid="polaroid-stack-counter">
           {currentIndex + 1} / {total}
         </span>
