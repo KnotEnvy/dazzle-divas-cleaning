@@ -2,6 +2,10 @@
 
 import { useEffect } from 'react';
 
+export function scrollBehavior() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+}
+
 export function useSmoothScroll() {
   useEffect(() => {
     const smoothScroll = (e) => {
@@ -10,7 +14,7 @@ export function useSmoothScroll() {
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         targetElement.scrollIntoView({
-          behavior: 'smooth',
+          behavior: scrollBehavior(),
           block: 'start'
         });
       }

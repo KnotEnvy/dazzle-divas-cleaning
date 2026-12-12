@@ -364,7 +364,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
               <div className="flex items-center space-x-3">
                 <Image src="/images/Divas_logo-pink.jpg" alt="Dazzle Divas" width={40} height={40} className="h-10 w-10 rounded-full" />
                 <div>
-                  <h1 className="text-lg font-bold text-slate-900">Our Services</h1>
+                  <h2 className="text-lg font-bold text-slate-900">Our Services</h2>
                   <p className="text-xs text-slate-600">Vacation Rental Cleaning Specialists</p>
                 </div>
               </div>
@@ -375,7 +375,8 @@ const CompetitiveServicesPage = ({ onClose }) => {
                 </a>
                 <button 
                   onClick={onClose}
-                  className="p-2 hover:bg-slate-100 rounded-full transition-colors duration-200"
+                  aria-label="Close service comparison"
+                  className="p-3 hover:bg-slate-100 rounded-full transition-colors duration-200"
                 >
                   <X className="w-5 h-5 text-slate-600" />
                 </button>
@@ -443,9 +444,9 @@ const CompetitiveServicesPage = ({ onClose }) => {
               transition={{ duration: 0.6 }}
             >
               <div className="text-center mb-12">
-                <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                <h2 className="section-title text-slate-900 mb-6">
                   Vacation Rental Cleaning
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-cyan-500">
+                  <span className="block">
                     Done Right
                   </span>
                 </h2>
@@ -508,7 +509,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
               </div>
 
               {/* CTA Section */}
-              <div className="bg-gradient-to-r from-pink-600 to-cyan-600 rounded-3xl p-8 md:p-12 text-white text-center">
+              <div className="bg-slate-900 rounded-3xl p-8 md:p-12 text-white text-center">
                 <h3 className="text-3xl md:text-4xl font-bold mb-4">
                   Ready to Transform Your Vacation Rental?
                 </h3>
@@ -541,9 +542,9 @@ const CompetitiveServicesPage = ({ onClose }) => {
               transition={{ duration: 0.6 }}
             >
               <div className="text-center mb-12">
-                <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                <h2 className="section-title text-slate-900 mb-6">
                   How We Compare to
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-cyan-500">
+                  <span className="block">
                     Other Cleaning Services
                   </span>
                 </h2>
@@ -772,9 +773,9 @@ const CompetitiveServicesPage = ({ onClose }) => {
               transition={{ duration: 0.6 }}
             >
               <div className="text-center mb-12">
-                <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                <h2 className="section-title text-slate-900 mb-6">
                   Why Dazzle Divas Beats
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-cyan-500">
+                  <span className="block">
                     Every Other Service
                   </span>
                 </h2>
@@ -806,7 +807,7 @@ const CompetitiveServicesPage = ({ onClose }) => {
 
               {/* Final CTA */}
               <div className="mt-16 text-center">
-                <div className="bg-gradient-to-r from-pink-600 to-cyan-600 rounded-3xl p-8 md:p-12 text-white">
+                <div className="bg-slate-900 rounded-3xl p-8 md:p-12 text-white">
                   <h3 className="text-3xl md:text-4xl font-bold mb-4">
                     Experience the Dazzle Divas Difference
                   </h3>

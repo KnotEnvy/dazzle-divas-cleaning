@@ -2,45 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Brand colour variables.
- * These MUST stay in sync with tailwind.config.js — `diva-blue`, `diva-sky`
- * and `diva-yellow` are declared in both places, and whichever loads last
- * wins. They previously disagreed (#000080 here vs #082f49 in the config),
- * which is why the footer rendered a different navy from everything else.
- */
-:root {
-  --diva-pink: #ec4899;   /* diva-pink-500  */
-  --diva-blue: #082f49;   /* diva-navy-950  */
-  --diva-sky: #06b6d4;    /* diva-cyan-500  */
-  --diva-yellow: #f59e0b; /* diva-gold-500  */
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
 }
 
-/*
- * The site is a light-only design. Every section sets its own background and
- * text colour explicitly, so the body just needs a plain white ground — the
- * old prefers-color-scheme override flipped body text to white and made any
- * unstyled text invisible on dark-mode devices.
- */
-body {
-  background-color: #ffffff;
-  color: #0f172a;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  .section-title {
+    @apply text-section font-bold text-balance;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-wider text-diva-pink-700;
+  }
+
+  .quote-link {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-diva-pink-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-diva-pink-800;
+  }
 }
-
-/* Legacy brand utilities still used by the footer and the policy pages. */
-.text-diva-pink { color: var(--diva-pink); }
-.bg-diva-pink { background-color: var(--diva-pink); }
-
-.text-diva-blue { color: var(--diva-blue); }
-.bg-diva-blue { background-color: var(--diva-blue); }
-
-.text-diva-sky { color: var(--diva-sky); }
-.bg-diva-sky { background-color: var(--diva-sky); }
-
-.text-diva-yellow { color: var(--diva-yellow); }
-.bg-diva-yellow { background-color: var(--diva-yellow); }
 
 /* Respect the OS "reduce motion" setting everywhere, including CSS
    transitions Framer Motion does not manage. */

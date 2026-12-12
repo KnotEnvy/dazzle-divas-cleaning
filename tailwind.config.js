@@ -1,3 +1,5 @@
+const colors = require('tailwindcss/colors');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -7,60 +9,18 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Your Brand Colors from Logo
-        'diva-pink': {
-          50: '#fdf2f8',
-          100: '#fce7f3',
-          200: '#fbcfe8',
-          300: '#f9a8d4',
-          400: '#f472b6',
-          500: '#ec4899', // Main brand pink
-          600: '#db2777',
-          700: '#be185d',
-          800: '#9d174d',
-          900: '#831843',
-        },
-        'diva-cyan': {
-          50: '#ecfeff',
-          100: '#cffafe',
-          200: '#a5f3fc',
-          300: '#67e8f9',
-          400: '#22d3ee',
-          500: '#06b6d4', // Main brand cyan
-          600: '#0891b2',
-          700: '#0e7490',
-          800: '#155e75',
-          900: '#164e63',
-        },
-        'diva-navy': {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-          950: '#082f49', // Deep navy from logo
-        },
-        'diva-gold': {
-          50: '#fffbeb',
-          100: '#fef3c7',
-          200: '#fde68a',
-          300: '#fcd34d',
-          400: '#fbbf24',
-          500: '#f59e0b', // Main brand gold
-          600: '#d97706',
-          700: '#b45309',
-          800: '#92400e',
-          900: '#78350f',
-        },
-        // Legacy support (keeping your old color names)
-        'diva-blue': '#082f49', // Maps to diva-navy-950
-        'diva-sky': '#06b6d4',  // Maps to diva-cyan-500
-        'diva-yellow': '#f59e0b', // Maps to diva-gold-500
+        'diva-pink': colors.pink,
+        'diva-cyan': colors.cyan,
+        'diva-navy': colors.sky,
+        'diva-gold': colors.amber,
+        'diva-sand': { 50: '#fcfaf6', 100: '#f6f0e6', 200: '#e7dac7' },
+      },
+      // Fluid equivalents of the inner pages' responsive heading and lead sizes.
+      // Body, small text and labels use the rest of Tailwind's rem scale.
+      fontSize: {
+        display: ['clamp(2.125rem, 4.6vw, 4.5rem)', { lineHeight: '1.08', letterSpacing: '-0.04em' }],
+        section: ['clamp(1.875rem, 3.6vw, 3rem)', { lineHeight: '1.13', letterSpacing: '-0.035em' }],
+        lead: ['clamp(1rem, 1.45vw, 1.25rem)', { lineHeight: '1.6' }],
       },
       animation: {
         'fade-in-down': 'fadeInDown 1s ease-out',
@@ -114,19 +74,8 @@ module.exports = {
         },
       },
       boxShadow: {
-        'colored-pink': '0 20px 25px -5px rgba(236, 72, 153, 0.2)',
-        'colored-cyan': '0 20px 25px -5px rgba(6, 182, 212, 0.2)',
-        'colored-gold': '0 20px 25px -5px rgba(245, 158, 11, 0.2)',
-        'glow-pink': '0 0 20px rgba(236, 72, 153, 0.3)',
-        'glow-cyan': '0 0 20px rgba(6, 182, 212, 0.3)',
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'gradient-diva-primary': 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
-        'gradient-diva-secondary': 'linear-gradient(135deg, #22d3ee 0%, #0891b2 100%)',
-        'gradient-diva-rainbow': 'linear-gradient(135deg, #f472b6 0%, #22d3ee 50%, #fbbf24 100%)',
-        'gradient-diva-sophisticated': 'linear-gradient(135deg, #075985 0%, #db2777 100%)',
+        'colored-pink': `0 20px 25px -5px ${colors.pink[500]}33`,
+        'glow-pink': `0 0 20px ${colors.pink[500]}4d`,
       },
       backdropBlur: {
         xs: '2px',

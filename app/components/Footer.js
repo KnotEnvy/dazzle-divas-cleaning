@@ -19,7 +19,6 @@ import {
   Brush,
   Leaf,
   DollarSign,
-  ArrowUp
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -34,7 +33,7 @@ const FooterSection = ({ title, children, delay = 0 }) => {
       className="space-y-4"
     >
       <h3 className="text-lg font-bold text-white mb-4 flex items-center">
-        <Sparkles className="w-4 h-4 mr-2 text-diva-pink" />
+        <Sparkles className="w-4 h-4 mr-2 text-diva-pink-500" />
         {title}
       </h3>
       <div className="space-y-3">
@@ -56,7 +55,7 @@ const ContactItem = ({ icon: Icon, children, href, delay = 0 }) => {
       {href ? (
         <a
           href={href}
-          className="flex items-center text-gray-300 hover:text-diva-pink transition-colors duration-300 group-hover:translate-x-1 transform"
+          className="flex items-center [overflow-wrap:anywhere] text-gray-300 hover:text-diva-pink-500 transition-colors duration-300 group-hover:translate-x-1 transform"
         >
           <Icon className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform duration-300" />
           {children}
@@ -81,7 +80,7 @@ const ServiceLink = ({ icon: Icon, children, href = "/#services", delay = 0 }) =
     >
       <Link
         href={href}
-        className="flex items-center text-gray-300 hover:text-diva-pink transition-colors duration-300 group hover:translate-x-1 transform"
+        className="flex items-center text-gray-300 hover:text-diva-pink-500 transition-colors duration-300 group hover:translate-x-1 transform"
       >
         <Icon className="w-4 h-4 mr-3 group-hover:scale-110 transition-transform duration-300" />
         {children}
@@ -105,31 +104,11 @@ const SocialIcon = ({ icon: Icon, href, label, delay = 0 }) => {
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
     >
-      <div className="w-10 h-10 bg-diva-blue rounded-full flex items-center justify-center group-hover:bg-diva-pink transition-all duration-300 transform group-hover:rotate-12">
+      <div className="w-10 h-10 bg-diva-navy-950 rounded-full flex items-center justify-center group-hover:bg-diva-pink-500 transition-all duration-300 transform group-hover:rotate-12">
         <Icon className="w-5 h-5 text-white" />
       </div>
-      <div className="absolute -inset-2 bg-diva-pink rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-300 -z-10"></div>
+      <div className="absolute -inset-2 bg-diva-pink-500 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-300 -z-10"></div>
     </motion.a>
-  );
-};
-
-const ScrollToTop = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  return (
-    <motion.button
-      onClick={scrollToTop}
-      className="fixed bottom-8 right-8 w-12 h-12 bg-diva-pink text-white rounded-full shadow-lg hover:bg-pink-600 transition-colors duration-300 z-50 flex items-center justify-center group"
-      initial={{ opacity: 0, scale: 0 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.5, delay: 1 }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-    >
-      <ArrowUp className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
-    </motion.button>
   );
 };
 
@@ -163,20 +142,20 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="relative bg-gradient-to-br from-gray-900 via-diva-blue to-gray-800 text-white overflow-hidden">
+      <footer className="relative bg-gradient-to-br from-gray-900 via-diva-navy-950 to-gray-800 text-white overflow-hidden">
         {/* Background Effects */}
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-0 w-64 h-64 bg-diva-pink opacity-10 rounded-full filter blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-64 h-64 bg-diva-sky opacity-10 rounded-full filter blur-3xl"></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-diva-yellow opacity-5 rounded-full filter blur-3xl"></div>
+          <div className="absolute top-0 left-0 w-64 h-64 bg-diva-pink-500 opacity-10 rounded-full filter blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-64 h-64 bg-diva-cyan-500 opacity-10 rounded-full filter blur-3xl"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-diva-gold-500 opacity-5 rounded-full filter blur-3xl"></div>
         </div>
 
         {/* Animated Sparkles */}
-        <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 pointer-events-none motion-reduce:hidden">
           {Array.from({ length: 6 }).map((_, i) => (
             <motion.div
               key={i}
-              className="absolute text-diva-pink opacity-20"
+              className="absolute text-diva-pink-500 opacity-20"
               style={{
                 left: `${(i * 37 + 11) % 100}%`,
                 top: `${(i * 53 + 17) % 100}%`,
@@ -225,7 +204,7 @@ export default function Footer() {
                   <Star
                     key={star}
                     className={`w-4 h-4 cursor-pointer transition-all duration-300 ${
-                      hoveredStar >= star ? 'text-diva-yellow scale-110' : 'text-diva-pink'
+                      hoveredStar >= star ? 'text-diva-gold-500 scale-110' : 'text-diva-pink-500'
                     }`}
                     fill="currentColor"
                     onMouseEnter={() => setHoveredStar(star)}
@@ -272,7 +251,7 @@ export default function Footer() {
                 >
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-[44px] items-center text-gray-300 hover:text-diva-pink transition-colors duration-300 hover:translate-x-1 transform"
+                    className="inline-flex min-h-[44px] items-center text-gray-300 hover:text-diva-pink-500 transition-colors duration-300 hover:translate-x-1 transform"
                   >
                     {link.label}
                   </Link>
@@ -350,13 +329,13 @@ export default function Footer() {
             viewport={{ once: true }}
             className="border-t border-gray-700 pt-8 mb-8"
           >
-            <h4 className="text-center text-lg font-semibold mb-4 text-diva-pink">
+            <h4 className="text-center text-lg font-semibold mb-4 text-diva-pink-500">
               Proudly Serving Volusia County
             </h4>
             <div className="flex flex-wrap justify-center items-center gap-4 text-sm text-gray-300">
               {serviceAreas.map((area, index) => {
                 const baseClass = "inline-flex min-h-[36px] items-center px-3 py-2 bg-white bg-opacity-10 rounded-full transition-colors duration-300";
-                const linkClass = `${baseClass} hover:bg-diva-pink hover:bg-opacity-20 hover:text-white`;
+                const linkClass = `${baseClass} hover:bg-diva-pink-500 hover:bg-opacity-20 hover:text-white`;
                 const staticClass = `${baseClass} cursor-default`;
                 return (
                   <motion.span
@@ -392,14 +371,14 @@ export default function Footer() {
                 © {currentYear} Dazzle Divas Cleaning LLC. All rights reserved.
               </div>
               <div className="flex items-center space-x-6 text-sm text-gray-400">
-                <Link href="/privacy-policy" className="hover:text-diva-pink transition-colors duration-300">
+                <Link href="/privacy-policy" className="hover:text-diva-pink-500 transition-colors duration-300">
                   Privacy Policy
                 </Link>
-                <Link href="/terms-of-service" className="hover:text-diva-pink transition-colors duration-300">
+                <Link href="/terms-of-service" className="hover:text-diva-pink-500 transition-colors duration-300">
                   Terms of Service
                 </Link>
                 <span className="flex items-center">
-                  <Sparkles className="w-4 h-4 mr-1 text-diva-pink" />
+                  <Sparkles className="w-4 h-4 mr-1 text-diva-pink-500" />
                   Licensed & Insured
                 </span>
               </div>
@@ -408,8 +387,6 @@ export default function Footer() {
         </div>
       </footer>
       
-      {/* Scroll to Top Button */}
-      {/* <ScrollToTop /> */}
     </>
   );
 }

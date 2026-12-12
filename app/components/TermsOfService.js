@@ -1,5 +1,6 @@
 'use client';
 
+import { scrollBehavior } from '../hooks/useSmoothScroll';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -28,7 +29,7 @@ function ProgressBar({ progress = 0 }) {
   return (
     <div className="fixed top-0 left-0 right-0 z-[200] h-1 bg-slate-100/80 backdrop-blur">
       <div
-        className="h-1 bg-gradient-to-r from-diva-pink to-diva-blue transition-[width] duration-150"
+        className="h-1 bg-gradient-to-r from-diva-pink-500 to-diva-navy-950 transition-[width] duration-150"
         style={{ width: `${progress}%` }}
       />
     </div>
@@ -66,7 +67,7 @@ function FloatingSparkles() {
             delay: d.delay,
             ease: 'easeInOut',
           }}
-          className="absolute rounded-full bg-gradient-to-br from-diva-pink to-diva-blue blur-[2px]"
+          className="absolute rounded-full bg-gradient-to-br from-diva-pink-500 to-diva-navy-950 blur-[2px]"
           style={{ left: d.left, width: d.size, height: d.size }}
         />
       ))}
@@ -113,7 +114,7 @@ function MobileJump({ sections }) {
         onChange={(e) => {
           const id = e.target.value;
           const el = document.getElementById(id);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (el) el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }}
       >
         <option value="">Jump to…</option>
@@ -126,11 +127,11 @@ function MobileJump({ sections }) {
 }
 
 function SectionHeader({ id, icon: Icon, title, onCopy, titleClassName }) {
-  const colorClass = titleClassName ?? 'text-diva-blue';
+  const colorClass = titleClassName ?? 'text-diva-navy-950';
   return (
     <div className="mb-6 flex items-center justify-between">
       <h3 id={id} className={`scroll-mt-28 text-2xl font-semibold ${colorClass} flex items-center`}>
-        {Icon ? <Icon className="mr-3 h-6 w-6 text-diva-pink" /> : null}
+        {Icon ? <Icon className="mr-3 h-6 w-6 text-diva-pink-500" /> : null}
         {title}
       </h3>
       <button
@@ -233,13 +234,13 @@ export default function TermsOfService() {
       {/* Header */}
       <header className="bg-white shadow-sm border-b border-gray-200">
         <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-diva-pink to-diva-blue rounded-full flex items-center justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-diva-pink-500 to-diva-navy-950 rounded-full flex items-center justify-center">
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-diva-blue">Dazzle Divas Cleaning</h1>
+                <h1 className="text-2xl font-bold text-diva-navy-950">Dazzle Divas Cleaning</h1>
                 <p className="text-gray-600">Terms of Service</p>
               </div>
             </div>
@@ -255,7 +256,7 @@ export default function TermsOfService() {
                 onClick={() => setSimpleMode((s) => !s)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs transition-colors ${
                   simpleMode
-                    ? 'bg-gradient-to-r from-diva-pink to-diva-blue text-white'
+                    ? 'bg-gradient-to-r from-diva-pink-500 to-diva-navy-950 text-white'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -281,7 +282,7 @@ export default function TermsOfService() {
               transition={{ duration: 0.25 }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8"
             >
-              <h2 id="intro" className="scroll-mt-28 text-3xl font-bold text-diva-blue mb-4">
+              <h2 id="intro" className="scroll-mt-28 text-3xl font-bold text-diva-navy-950 mb-4">
                 Terms of Service
               </h2>
               <div className="bg-blue-100/40 border-l-4 border-blue-300 p-4 mb-6">
@@ -313,7 +314,7 @@ export default function TermsOfService() {
               </WhatThisMeans>
 
               <div className="space-y-4">
-                <div className="border-l-4 border-diva-pink pl-4">
+                <div className="border-l-4 border-diva-pink-500 pl-4">
                   <h4 className="font-semibold text-gray-800 mb-2">Payment Due on Delivery (COD)</h4>
                   <p className="text-gray-700">
                     Payment is required at the time of service unless otherwise agreed upon in writing. Monthly
@@ -470,7 +471,7 @@ export default function TermsOfService() {
                   </div>
                 </div>
 
-                <div className="border-l-4 border-diva-pink pl-4">
+                <div className="border-l-4 border-diva-pink-500 pl-4">
                   <h4 className="font-semibold text-gray-800 mb-2">Guest Damage Assessment</h4>
                   <p className="text-gray-700">
                     We will report any damage beyond normal wear and tear discovered during cleaning. Photos will be
@@ -576,7 +577,7 @@ export default function TermsOfService() {
                 Not thrilled? Tell us within 24 hours and we’ll come back to make it right at no extra charge.
               </WhatThisMeans>
 
-              <div className="bg-gradient-to-r from-diva-pink to-blue-300/60 rounded-lg p-6">
+              <div className="bg-gradient-to-r from-diva-pink-500 to-blue-300/60 rounded-lg p-6">
                 <h4 className="font-semibold text-gray-800 mb-3">24-Hour Satisfaction Guarantee</h4>
                 <p className="text-gray-700 mb-4">
                   If you&apos;re not completely satisfied with our service, contact us within 24 hours and we&apos;ll return to
@@ -627,9 +628,9 @@ export default function TermsOfService() {
               initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
-              className="bg-diva-blue text-white rounded-lg shadow-sm p-8 mb-8"
+              className="bg-diva-navy-950 text-white rounded-lg shadow-sm p-8 mb-8"
             >
-              <SectionHeader id="contact" icon={Phone} title="Questions or Concerns?" onCopy={handleCopy} titleClassName="text-diva-pink"
+              <SectionHeader id="contact" icon={Phone} title="Questions or Concerns?" onCopy={handleCopy} titleClassName="text-diva-pink-500"
   />
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
