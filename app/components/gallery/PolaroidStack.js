@@ -5,6 +5,7 @@ import {
   AnimatePresence,
   animate,
   motion,
+  useInView,
   useMotionValue,
   useTransform,
 } from 'framer-motion';
@@ -68,6 +69,10 @@ export default function PolaroidStack({
   const [isFlipped, setIsFlipped] = useState(false);
   const [exitDirection, setExitDirection] = useState(-1);
 
+  // Keep the same three photo fronts in SSR. Build the flip animation and
+  // checklist only as the stack approaches the viewport or is activated.
+  const stackRef = useRef(null);
+  const nearViewport = useInView(stackRef, { once: true, margin: '600px' });
   const dragMovedRef = useRef(false);
   const cardDescId = useId();
   const captionId = useId();
@@ -192,7 +197,12 @@ export default function PolaroidStack({
 
   return (
     <div
-      className="flex flex-col items-center overflow-x-clip py-2"
+      className={[
+        'flex flex-col items-center overflow-x-clip py-2',
+        // Avoid fetching the handwriting font for visitors who never reach the stack.
+        nearViewport ? '' : '[@media(scripting:enabled)]:[&_[data-polaroid-caption]]:font-sans',
+      ].join(' ')}
+      ref={stackRef}
       onKeyDown={handleKeyDown}
       data-testid="polaroid-mobile-stack"
       data-exit-dir={exitDirection}
@@ -267,13 +277,17 @@ export default function PolaroidStack({
                 data-exit-dir={exitDirection}
                 className="w-full rounded-[4px] shadow-[0_18px_38px_-12px_rgba(15,23,42,0.26),0_4px_12px_-4px_rgba(15,23,42,0.12)]"
               >
-                <Polaroid
-                  item={currentItem}
-                  isFlipped={isFlipped}
-                  variant="stack"
-                  reducedMotion={reducedMotion}
-                  captionId={captionId}
-                />
+                {nearViewport || isFlipped ? (
+                  <Polaroid
+                    item={currentItem}
+                    isFlipped={isFlipped}
+                    variant="stack"
+                    reducedMotion={reducedMotion}
+                    captionId={captionId}
+                  />
+                ) : (
+                  <PolaroidFront item={currentItem} variant="stack" captionId={captionId} />
+                )}
               </motion.div>
             </AnimatePresence>
           </button>
