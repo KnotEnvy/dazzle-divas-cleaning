@@ -214,7 +214,7 @@ function TablePrint({
 
   const handleButtonClick = (event) => {
     // Keyboard activation (Enter / Space) has event.detail === 0 and always opens the modal.
-    if (event.detail !== 0) {
+    if (canDrag && event.detail !== 0) {
       if (draggedRef.current || performance.now() < suppressClickUntilRef.current) {
         event.preventDefault();
         return;
