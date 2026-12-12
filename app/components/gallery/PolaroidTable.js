@@ -13,7 +13,6 @@ import {
   AnimatePresence,
   LayoutGroup,
   motion,
-  useIsPresent,
   useReducedMotion,
 } from 'framer-motion';
 import { Layers } from 'lucide-react';
@@ -184,7 +183,6 @@ function TablePrint({
   const descId = `${instanceId}-desc-${item.id}`;
   const portrait = isPortraitItem(item);
 
-  const isPresent = useIsPresent();
   const downPosRef = useRef(null);
   const draggedRef = useRef(false);
   const suppressClickUntilRef = useRef(0);
@@ -258,7 +256,6 @@ function TablePrint({
     <button
       type="button"
       draggable={false}
-      disabled={!isPresent}
       onClick={handleButtonClick}
       aria-describedby={descId}
       aria-haspopup="dialog"
@@ -641,43 +638,32 @@ export default function PolaroidTable({
             className="relative w-full md:h-[var(--table-h-md)] lg:h-[var(--table-h-lg)]"
           >
             {isTabletOrDesktop ? (
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.ul
-                  key={`hand-${safeHandIndex}`}
-                  data-testid="polaroid-table-grid"
-                  initial={false}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: -10 }
-                  }
-                  transition={{
-                    duration: prefersReducedMotion ? 0.12 : 0.16,
-                    ease: 'easeOut',
-                  }}
-                  className="relative h-full w-full list-none"
-                >
-                  {currentHand.map(({ item, globalIndex, slotIndex, scatter }) => (
-                    <TablePrint
-                      key={item.id}
-                      item={item}
-                      globalIndex={globalIndex}
-                      slotIndex={slotIndex}
-                      scatter={scatter}
-                      instanceId={instanceId}
-                      dealGeneration={dealGeneration}
-                      isPickedUp={activeIndex === globalIndex}
-                      canDrag={canDragOnDesktop}
-                      prefersReducedMotion={prefersReducedMotion}
-                      tableRef={tableRef}
-                      zOverride={zOverrides[item.id]}
-                      onBringToFront={bringToFront}
-                      onOpen={openPolaroid}
-                    />
-                  ))}
-                </motion.ul>
-              </AnimatePresence>
+              // Replace the hand immediately. Waiting for exiting shared-layout frames
+              // can strand the old hand at opacity 0 after a pickup. TablePrint animates entry.
+              <ul
+                key={safeHandIndex}
+                data-testid="polaroid-table-grid"
+                className="relative h-full w-full list-none"
+              >
+                {currentHand.map(({ item, globalIndex, slotIndex, scatter }) => (
+                  <TablePrint
+                    key={item.id}
+                    item={item}
+                    globalIndex={globalIndex}
+                    slotIndex={slotIndex}
+                    scatter={scatter}
+                    instanceId={instanceId}
+                    dealGeneration={dealGeneration}
+                    isPickedUp={activeIndex === globalIndex}
+                    canDrag={canDragOnDesktop}
+                    prefersReducedMotion={prefersReducedMotion}
+                    tableRef={tableRef}
+                    zOverride={zOverrides[item.id]}
+                    onBringToFront={bringToFront}
+                    onOpen={openPolaroid}
+                  />
+                ))}
+              </ul>
             ) : isTabletOrDesktop === null ? (
               <ul
                 data-testid="polaroid-table-grid"
