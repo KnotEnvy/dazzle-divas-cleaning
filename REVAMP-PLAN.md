@@ -5,7 +5,7 @@ server-side quote delivery and spam protection, Next.js 16 / React 19, mobile fi
 deployed 1 Nov; all 27 sitemap pages verified 200 in production. The owner updated EmailJS and
 fixed the Google Business Profile items (category, 8 AM hours, www Website button) on 1 Nov.
 Phase 0 instrumentation is live. The Lighthouse baseline is recorded. GA4 and GSC figures are pending.
-Phase 2 business activities continue. **Phase 4 foundation is in draft on `phase4/foundation`.**
+Phase 2 business activities continue. **Phase 4 is live via PR #6 (b711091), deployed 12 Dec.**
 Existing marketing claims are third-party verified for this market, reaffirmed by the owner
 31 Oct; preserve them.
 
@@ -185,7 +185,17 @@ never explicitly targeted.
 
 ## Phase 4 — Visual revamp
 
-**Foundation in review, 12 Dec 2026.** These checks describe the branch. Production remains unchanged.
+**Live, 12 Dec 2026.** The production mobile homepage scored 81, 82, 80 and 86 in Lighthouse
+after PR #6. LCP was 2.9–3.9 s, TBT 320–420 ms and CLS 0. Accessibility and SEO scored 100,
+Best Practices 79.
+
+**Follow-up, 12 Dec 2026.** `perf/followup-analytics-next` queues GA4 before hydration and loads
+gtag at idle after page load. The swan image preload now has high priority. Playwright verified
+the page view and all five conversion events with mocked quotes. Next.js and eslint-config-next
+move to 16.5.1. The production dependency audit is clean.
+The live console failure was a DNS error for stats.g.doubleclick.net. Cloudflare
+[Precursor](https://developers.cloudflare.com/cloudflare-challenges/precursor/) used deprecated
+`StorageType.persistent`. Both findings originate outside the app.
 
 - [x] Centralize the brand colors, warm sand and fluid type scale in `tailwind.config.js`. Retire the duplicate CSS variables.
 - [x] Replace `testSite.js` with server-rendered home sections composed in `Main.js`. Isolate menu, modal, gallery and FAQ state. Render all six reviews on the server.
@@ -202,7 +212,7 @@ never explicitly targeted.
 - [ ] Collect further before/after pairs and team photos from the owner. The sink is still the only real pair. Every app photo is an after shot.
 
 **Gallery expansion, 12 Dec 2026.** Neon built it and Astra cross-reviewed it, fixing six bugs: a stranded hand after dealing, modal focus during slow loads and resizes, stale drag on tablet taps, checklist overlap at 320px, oversized image `sizes`, and deferred mobile font and flip work. Lint, 12 contact tests and the build passed. Axe found zero violations. No caption is covered in any hand at 768–1366px. Lighthouse mobile on home with a warm image cache scored 94, 96, 95 and 95 (median 95), with LCP 2.4–2.8 s and CLS 0.
-- [ ] Capture the GA4 and GSC baseline and repeat Lighthouse against production after deployment.
+- [ ] Capture the GA4 and GSC baseline and repeat Lighthouse after the analytics follow-up ships.
 
 **Local verification, 12 Dec 2026.** Lint, 12 mocked contact tests and the production build passed.
 All 27 sitemap pages returned 200. Headless Chromium showed one H1 and no horizontal overflow
