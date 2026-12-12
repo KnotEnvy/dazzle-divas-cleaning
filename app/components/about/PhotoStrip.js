@@ -5,7 +5,7 @@ import Reveal from '../motion/Reveal';
 // No heading on purpose: it is a visual break, labelled for assistive tech.
 export default function PhotoStrip({ label, photos, caption }) {
   return (
-    <section aria-label={label} className="py-16 md:py-20 bg-slate-50">
+    <section aria-label={label} className="py-16 md:py-20 bg-diva-sand-100">
       <div className="container mx-auto px-6">
         <Reveal>
           <figure>

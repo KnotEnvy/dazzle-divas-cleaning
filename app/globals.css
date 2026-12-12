@@ -14,12 +14,37 @@
     @apply scroll-mt-20;
   }
 
+  .display-title, .section-title, .stat-number, .pull-quote {
+    @apply font-display font-normal;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 45;
+  }
+
+  /* Limit the first-paint fallback to home. Browsers without scripting
+     use the display faces directly, as do subsequent navigations. */
+  @media (scripting: enabled) {
+    /* Defer below-the-fold display and handwriting fonts as well. */
+    html:not(.display-ready):has(#hero-actions) main section * {
+      font-family: inherit;
+    }
+
+    html:not(.display-ready):has(#hero-actions) main section :is(.display-title, .section-title, .pull-quote, .stat-number) {
+      font-family: Georgia, serif;
+    }
+  }
+
+  .display-title {
+    @apply text-display text-balance;
+    overflow-wrap: anywhere;
+  }
+
   .section-title {
-    @apply text-section font-bold text-balance;
+    @apply text-section text-balance;
+    overflow-wrap: anywhere;
   }
 
   .eyebrow {
-    @apply text-sm font-semibold uppercase tracking-wider text-diva-pink-700;
+    @apply text-xs font-medium uppercase tracking-[0.18em] text-diva-pink-700;
   }
 
   .quote-field {

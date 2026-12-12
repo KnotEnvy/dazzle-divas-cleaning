@@ -88,7 +88,7 @@ const steps = [
 const categories = [
   {
     icon: Camera,
-    name: 'Rental Turnovers',
+    name: 'Rental turnovers',
     items: [
       'Gentler products between stays',
       'Fragrance-conscious for sensitive guests',
@@ -99,7 +99,7 @@ const categories = [
   },
   {
     icon: Home,
-    name: 'Residential Visits',
+    name: 'Residential visits',
     items: [
       'Weekly, bi-weekly, or monthly',
       'Counters where food is prepped',
@@ -110,7 +110,7 @@ const categories = [
   },
   {
     icon: Sparkles,
-    name: 'Deep Cleans',
+    name: 'Deep cleans',
     items: [
       'Grout and scale, given more dwell time',
       'Appliance interiors near food',
@@ -121,7 +121,7 @@ const categories = [
   },
   {
     icon: Truck,
-    name: 'One-Time Jobs',
+    name: 'One-time jobs',
     items: [
       'Move-in and move-out cleans',
       'Owner-arrival cleans',
@@ -215,21 +215,21 @@ const faqs = [
 const crossSell = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Between-guest cleans with photo verification. Ask for the green kit on every checkout.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Home,
-    title: 'Residential House Cleaning',
+    title: 'Residential house cleaning',
     description:
       'Recurring or one-time cleans for the home you live in, with non-toxic products as your default.',
     href: '/services/residential-house-cleaning',
   },
   {
     icon: Sparkles,
-    title: 'Deep Cleaning',
+    title: 'Deep cleaning',
     description:
       'Fans, grout, baseboards, and appliance interiors, cleaned top to bottom with gentler products.',
     href: '/services/deep-cleaning',
@@ -286,17 +286,17 @@ const serviceLd = {
 
 function GreenTradeoffs({ changeItems, sameItems }) {
   return (
-    <section className="py-20 md:py-28 bg-slate-50">
+    <section className="py-20 md:py-28 bg-diva-sand-100">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <Reveal>
-              <span className="text-sm font-semibold tracking-wider uppercase text-diva-cyan-600">
+              <span className="eyebrow">
                 Straight answers
               </span>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="mt-3 text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
+              <h2 className="section-title mt-3 text-slate-900">
                 What going green changes, and what it does not
               </h2>
             </Reveal>
@@ -365,12 +365,12 @@ function PricingFactors({ factors }) {
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-14">
           <Reveal>
-            <span className="text-sm font-semibold tracking-wider uppercase text-diva-gold-600">
+            <span className="eyebrow">
               How pricing works
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="section-title mt-3 text-slate-900">
               Priced with your service, quoted in 24 hours
             </h2>
           </Reveal>
@@ -423,9 +423,9 @@ function PricingFactors({ factors }) {
             </p>
             <Link
               href="/#contact"
-              className="inline-flex flex-shrink-0 items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white hover:shadow-glow-pink transition-all"
+              className="inline-flex flex-shrink-0 items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-diva-pink-700 text-white hover:bg-diva-pink-800 transition-all"
             >
-              Request a custom quote
+              Get a free quote
               <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
@@ -444,7 +444,7 @@ export default function EcoFriendlyCleaningPage() {
       />
       <ServiceHero
         eyebrow="Green cleaning on request"
-        title="Eco-Friendly Cleaning"
+        title="Eco-friendly cleaning"
         subtitle="Non-toxic, fragrance-conscious products on any service we offer, from a same-day turnover to a deep clean. Chosen with guests, kids, and pets in mind."
         image="/images/twinBed_divas.jpg"
         imageAlt="Bright bedroom with two made twin beds in seashell quilts and a ceiling fan"

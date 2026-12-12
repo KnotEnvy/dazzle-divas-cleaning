@@ -1,8 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
 import Reveal from '../motion/Reveal';
 
 export default function BeforeAfter({
@@ -12,36 +11,19 @@ export default function BeforeAfter({
   afterAlt = 'After cleaning',
   caption,
 }) {
-  const containerRef = useRef(null);
-  const [width, setWidth] = useState(0);
-  const x = useMotionValue(0);
-  const clipPercent = useTransform(x, (val) => {
-    if (!width) return 50;
-    return Math.max(0, Math.min(100, ((val + width / 2) / width) * 100));
-  });
-  const clipPath = useTransform(clipPercent, (p) => `inset(0 ${100 - p}% 0 0)`);
-  const handleLeft = useTransform(clipPercent, (p) => `${p}%`);
-
-  const onContainerReady = (node) => {
-    containerRef.current = node;
-    if (node) {
-      const rect = node.getBoundingClientRect();
-      setWidth(rect.width);
-      x.set(0);
-    }
-  };
+  const [percent, setPercent] = useState(50);
 
   return (
-    <section className="py-20 md:py-28 bg-slate-50">
+    <section className="py-20 md:py-28 bg-diva-sand-100">
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-12">
           <Reveal>
-            <span className="text-sm font-semibold tracking-wider uppercase text-diva-cyan-600">
+            <span className="eyebrow">
               See the difference
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="section-title mt-3 text-slate-900">
               Real before &amp; after
             </h2>
           </Reveal>
@@ -54,7 +36,6 @@ export default function BeforeAfter({
 
         <Reveal delay={0.15}>
           <div
-            ref={onContainerReady}
             className="relative aspect-[4/3] md:aspect-[16/10] w-full max-w-5xl mx-auto rounded-3xl overflow-hidden shadow-2xl bg-slate-200 select-none"
           >
             <Image
@@ -64,12 +45,12 @@ export default function BeforeAfter({
               sizes="(max-width: 1024px) 100vw, 80vw"
               className="object-cover"
             />
-            <span className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold tracking-wide uppercase">
+            <span className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold tracking-wide uppercase">
               After
             </span>
-            <motion.div
+            <div
               className="absolute inset-0"
-              style={{ clipPath }}
+              style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}
             >
               <div className="relative w-full h-full">
                 <Image
@@ -79,23 +60,23 @@ export default function BeforeAfter({
                   sizes="(max-width: 1024px) 100vw, 80vw"
                   className="object-cover"
                 />
-                <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold tracking-wide uppercase">
+                <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold tracking-wide uppercase">
                   Before
                 </span>
               </div>
-            </motion.div>
-            <motion.div
-              drag="x"
-              dragConstraints={{ left: -width / 2, right: width / 2 }}
-              dragElastic={0}
-              dragMomentum={false}
-              style={{ x, left: handleLeft }}
-              className="absolute top-0 bottom-0 -ml-6 w-12 cursor-ew-resize touch-none flex items-center justify-center"
-              aria-label="Drag to compare"
-              role="slider"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              tabIndex={0}
+            </div>
+            <input
+              type="range"
+              aria-label="Compare before and after"
+              aria-valuetext={`${percent}% before, ${100 - percent}% after`}
+              value={percent}
+              onChange={(event) => setPercent(Number(event.target.value))}
+              className="peer absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0"
+            />
+            <div
+              aria-hidden
+              style={{ left: `${percent}%` }}
+              className="pointer-events-none absolute inset-y-0 -ml-6 flex w-12 items-center justify-center peer-focus-visible:[&>div]:ring-4 peer-focus-visible:[&>div]:ring-diva-pink-700"
             >
               <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 bg-white" />
               <div className="relative w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center">
@@ -112,7 +93,7 @@ export default function BeforeAfter({
                   />
                 </svg>
               </div>
-            </motion.div>
+            </div>
           </div>
         </Reveal>
       </div>

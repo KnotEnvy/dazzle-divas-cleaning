@@ -128,7 +128,7 @@ const categories = [
   },
   {
     icon: CookingPot,
-    name: 'Kitchen Interiors',
+    name: 'Kitchen interiors',
     items: [
       'Inside the oven, racks included',
       'Inside the fridge and freezer',
@@ -139,7 +139,7 @@ const categories = [
   },
   {
     icon: ShowerHead,
-    name: 'Bathrooms and Grout',
+    name: 'Bathrooms and grout',
     items: [
       'Grout lines scrubbed',
       'Soap scum and hard-water scale removed',
@@ -150,7 +150,7 @@ const categories = [
   },
   {
     icon: Blinds,
-    name: 'Edges and Openings',
+    name: 'Edges and openings',
     items: [
       'Baseboards wiped room by room',
       'Window sills and slider tracks',
@@ -252,21 +252,21 @@ const faqs = [
 const crossSell = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Keep the reset going between guests with photo-verified turnovers that average 2-4 hours.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Home,
-    title: 'Residential House Cleaning',
+    title: 'Residential house cleaning',
     description:
       'Live in the home? A weekly, bi-weekly, or monthly routine holds the standard a deep clean sets.',
     href: '/services/residential-house-cleaning',
   },
   {
     icon: Leaf,
-    title: 'Eco-Friendly Cleaning',
+    title: 'Eco-friendly cleaning',
     description:
       'Ask for non-toxic, low-fragrance products on your deep clean or any other visit.',
     href: '/services/eco-friendly-cleaning',
@@ -331,12 +331,12 @@ function TurnoverComparison({ rows }) {
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-12">
           <Reveal>
-            <span className="text-sm font-semibold tracking-wider uppercase text-diva-pink-600">
+            <span className="eyebrow">
               Deep clean vs. turnover
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="section-title mt-3 text-slate-900">
               How a deep clean differs from a turnover
             </h2>
           </Reveal>
@@ -406,16 +406,16 @@ function TurnoverComparison({ rows }) {
 
 function WhenToBook({ items }) {
   return (
-    <section className="py-20 md:py-28 bg-slate-50">
+    <section className="py-20 md:py-28 bg-diva-sand-100">
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-14">
           <Reveal>
-            <span className="text-sm font-semibold tracking-wider uppercase text-diva-pink-600">
+            <span className="eyebrow">
               When to book
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="section-title mt-3 text-slate-900">
               Four moments a rental needs one
             </h2>
           </Reveal>
@@ -462,12 +462,12 @@ function PricingFactors({ factors }) {
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-14">
           <Reveal>
-            <span className="text-sm font-semibold tracking-wider uppercase text-diva-gold-600">
+            <span className="eyebrow">
               How pricing works
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="section-title mt-3 text-slate-900">
               Twice a standard clean, $200 minimum
             </h2>
           </Reveal>
@@ -514,9 +514,9 @@ function PricingFactors({ factors }) {
             </p>
             <Link
               href="/#contact"
-              className="inline-flex flex-shrink-0 items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white hover:shadow-glow-pink transition-all"
+              className="inline-flex flex-shrink-0 items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-diva-pink-700 text-white hover:bg-diva-pink-800 transition-all"
             >
-              Request a custom quote
+              Get a free quote
               <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
@@ -535,7 +535,7 @@ export default function DeepCleaningPage() {
       />
       <ServiceHero
         eyebrow="Top-to-bottom detail"
-        title="Deep Cleaning Service"
+        title="Deep cleaning service"
         subtitle="The clean that reaches what turnovers and weekly visits skip: ceiling fans, baseboards, grout, and the inside of every cabinet and appliance."
         image="/images/kitchen_divas.jpg"
         imageAlt="Bright kitchen with a white range, dishwasher, and wiped-down cabinets in a Volusia County rental"

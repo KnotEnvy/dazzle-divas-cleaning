@@ -92,21 +92,21 @@ const mapPins = [
 const services = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Priced by bedroom count at the same tiers as Ormond Beach, guest-ready in 2–4 hours, with a 30-point photo report.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Zap,
-    title: 'Emergency & Same-Day',
+    title: 'Emergency & same-day',
     description:
       'A 24/7 line for storm cleanup, early arrivals, and cancelled cleaners, with any emergency fee quoted before we dispatch.',
     href: '/services/emergency-cleaning',
   },
   {
     icon: Building,
-    title: 'Property Management',
+    title: 'Property management',
     description:
       'Volume pricing starts at 3 properties, with calendar sync and monthly reporting for owners with a few places on the peninsula.',
     href: '/services/property-management',
@@ -188,7 +188,7 @@ export default function OrmondByTheSeaPage() {
       />
       <ServiceHero
         eyebrow="Service Area"
-        title="Vacation Rental Cleaning in Ormond-by-the-Sea"
+        title="Vacation rental cleaning in Ormond-by-the-Sea"
         subtitle="Beach houses and small condos along Ocean Shore Boulevard, from the Ormond Beach line north to Flagler County, cleaned by the crews that already work Ormond Beach."
         image="/images/backtard_divas.jpg"
         imageAlt="Ground-floor patio with outdoor seating at a Volusia County beach rental"

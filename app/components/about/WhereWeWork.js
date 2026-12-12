@@ -21,7 +21,7 @@ export default function WhereWeWork({
         <div className="max-w-3xl mb-12">
           {eyebrow && (
             <Reveal>
-              <span className="text-sm font-semibold tracking-wider uppercase text-diva-gold-600">
+              <span className="eyebrow">
                 {eyebrow}
               </span>
             </Reveal>
@@ -29,7 +29,7 @@ export default function WhereWeWork({
           <Reveal delay={0.1}>
             <h2
               id={headingId}
-              className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight"
+              className="section-title mt-3 text-slate-900"
             >
               {title}
             </h2>
@@ -69,7 +69,7 @@ export default function WhereWeWork({
         {others?.length > 0 && (
           <Reveal delay={0.2}>
             <div className="mt-10">
-              <p className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+              <p className="eyebrow text-slate-600">
                 {othersLabel}
               </p>
               <ul role="list" className="mt-4 flex flex-wrap gap-3">

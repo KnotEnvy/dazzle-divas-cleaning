@@ -12,7 +12,7 @@ export default function PageShell({ children }) {
         <SiteHeader />
         <main className="flex-grow pt-20">{children}</main>
         <Footer />
-        <StickyQuotePill />
+        <nav aria-label="Quick contact"><StickyQuotePill /></nav>
       </div>
     </MotionConfig>
   );

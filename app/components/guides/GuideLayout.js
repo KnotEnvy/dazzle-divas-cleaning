@@ -67,7 +67,7 @@ function KeyTakeaways({ items }) {
     >
       <h2
         id="key-takeaways-heading"
-        className="flex items-center gap-2 text-lg font-bold text-slate-900 md:text-xl"
+        className="section-title flex items-center gap-2 text-slate-900"
       >
         <ListChecks size={22} className="text-diva-pink-600" aria-hidden />
         Key takeaways
@@ -95,7 +95,7 @@ function Sources({ items, reviewed }) {
       aria-labelledby="sources-heading"
       className="mt-16 scroll-mt-28 border-t border-slate-200 pt-10"
     >
-      <h2 id="sources-heading" className="text-2xl font-bold text-slate-900">
+      <h2 id="sources-heading" className="section-title text-slate-900">
         Sources
       </h2>
       <p className="mt-3 leading-relaxed text-slate-600">
@@ -154,7 +154,7 @@ export default function GuideLayout({
     .filter(Boolean)
     .map((g) => ({
       icon: BookOpen,
-      title: g.title,
+      title: g.headline,
       description: g.summary,
       href: guidePath(g.slug),
     }));
@@ -274,7 +274,7 @@ export default function GuideLayout({
                 >
                   <h2
                     id={`${section.id}-heading`}
-                    className="text-2xl font-bold leading-tight text-slate-900 md:text-3xl"
+                    className="section-title text-slate-900"
                   >
                     {section.title}
                   </h2>

@@ -18,9 +18,9 @@ export default function FAQAccordion({ faqs }) {
               onClick={() => setOpenIndex(isOpen ? -1 : index)}
               aria-expanded={isOpen}
               aria-controls={`faq-panel-${index}`}
-              className="w-full flex items-center justify-between text-left py-5 group"
+              className="w-full flex items-center justify-between text-left py-3 sm:py-5 group"
             >
-              <span className="text-lg font-semibold text-slate-900 pr-6 group-hover:text-pink-700 transition-colors">
+              <span className="text-base sm:text-lg font-medium text-slate-900 pr-4 group-hover:text-pink-700 transition-colors">
                 {item.q}
               </span>
               <ChevronDown
@@ -42,7 +42,7 @@ export default function FAQAccordion({ faqs }) {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="pb-6 [overflow-wrap:anywhere] text-slate-700 leading-relaxed">
+                <div className="pb-4 sm:pb-6 text-sm sm:text-base [overflow-wrap:anywhere] text-slate-700 leading-relaxed">
                   {item.a}
                 </div>
               </div>

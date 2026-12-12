@@ -83,7 +83,7 @@ const steps = [
 const categories = [
   {
     icon: UserCog,
-    name: 'Account Management',
+    name: 'Account management',
     items: [
       'Dedicated manager assigned to your portfolio',
       'One text fits all — coordinate every property',
@@ -211,21 +211,21 @@ const faqs = [
 const crossSell = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'The standard turnover service that powers our property management plans. Hospitality-grade, photo-verified, 2-4 hour guest-ready.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Zap,
-    title: 'Emergency & Same-Day Cleaning',
+    title: 'Emergency & same-day cleaning',
     description:
       '24/7 dispatch for surprise bookings, no-show cleaners, and post-storm cleanup. Emergency fees quoted before dispatch.',
     href: '/services/emergency-cleaning',
   },
   {
     icon: Leaf,
-    title: 'Eco-Friendly Cleaning',
+    title: 'Eco-friendly cleaning',
     description:
       'Non-toxic, fragrance-conscious products on request for any turnover in your portfolio.',
     href: '/services/eco-friendly-cleaning',
@@ -285,7 +285,7 @@ export default function PropertyManagementPage() {
       />
       <ServiceHero
         eyebrow="For Multi-Property Hosts"
-        title="Property Management Cleaning"
+        title="Property management cleaning"
         subtitle="Single point of contact. Volume pricing. Reserved peak-season capacity. Built for hosts and managers running 3 to 50+ vacation rentals across Volusia County."
         image="/images/livingroom2_divas.jpg"
         imageAlt="Spacious living area in a managed Volusia County vacation rental"
@@ -310,7 +310,6 @@ export default function PropertyManagementPage() {
         subtitle="All tiers apply our volume discount to standard turnover rates by property size. Pro and Enterprise add coordination, reporting, and reserved capacity."
         tiers={tiers}
         footnote="Property management plans are priced monthly with month-to-month commitment. Custom Enterprise plans are quoted after a portfolio review."
-        ctaLabel="Request portfolio quote"
       />
       <ServiceFAQ
         eyebrow="Common questions"

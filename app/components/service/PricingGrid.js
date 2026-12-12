@@ -9,7 +9,6 @@ export default function PricingGrid({
   tiers,
   footnote,
   ctaHref = '/#contact',
-  ctaLabel = 'Get a custom quote',
 }) {
   return (
     <section className="py-20 md:py-28 bg-white">
@@ -17,13 +16,13 @@ export default function PricingGrid({
         <div className="max-w-3xl mb-14">
           {eyebrow && (
             <Reveal>
-              <span className="text-sm font-semibold tracking-wider uppercase text-diva-gold-600">
+              <span className="eyebrow">
                 {eyebrow}
               </span>
             </Reveal>
           )}
           <Reveal delay={0.1}>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="section-title mt-3 text-slate-900">
               {title}
             </h2>
           </Reveal>
@@ -48,24 +47,24 @@ export default function PricingGrid({
               }`}
             >
               {tier.featured && (
-                <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white text-xs font-bold tracking-wide uppercase">
+                <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-diva-pink-700 text-white text-xs font-bold tracking-wide uppercase">
                   Most Popular
                 </span>
               )}
               <h3 className="text-xl font-bold text-slate-900">{tier.name}</h3>
               {tier.tagline && (
-                <p className="mt-1 text-sm text-slate-500">{tier.tagline}</p>
+                <p className="mt-1 text-sm text-slate-600">{tier.tagline}</p>
               )}
               <div className="mt-5 flex items-baseline gap-2">
-                <span className="text-3xl md:text-4xl font-bold text-slate-900">
+                <span className="stat-number text-3xl md:text-4xl text-slate-900">
                   {tier.price}
                 </span>
                 {tier.priceSuffix && (
-                  <span className="text-sm text-slate-500">{tier.priceSuffix}</span>
+                  <span className="text-sm text-slate-600">{tier.priceSuffix}</span>
                 )}
               </div>
               {tier.priceNote && (
-                <p className="mt-2 text-sm text-slate-500">{tier.priceNote}</p>
+                <p className="mt-2 text-sm text-slate-600">{tier.priceNote}</p>
               )}
               <ul className="mt-6 space-y-2.5 flex-grow">
                 {tier.features.map((f) => (
@@ -83,11 +82,11 @@ export default function PricingGrid({
                 href={ctaHref}
                 className={`mt-7 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-semibold transition-all ${
                   tier.featured
-                    ? 'bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white hover:shadow-glow-pink'
+                    ? 'bg-diva-pink-700 text-white hover:shadow-glow-pink'
                     : 'border border-slate-300 text-slate-900 hover:border-diva-pink-400 hover:text-diva-pink-600'
                 }`}
               >
-                {ctaLabel}
+                Get a free quote
                 <ArrowRight size={16} aria-hidden />
               </Link>
             </StaggerItem>
@@ -96,7 +95,7 @@ export default function PricingGrid({
 
         {footnote && (
           <Reveal delay={0.2}>
-            <p className="mt-10 text-sm text-slate-500 text-center max-w-2xl mx-auto">
+            <p className="mt-10 text-sm text-slate-600 text-center max-w-2xl mx-auto">
               {footnote}
             </p>
           </Reveal>

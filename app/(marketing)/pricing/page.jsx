@@ -152,7 +152,7 @@ const included = [
   },
   {
     icon: Sofa,
-    name: 'Living & Outdoor',
+    name: 'Living & outdoor',
     items: [
       'Floors vacuumed & mopped',
       'Sliding doors & glass cleaned',
@@ -396,7 +396,7 @@ export default function PricingPage() {
       />
       <ServiceHero
         eyebrow="Transparent pricing"
-        title="Vacation Rental Turnovers in Volusia County Start at $100"
+        title="Vacation rental turnovers in Volusia County start at $100"
         subtitle="$100–$140 for a studio or 1 bedroom, $140–$200 for 2 bedrooms, and $200–$280 for 3 bedrooms and up. Laundry, restocking, and 30-point photo verification come with every tier."
         image="/images/swans_divas.jpg"
         imageAlt="Towel swans and a welcome treat staged on a freshly made bed in a beach rental"
@@ -436,7 +436,6 @@ export default function PricingPage() {
         subtitle="3–5 properties get 10% off standard turnover rates, 6–15 get 15% off plus a dedicated manager, and 16+ are custom-priced."
         tiers={volumeTiers}
         footnote="Plans are month-to-month, with no annual commitment."
-        ctaLabel="Request portfolio quote"
       />
       <InfoGrid
         id="emergency-pricing"

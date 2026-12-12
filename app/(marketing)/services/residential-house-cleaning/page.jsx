@@ -121,7 +121,7 @@ const categories = [
   },
   {
     icon: Sofa,
-    name: 'Living Areas',
+    name: 'Living areas',
     items: [
       'Shelves and decor dusted',
       'Glass tables and sliders cleaned',
@@ -230,21 +230,21 @@ const faqs = [
 const crossSell = [
   {
     icon: Sparkles,
-    title: 'Deep Cleaning',
+    title: 'Deep cleaning',
     description:
       'Book one before recurring service starts, or seasonally, to reach baseboards, ceiling fans, grout, and the inside of every cabinet.',
     href: '/services/deep-cleaning',
   },
   {
     icon: Leaf,
-    title: 'Eco-Friendly Cleaning',
+    title: 'Eco-friendly cleaning',
     description:
       'Non-toxic, fragrance-conscious products on request for households with kids, pets, or sensitivities.',
     href: '/services/eco-friendly-cleaning',
   },
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Renting the place out between your own stays? Photo-verified turnovers keep guests and reviews happy.',
     href: '/services/vacation-rental-turnover',
@@ -305,12 +305,12 @@ function PricingFactors({ factors }) {
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-14">
           <Reveal>
-            <span className="text-sm font-semibold tracking-wider uppercase text-diva-gold-600">
+            <span className="eyebrow">
               How pricing works
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="section-title mt-3 text-slate-900">
               A custom quote within 24 hours
             </h2>
           </Reveal>
@@ -365,9 +365,9 @@ function PricingFactors({ factors }) {
             </p>
             <Link
               href="/#contact"
-              className="inline-flex flex-shrink-0 items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white hover:shadow-glow-pink transition-all"
+              className="inline-flex flex-shrink-0 items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-diva-pink-700 text-white hover:bg-diva-pink-800 transition-all"
             >
-              Request a custom quote
+              Get a free quote
               <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
@@ -379,7 +379,7 @@ function PricingFactors({ factors }) {
 
 function WhoItsFor({ items }) {
   return (
-    <section className="py-20 md:py-28 bg-slate-50">
+    <section className="py-20 md:py-28 bg-diva-sand-100">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <Reveal>
@@ -395,12 +395,12 @@ function WhoItsFor({ items }) {
           </Reveal>
           <div>
             <Reveal>
-              <span className="text-sm font-semibold tracking-wider uppercase text-diva-cyan-600">
+              <span className="eyebrow">
                 Who it&apos;s for
               </span>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="mt-3 text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
+              <h2 className="section-title mt-3 text-slate-900">
                 Residents, second-home owners, and snowbirds
               </h2>
             </Reveal>
@@ -437,7 +437,7 @@ export default function ResidentialHouseCleaningPage() {
       />
       <ServiceHero
         eyebrow="Hospitality-grade home cleaning"
-        title="Residential House Cleaning"
+        title="Residential house cleaning"
         subtitle="Recurring and one-time cleaning for Volusia County homes, finished to the standard we hold for five-star vacation rentals. Weekly, bi-weekly, monthly, or just once."
         image="/images/master2_divas.jpg"
         imageAlt="Oceanfront bedroom with a freshly made king bed and a clear view of the beach"

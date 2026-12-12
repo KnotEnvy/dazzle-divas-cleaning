@@ -3,18 +3,18 @@ import Reveal, { StaggerGroup, StaggerItem } from '../motion/Reveal';
 
 export default function IncludedChecklist({ eyebrow, title, subtitle, categories }) {
   return (
-    <section className="py-20 md:py-28 bg-gradient-to-b from-slate-50 to-white">
+    <section className="py-20 md:py-28 bg-diva-sand-100">
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-14">
           {eyebrow && (
             <Reveal>
-              <span className="text-sm font-semibold tracking-wider uppercase text-diva-cyan-600">
+              <span className="eyebrow">
                 {eyebrow}
               </span>
             </Reveal>
           )}
           <Reveal delay={0.1}>
-            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
+            <h2 className="section-title mt-3 text-slate-900">
               {title}
             </h2>
           </Reveal>

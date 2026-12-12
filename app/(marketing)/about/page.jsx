@@ -247,7 +247,7 @@ export default function AboutPage() {
       />
       <ServiceHero
         eyebrow="About us"
-        title="Volusia County Vacation Rental Specialists Since 2018"
+        title="Volusia County vacation rental specialists since 2018"
         subtitle="Dazzle Divas Cleaning LLC is a locally owned, licensed, and insured cleaning company that turns over vacation rentals for Airbnb and VRBO hosts and property managers. We clean 550+ properties a year."
         image="/images/stairsOcean_divas.jpg"
         imageAlt="Staircase in a beachfront vacation rental looking out over the deck and the ocean"

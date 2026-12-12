@@ -21,7 +21,7 @@ export default function MobileActions() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-white/10 bg-diva-navy-950/95 backdrop-blur-md">
+    <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-white/10 bg-slate-900 backdrop-blur-md">
       <div className="flex items-stretch gap-2 px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
         <a
           href="tel:+13863015775"

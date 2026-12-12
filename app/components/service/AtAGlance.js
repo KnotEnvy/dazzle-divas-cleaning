@@ -15,7 +15,7 @@ export default function AtAGlance({ items }) {
                 <div className="w-11 h-11 rounded-xl bg-diva-pink-50 text-diva-pink-600 flex items-center justify-center">
                   {Icon && <Icon size={22} aria-hidden />}
                 </div>
-                <div className="text-2xl md:text-3xl font-bold text-slate-900 leading-tight">
+                <div className="stat-number text-2xl md:text-3xl text-slate-900 leading-tight">
                   {item.value}
                 </div>
                 <div className="text-sm text-slate-600">{item.label}</div>

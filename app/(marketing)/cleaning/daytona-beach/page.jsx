@@ -88,21 +88,21 @@ const mapPins = [
 const services = [
   {
     icon: Camera,
-    title: 'Vacation Rental Turnover',
+    title: 'Vacation rental turnover',
     description:
       'Guest-ready in 2–4 hours. Photo-verified. Built for tight Daytona check-in/out windows and high-volume booking calendars.',
     href: '/services/vacation-rental-turnover',
   },
   {
     icon: Zap,
-    title: 'Emergency & Same-Day',
+    title: 'Emergency & same-day',
     description:
       'Race-week emergencies, no-show cleaners, post-storm cleanup. 24/7 dispatch across Daytona Beach and the Shores.',
     href: '/services/emergency-cleaning',
   },
   {
     icon: Building,
-    title: 'Property Management',
+    title: 'Property management',
     description:
       'Built for Daytona hosts running 6+ rentals. Reserved peak-week capacity, dedicated manager, monthly portfolio reporting.',
     href: '/services/property-management',
@@ -182,7 +182,7 @@ export default function DaytonaBeachPage() {
       />
       <ServiceHero
         eyebrow="Service Area"
-        title="Vacation Rental Cleaning in Daytona Beach"
+        title="Vacation rental cleaning in Daytona Beach"
         subtitle="From beachside condos along North Atlantic Avenue to oceanfront homes on the South Peninsula. Race-week capacity reserved, hospitality-grade turnovers, photo-verified."
         image="/images/livingroom_divas.jpg"
         imageAlt="Living area in a Daytona Beach vacation rental"
