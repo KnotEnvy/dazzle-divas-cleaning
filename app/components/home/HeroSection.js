@@ -4,7 +4,7 @@ import { ArrowRight, Camera, ClipboardList, Phone, Sparkles } from 'lucide-react
 
 export default function HeroSection() {
   return (
-    <section className="bg-slate-900 text-white">
+    <section className="bg-slate-900 bg-gradient-to-b from-diva-navy-midnight from-[5rem] to-slate-900 to-[16rem] text-white">
       <div className="container mx-auto grid items-center gap-7 px-6 pb-12 pt-24 sm:gap-10 sm:pt-28 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:pb-16 lg:pt-32">
         <div>
           <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-diva-pink-300 sm:text-sm">

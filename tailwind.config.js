@@ -11,7 +11,7 @@ module.exports = {
       colors: {
         'diva-pink': colors.pink,
         'diva-cyan': colors.cyan,
-        'diva-navy': colors.sky,
+        'diva-navy': { ...colors.sky, midnight: '#00010b' },
         'diva-gold': colors.amber,
         'diva-sand': { 50: '#fcfaf6', 100: '#f6f0e6', 200: '#e7dac7' },
       },
