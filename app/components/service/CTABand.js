@@ -1,5 +1,3 @@
-'use client';
-
 import { Phone, ArrowRight } from 'lucide-react';
 import Reveal from '../motion/Reveal';
 import MagneticButton from '../motion/MagneticButton';

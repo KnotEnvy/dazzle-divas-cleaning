@@ -42,6 +42,7 @@ export default function BeforeAfter({
               src={afterSrc}
               alt={afterAlt}
               fill
+              quality={70}
               sizes="(max-width: 1024px) 100vw, 80vw"
               className="object-cover"
             />
@@ -57,6 +58,7 @@ export default function BeforeAfter({
                   src={beforeSrc}
                   alt={beforeAlt}
                   fill
+                  quality={70}
                   sizes="(max-width: 1024px) 100vw, 80vw"
                   className="object-cover"
                 />

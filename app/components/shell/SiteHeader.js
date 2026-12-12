@@ -1,9 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, Phone, ChevronDown } from 'lucide-react';
 
 const services = [
@@ -35,19 +34,40 @@ const resources = [
 
 export default function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, mass: 0.5 });
+  const progressRef = useRef(null);
+
+  useEffect(() => {
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const bar = progressRef.current;
+      if (!bar) return;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-white/10">
-      <motion.div
+      <div
+        ref={progressRef}
         aria-hidden
-        className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-gradient-to-r from-diva-pink-500 via-diva-cyan-400 to-diva-gold-400"
-        style={{ scaleX: progress }}
+        style={{ transform: 'scaleX(0)' }}
+        className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-gradient-to-r from-diva-pink-500 via-diva-cyan-400 to-diva-gold-400 transition-transform duration-75 ease-out will-change-transform"
       />
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3 group" aria-label="Dazzle Divas Cleaning Vacation Rental Specialists home">
+          <Link href="/" prefetch={false} className="flex items-center space-x-3 group" aria-label="Dazzle Divas Cleaning Vacation Rental Specialists home">
             <Image
               src="/images/Divas_logo-pink.jpg"
               alt=""
@@ -67,6 +87,7 @@ export default function SiteHeader() {
             <DesktopDropdown label="Resources" items={resources} />
             <Link
               href="/#contact"
+              prefetch={false}
               className="text-white/90 hover:text-diva-pink-300 font-medium transition-colors"
             >
               Contact
@@ -98,6 +119,7 @@ export default function SiteHeader() {
             <MobileGroup label="Resources" items={resources} onNavigate={() => setMobileOpen(false)} />
             <Link
               href="/#contact"
+              prefetch={false}
               onClick={() => setMobileOpen(false)}
               className="block py-2 text-white/90 hover:text-diva-pink-300"
             >

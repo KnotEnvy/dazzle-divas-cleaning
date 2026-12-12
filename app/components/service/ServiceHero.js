@@ -1,9 +1,6 @@
-'use client';
-
 import Image from 'next/image';
 import { Phone, ArrowRight } from 'lucide-react';
 import ParallaxLayer from '../motion/ParallaxLayer';
-import Reveal from '../motion/Reveal';
 import MagneticButton from '../motion/MagneticButton';
 import Breadcrumbs from '../shell/Breadcrumbs';
 
@@ -24,7 +21,9 @@ export default function ServiceHero({
               src={image}
               alt={imageAlt}
               fill
-              priority
+              preload
+              fetchPriority="high"
+              quality={60}
               sizes="100vw"
               className="object-cover"
             />
@@ -39,46 +38,39 @@ export default function ServiceHero({
           <Breadcrumbs items={breadcrumbs} theme="dark" />
         </div>
 
+        {/* Keep hero copy immediately visible in initial HTML (no hydration-gated opacity:0) */}
         <div className="max-w-3xl">
           {eyebrow && (
-            <Reveal delay={0.05}>
-              <span className="eyebrow text-diva-pink-200">
-                {eyebrow}
-              </span>
-            </Reveal>
+            <span className="eyebrow text-diva-pink-200">
+              {eyebrow}
+            </span>
           )}
 
-          <Reveal delay={0.15}>
-            <h1 className="display-title mt-6">
-              {title}
-            </h1>
-          </Reveal>
+          <h1 className="display-title mt-6">
+            {title}
+          </h1>
 
-          <Reveal delay={0.25}>
-            <p className="mt-6 text-lg md:text-xl text-white/85 leading-relaxed max-w-2xl">
-              {subtitle}
-            </p>
-          </Reveal>
+          <p className="mt-6 text-lg md:text-xl text-white/85 leading-relaxed max-w-2xl">
+            {subtitle}
+          </p>
 
-          <Reveal delay={0.35}>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <MagneticButton
-                href="/#contact"
-                className="quote-link"
-              >
-                Get a free quote
-                <ArrowRight size={18} aria-hidden />
-              </MagneticButton>
-              <MagneticButton
-                href="tel:+13863015775"
-                strength={0.18}
-                className="inline-flex items-center gap-2 border border-white/30 bg-white/5 backdrop-blur-sm text-white px-7 py-3.5 rounded-full font-semibold hover:bg-white/10 transition-colors"
-              >
-                <Phone size={18} aria-hidden />
-                Call (386) 301-5775
-              </MagneticButton>
-            </div>
-          </Reveal>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <MagneticButton
+              href="/#contact"
+              className="quote-link"
+            >
+              Get a free quote
+              <ArrowRight size={18} aria-hidden />
+            </MagneticButton>
+            <MagneticButton
+              href="tel:+13863015775"
+              strength={0.18}
+              className="inline-flex items-center gap-2 border border-white/30 bg-white/5 backdrop-blur-sm text-white px-7 py-3.5 rounded-full font-semibold hover:bg-white/10 transition-colors"
+            >
+              <Phone size={18} aria-hidden />
+              Call (386) 301-5775
+            </MagneticButton>
+          </div>
         </div>
       </div>
     </section>

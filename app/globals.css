@@ -16,19 +16,13 @@
 
   .display-title, .section-title, .stat-number, .pull-quote {
     @apply font-display font-normal;
-    font-optical-sizing: auto;
-    font-variation-settings: "SOFT" 45;
   }
 
-  /* Limit the first-paint fallback to home. Browsers without scripting
-     use the display faces directly, as do subsequent navigations. */
+  /* Defer display serif downloads on home until after initial paint so the LCP
+     hero photo gets exclusive bandwidth while marketing pages use next/font's
+     metric-adjusted Fraunces Fallback (0 CLS on long H1s). */
   @media (scripting: enabled) {
-    /* Defer below-the-fold display and handwriting fonts as well. */
-    html:not(.display-ready):has(#hero-actions) main section * {
-      font-family: inherit;
-    }
-
-    html:not(.display-ready):has(#hero-actions) main section :is(.display-title, .section-title, .pull-quote, .stat-number) {
+    html:not(.display-ready) [data-home-display] :is(.display-title, .section-title, .pull-quote, .stat-number) {
       font-family: Georgia, serif;
     }
   }
@@ -58,11 +52,55 @@
   .quote-link {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-diva-pink-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-diva-pink-800;
   }
+  /* Lightweight GPU-composited scroll reveals (replaces Framer Motion whileInView).
+     Layered in components so utility transitions (e.g. hover transition-colors)
+     work cleanly once revealed; elements stay visible when JS is off or
+     reduced-motion is preferred. */
+  .reveal-pending {
+    opacity: 0;
+    transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 20px), 0);
+  }
+
+  .reveal-entering {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-property: opacity, transform;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-duration: var(--reveal-duration, 550ms);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+@keyframes sparkleFloat {
+  0% {
+    transform: translate3d(0, 110vh, 0);
+    opacity: 0;
+  }
+  50% {
+    opacity: var(--sparkle-opacity, 0.2);
+  }
+  100% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+}
+
+.sparkle-dot {
+  opacity: 0;
+  animation: sparkleFloat var(--sparkle-duration, 14s) ease-in-out var(--sparkle-delay, 0s) infinite alternate both;
+  will-change: transform, opacity;
 }
 
 /* Respect the OS "reduce motion" setting everywhere, including CSS
    transitions Framer Motion does not manage. */
 @media (prefers-reduced-motion: reduce) {
+  .reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .sparkle-dot {
+    display: none !important;
+  }
   *,
   *::before,
   *::after {

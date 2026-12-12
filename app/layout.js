@@ -2,15 +2,22 @@
 
 import { Fraunces, Inter } from "next/font/google";
 import Analytics from "./components/Analytics";
+import DisplayType from "./components/home/DisplayType";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  // Let the hero LCP image win the first bytes on slow connections;
+  // Next.js metric-adjusted Inter Fallback keeps CLS at 0 during swap.
+  preload: false,
+  display: "swap",
+});
 const display = Fraunces({
   subsets: ["latin"],
-  // Let the hero photo start before the two variable display faces.
+  // Let the hero photo start before the display faces, and load only weight 400
+  // (all display headings/quotes use font-normal) instead of the 264 KB 3-axis variable font.
   preload: false,
-  weight: "variable",
-  axes: ["opsz", "SOFT"],
+  weight: "400",
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
@@ -390,8 +397,6 @@ export default function RootLayout({ children }) {
             ` }}
           />
         )}
-        <link rel="preconnect" href="https://api.emailjs.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://api.emailjs.com" />
       </head>
       <body className={`${inter.className} ${display.variable}`}>
         {/*
@@ -416,6 +421,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         {children}
+        <DisplayType />
         <Analytics />
       </body>
     </html>

@@ -58,6 +58,17 @@ const testimonials = [
   },
 ];
 
+function FiveStars({ label }) {
+  return (
+    <span className="inline-flex items-center text-diva-gold-500">
+      {label && <span className="sr-only">{label}</span>}
+      <svg width="88" height="16" viewBox="0 0 88 16" fill="currentColor" aria-hidden="true">
+        <path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8 3.8 14l.8-4.7L1.2 6l4.7-.7L8 1zm18 0l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L26 1zm18 0l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L44 1zm18 0l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L62 1zm18 0l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L80 1z" />
+      </svg>
+    </span>
+  );
+}
+
 function Review({ review, featured = false }) {
   const { name, role, text, rating, source } = review;
   return (
@@ -65,12 +76,7 @@ function Review({ review, featured = false }) {
       ? 'flex flex-col justify-center rounded-3xl bg-diva-sand-100 p-5 sm:p-10 xl:p-12'
       : 'py-3 lg:py-7'}>
       <div className="flex items-center gap-3">
-        <span className="flex gap-1 text-diva-gold-500">
-          <span className="sr-only">{rating} out of 5 stars</span>
-          {Array.from({ length: rating }, (_, index) => (
-            <Star key={index} size={16} fill="currentColor" aria-hidden />
-          ))}
-        </span>
+        <FiveStars label={`${rating} out of 5 stars`} />
         {source === 'google' && (
           <a href="/reviews" className="inline-flex min-h-8 items-center text-sm font-medium text-diva-pink-700 hover:underline">
             Google review
@@ -102,9 +108,7 @@ export default function TestimonialsSection() {
           Real reviews from property managers, hosts, and guests across Volusia County.
         </p>
         <a href="/reviews" className="mb-3 mt-1 inline-flex min-h-11 items-center gap-2 font-semibold text-slate-900 hover:underline">
-          <span className="flex gap-0.5 text-diva-gold-500" aria-hidden>
-            {Array.from({ length: 5 }, (_, index) => <Star key={index} size={16} fill="currentColor" />)}
-          </span>
+          <FiveStars />
           5.0 on Google
         </a>
         <div className="grid gap-x-12 lg:grid-cols-[1.2fr_1fr] xl:gap-x-20">

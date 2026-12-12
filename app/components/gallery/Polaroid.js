@@ -134,6 +134,7 @@ export function PolaroidFront({
           alt={item.after.alt}
           fill
           loading={isModal ? 'eager' : 'lazy'}
+          quality={isModal ? 75 : 70}
           draggable={false}
           sizes={getPolaroidImageSizes(variant, item)}
           style={{ objectPosition: item.after.objectPosition || '50% 50%' }}

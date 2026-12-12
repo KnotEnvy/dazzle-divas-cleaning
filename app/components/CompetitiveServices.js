@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import { REVIEW_GUARANTEE } from './home/guarantee';
-import { motion } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion';
 import Image from 'next/image';
 import { 
   ArrowRight, Star, Shield, Clock, CheckCircle, Phone, Award, Users, 
@@ -341,7 +341,8 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
   ];
 
   return (
-    <div className="h-full overflow-y-auto overscroll-contain bg-white">
+    <MotionConfig reducedMotion="user">
+      <div className="h-full overflow-y-auto overscroll-contain bg-white">
       <div className="min-h-screen bg-white">
         
         {/* Header */}
@@ -797,7 +798,8 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
 
         </div>
       </div>
-    </div>
+      </div>
+    </MotionConfig>
   );
 };
 

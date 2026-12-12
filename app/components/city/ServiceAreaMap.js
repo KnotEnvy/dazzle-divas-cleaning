@@ -1,6 +1,3 @@
-'use client';
-
-import { motion, useReducedMotion } from 'framer-motion';
 import Reveal from '../motion/Reveal';
 
 export default function ServiceAreaMap({
@@ -12,8 +9,6 @@ export default function ServiceAreaMap({
   showRiver = true,
   riverLabel = 'Halifax River',
 }) {
-  const prefersReduced = useReducedMotion();
-
   return (
     <section className="py-20 md:py-28 bg-diva-sand-100">
       <div className="container mx-auto px-6">
@@ -156,14 +151,8 @@ export default function ServiceAreaMap({
                 strokeWidth="1"
               />
 
-              {neighborhoods.map((n, i) => (
-                <motion.g
-                  key={n.name}
-                  initial={prefersReduced ? false : { opacity: 0, y: -12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3 + i * 0.06, duration: 0.4 }}
-                >
+              {neighborhoods.map((n) => (
+                <g key={n.name}>
                   <circle
                     cx={n.x * 8}
                     cy={n.y * 5}
@@ -188,7 +177,7 @@ export default function ServiceAreaMap({
                   >
                     {n.name}
                   </text>
-                </motion.g>
+                </g>
               ))}
             </svg>
           </div>

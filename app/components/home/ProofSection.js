@@ -42,6 +42,7 @@ export default function ProofSection() {
                   src={label === 'Before' ? '/images/dirtySink_divas.jpg' : '/images/cleanSink_divas.jpg'}
                   alt={`Kitchen sink ${label.toLowerCase()} Dazzle Divas turnover`}
                   fill
+                  quality={70}
                   sizes="(min-width: 1024px) 22vw, 45vw"
                   className="object-cover"
                 />

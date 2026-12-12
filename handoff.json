@@ -40,10 +40,10 @@
     }
   },
   "currentState": {
-    "lastDeployedCommit": "b711091 — PR #6, Phase 4 visual revamp and polaroid gallery",
+    "lastDeployedCommit": "da2d0a6 — PR #7, defer GA4 and upgrade Next.js to 16.5.1",
     "lastDeployedDate": "2026-12-12",
-    "branchInProgress": "perf/followup-analytics-next — defer GA4 and upgrade Next.js to 16.5.1",
-    "buildStatus": "Follow-up on Node 24.21.0 with Webpack passed lint, all 12 mocked quote tests and the production build. All 27 sitemap URLs returned 200 with one H1, unchanged titles, metadata and 151 byte-identical JSON-LD blocks compared with b711091. Zero overflow or application console errors at 375px and 1366px. Home passed axe at both widths. Verified mobile stack, desktop deal and gallery modal.",
+    "branchInProgress": "perf/sitewide-speed-optimization — remove Framer Motion from initial bundles, defer Polaroid gallery, fix marketing hero LCP, switch Fraunces to static 400, optimize images/icons",
+    "buildStatus": "Sitewide performance pass on Node 24.21.0 with Webpack passed lint, all 12 mocked quote tests, and the production build. All 27 sitemap URLs returned 200 with one H1, unchanged metadata, and raw-HTML JSON-LD. Zero console/page errors and zero horizontal overflow at 375px and 1366px. Verified no-JS H1 visibility across all templates plus mobile stack, desktop deal, modal flip/close, FAQ search, and CompareServices dialog.",
     "securityAdvisory": "2026-12-12 production dependency audit on b711091 found one moderate package (Next.js, seven advisories). Zero after the 16.5.1 upgrade. Development dependencies still have seven moderate findings and one critical cross-spawn finding.",
     "phase1": "complete, merged, live, verified against production",
     "measurement": "fully live — GA4, Vercel Web Analytics, Vercel Speed Insights all confirmed firing in production 2026-09-02",
@@ -385,7 +385,7 @@
   "architecture": {
     "entryPoints": {
       "home": "app/page.js -> app/components/Main.js -> home/ sections and FAQ.js inside Layout",
-      "marketingPages": "app/(marketing)/layout.jsx -> PageShell (SiteHeader + Footer + StickyQuotePill + MotionConfig)",
+      "marketingPages": "app/(marketing)/layout.jsx -> PageShell (SiteHeader + Footer + StickyQuotePill)",
       "note": "Home uses home/HomeHeader.js with untinted glass. Marketing pages retain shell/SiteHeader.js."
     },
     "keyFiles": {
@@ -559,6 +559,26 @@
         "cls": 0,
         "tbtMs": 58
       }
+    },
+    "sitewidePerfPass20261212": {
+      "capturedAt": "2026-12-12",
+      "method": "Local production builds (da2d0a6 baseline vs optimized), Lighthouse 12.8.2, simulated throttling, median of 2 warm runs across 7 representative templates (Home, Service, City, Pricing, Guide, FAQ, Privacy) on mobile and desktop.",
+      "mobile": {
+        "home": { "perf": "93 -> 95.5", "lcpMs": "2693 -> 2547", "tbtMs": "212 -> 131", "totalKB": "761 -> 391", "fontKB": "311 -> 88" },
+        "service": { "perf": "92.5 -> 95", "fcpMs": "1514 -> 1228", "lcpMs": "3014 -> 2168", "totalKB": "561 -> 313" },
+        "city": { "perf": "92.5 -> 96", "fcpMs": "1514 -> 1212", "lcpMs": "2976 -> 2462", "totalKB": "542 -> 306" },
+        "pricing": { "perf": "92.5 -> 97", "fcpMs": "1510 -> 1211", "lcpMs": "3085 -> 2257", "totalKB": "555 -> 316" },
+        "guide": { "perf": "91 -> 96.5", "fcpMs": "1512 -> 1211", "lcpMs": "2862 -> 2093", "totalKB": "542 -> 311" },
+        "faq": { "perf": "91 -> 97", "fcpMs": "1512 -> 1214", "lcpMs": "3312 -> 2168", "totalKB": "538 -> 303" },
+        "privacy": { "perf": "79.5 -> 98", "fcpMs": "1512 -> 1208", "lcpMs": "4184 -> 1957", "tbtMs": "305 -> 125", "totalKB": "481 -> 272" }
+      },
+      "desktop": {
+        "allTemplatesPerf": "100/100 across all 7 templates",
+        "home": { "lcpMs": "582 -> 589", "bootupMs": "146 -> 79", "totalKB": "878 -> 421", "fontKB": "391 -> 88" },
+        "service": { "lcpMs": "859 -> 549", "bootupMs": "175 -> 110", "totalKB": "817 -> 466", "imageKB": "289 -> 139" },
+        "privacy": { "lcpMs": "846 -> 585", "bootupMs": "113 -> 82", "totalKB": "481 -> 272" }
+      },
+      "experimentalNote": "Next.js 16 experimental.inlineCss was tested and reverted: duplicating the 74 KB CSS inside RSC flight caused React 19 hydration to re-parse styles (+900 ms mobile TBT on marketing routes)."
     }
   },
   "gotchas": [

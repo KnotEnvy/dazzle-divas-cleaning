@@ -1,4 +1,3 @@
-import DisplayType from './home/DisplayType';
 import Layout from './Layout';
 import FAQ from './FAQ';
 import HomeHeader from './home/HomeHeader';
@@ -15,18 +14,19 @@ import MobileActions from './home/MobileActions';
 export default function Main({ lastYear }) {
   return (
     <Layout>
-      <DisplayType />
-      <HomeHeader />
-      <HeroSection />
-      <ProofSection />
-      <ServicesSection lastYear={lastYear} />
-      <GallerySection />
-      <BenefitsSection lastYear={lastYear} />
-      <TestimonialsSection />
-      <AreasSection />
-      <FAQ />
-      <ContactSection />
-      <MobileActions />
+      <div data-home-display="">
+        <HomeHeader />
+        <HeroSection />
+        <ProofSection />
+        <ServicesSection lastYear={lastYear} />
+        <GallerySection />
+        <BenefitsSection lastYear={lastYear} />
+        <TestimonialsSection />
+        <AreasSection />
+        <FAQ />
+        <ContactSection />
+        <MobileActions />
+      </div>
     </Layout>
   );
 }

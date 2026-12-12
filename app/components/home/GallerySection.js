@@ -1,4 +1,5 @@
-import PolaroidTable from '../gallery/PolaroidTable';
+import PolaroidGalleryLoader from '../gallery/PolaroidGalleryLoader';
+import StaticPolaroidPreview from '../gallery/StaticPolaroidPreview';
 
 export default function GallerySection() {
   return (
@@ -15,7 +16,9 @@ export default function GallerySection() {
           </p>
         </div>
 
-        <PolaroidTable headingId="gallery-heading" />
+        <PolaroidGalleryLoader headingId="gallery-heading">
+          <StaticPolaroidPreview headingId="gallery-heading" />
+        </PolaroidGalleryLoader>
 
         <div className="mt-12 text-center">
           <a href="#contact" className="quote-link">
