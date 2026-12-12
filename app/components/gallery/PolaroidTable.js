@@ -362,7 +362,7 @@ export default function PolaroidTable({
               exit={{ opacity: 0 }}
               transition={{ duration: prefersReducedMotion ? 0.14 : 0.22 }}
               aria-hidden="true"
-              className="pointer-events-none fixed inset-0 z-40 bg-[#041827]/90 backdrop-blur-md"
+              className="pointer-events-none fixed inset-0 z-[60] bg-[#041827]/90 backdrop-blur-md"
             />
           )}
         </AnimatePresence>

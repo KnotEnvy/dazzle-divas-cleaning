@@ -187,20 +187,44 @@ const structuredData = {
     "Property Management Cleaning",
   ],
   slogan: "Volusia County's premier cleaning service",
-  // Mirrors the live Google Business Profile exactly (5.0 from 3 reviews as
-  // of 2026-09-26). When the GBP count changes, update these numbers and the
+  // Mirrors the live Google Business Profile exactly (5.0 from 5 reviews as
+  // of 2026-12-12). When the GBP count changes, update these numbers and the
   // review array together so the markup never claims more than Google shows.
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5.0",
     bestRating: "5",
     worstRating: "1",
-    ratingCount: "3",
-    reviewCount: "3",
+    ratingCount: "5",
+    reviewCount: "5",
   },
-  // The three Google reviews, verbatim (owner approved their use on the site).
-  // Dates are approximate: Google shows relative ages ("a week ago").
+  // The five Google reviews, verbatim (owner approved their use on the site).
+  // Dates are approximate: Google shows relative ages ("2 months ago").
   review: [
+    {
+      "@type": "Review",
+      author: { "@type": "Person", name: "KBS" },
+      datePublished: "2026-10-05",
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: "5",
+        bestRating: "5",
+      },
+      reviewBody:
+        "We have had great experience with Dazzle Divas. Jay and Vikki are prompt, professional and pay special attention to detail. They go above and beyond and are open to whatever your needs might be. We appreciate their flexibility and thoroughness. We highly recommend them.",
+    },
+    {
+      "@type": "Review",
+      author: { "@type": "Person", name: "Delaney W" },
+      datePublished: "2026-10-01",
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: "5",
+        bestRating: "5",
+      },
+      reviewBody:
+        "Our experience with Dazzle Divas has been absolutely spectacular. The first time we used them was because our prior house cleaners canceled on us last minute. They stepped in and did a wonderful job and has ever since. We love Dazzle Divas for our condo in New Smyrna and would highly recommend them!",
+    },
     {
       "@type": "Review",
       author: { "@type": "Person", name: "Jeff Thompson" },

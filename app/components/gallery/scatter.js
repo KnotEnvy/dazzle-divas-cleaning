@@ -31,13 +31,13 @@ function round2(value) {
 // hang gently over the tabletop frame (clipped by tabletop overflow-hidden).
 const DESKTOP_ZONES = [
   { left: 19.5, top: 4.5, rot: 0.8, z: 9, anchor: true },   // 0: Hero hospitality anchor (near-straight)
-  { left: 38.8, top: 8.5, rot: -5.4, z: 8, anchor: false }, // 1: Prominent before/after pair
+  { left: 38.8, top: 7.5, rot: -5.4, z: 8, anchor: false }, // 1: Prominent before/after pair
   { left: -2.0, top: 9.5, rot: 6.4, z: 4, anchor: false },  // 2: Left tabletop overhang
   { left: 81.2, top: 4.5, rot: -6.9, z: 5, anchor: false }, // 3: Right tabletop overhang
-  { left: 58.5, top: 12.0, rot: 5.1, z: 6, anchor: false }, // 4: Mid-right overlapping sink & primary
-  { left: 8.5, top: 50.0, rot: -7.2, z: 7, anchor: false }, // 5: Lower-left overlapping stairs & anchor
-  { left: 32.0, top: 48.0, rot: 4.5, z: 6, anchor: false }, // 6: Lower-center overlapping anchor & sink
-  { left: 69.5, top: 50.5, rot: -4.1, z: 8, anchor: false },// 7: Lower-right overlapping kitchen & primary
+  { left: 58.5, top: 5.5, rot: 5.1, z: 6, anchor: false }, // 4: Mid-right overlapping sink & primary
+  { left: 8.5, top: 55.0, rot: -7.2, z: 7, anchor: false }, // 5: Lower-left overlapping stairs & anchor
+  { left: 32.0, top: 53.0, rot: 4.5, z: 6, anchor: false }, // 6: Lower-center overlapping anchor & sink
+  { left: 69.5, top: 56.0, rot: -4.1, z: 8, anchor: false },// 7: Lower-right overlapping kitchen & primary
 ];
 
 // Curated art-directed anchor zones for Tablet (768px-1023px) on a 780px-tall tabletop.
@@ -137,6 +137,6 @@ export function getTabletopHeights(count) {
   const extraTabletRows = count > 8 ? Math.ceil((count - 8) / 3) : 0;
   return {
     tablet: 790 + extraTabletRows * 270,
-    desktop: 650 + extraDesktopRows * 280,
+    desktop: 720 + extraDesktopRows * 280,
   };
 }

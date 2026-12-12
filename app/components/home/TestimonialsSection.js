@@ -5,7 +5,8 @@ import { ArrowRight, ChevronDown, Quote, Star } from 'lucide-react';
 // approved; Sue Ann's is trimmed with ellipses). They have no `image`, so the
 // card renders the reviewer's initial instead of a photo, plus a "Google
 // review" badge linking to /reviews. Keep app/layout.js `review` in sync.
-// Darnell leads because a property manager is the primary buyer.
+// Darnell leads because a property manager is the primary buyer; the two
+// visible beside him are also real Google reviews (an owner and a host client).
 const testimonials = [
   {
     name: "Darnell Hatcher",
@@ -22,6 +23,22 @@ const testimonials = [
     rating: 5,
     text: "I have used the Dazzle Divas Cleaning service over the past three years while renting beach houses in New Smyrna Beach, Florida. I liked the fact that they were very professional and trustworthy. … I also appreciated the extra help that they always gave me—helping me fix drapes/shades, cleaning the grill, and making beds! … They are wonderful people and will leave your rental in immaculate condition!",
     property: "3BR/3BA beach home"
+  },
+  {
+    name: "Delaney W",
+    role: "Condo owner",
+    source: "google",
+    rating: 5,
+    text: "Our experience with Dazzle Divas has been absolutely spectacular. The first time we used them was because our prior house cleaners canceled on us last minute. They stepped in and did a wonderful job and has ever since. We love Dazzle Divas for our condo in New Smyrna and would highly recommend them!",
+    property: "New Smyrna Beach"
+  },
+  {
+    name: "KBS",
+    role: "Google review",
+    source: "google",
+    rating: 5,
+    text: "We have had great experience with Dazzle Divas. Jay and Vikki are prompt, professional and pay special attention to detail. They go above and beyond and are open to whatever your needs might be. We appreciate their flexibility and thoroughness. We highly recommend them.",
+    property: "Volusia County"
   },
   {
     name: "Jeff Thompson",
@@ -101,7 +118,7 @@ function Review({ review, featured = false }) {
 }
 
 export default function TestimonialsSection() {
-  const [darnell, sueAnn, jeff, sarah, mike, jennifer] = testimonials;
+  const [darnell, sueAnn, delaney, kbs, jeff, sarah, mike, jennifer] = testimonials;
 
   return (
     <section id="testimonials" className="bg-diva-sand-100 py-20 md:py-28">
@@ -110,11 +127,17 @@ export default function TestimonialsSection() {
         <p className="mb-10 mt-5 text-lead text-slate-600">
           Real reviews from property managers, hosts, and guests across Volusia County.
         </p>
+        <a href="/reviews" className="-mt-6 mb-10 inline-flex min-h-11 items-center gap-2 font-semibold text-slate-900 hover:underline">
+          <span className="flex gap-0.5 text-diva-gold-500" aria-hidden>
+            {Array.from({ length: 5 }, (_, index) => <Star key={index} size={16} fill="currentColor" />)}
+          </span>
+          5.0 on Google
+        </a>
         <div className="grid gap-x-12 lg:grid-cols-[1.2fr_1fr] xl:gap-x-20">
           <Review review={darnell} featured />
           <div className="grid divide-y divide-diva-sand-200">
-            <Review review={sarah} />
-            <Review review={jennifer} />
+            <Review review={delaney} />
+            <Review review={kbs} />
           </div>
         </div>
         <details className="group mt-6 border-y border-diva-sand-200">
@@ -122,8 +145,8 @@ export default function TestimonialsSection() {
             More reviews from guests and property managers
             <ChevronDown aria-hidden className="shrink-0 group-open:rotate-180" />
           </summary>
-          <div className="grid gap-x-10 lg:grid-cols-[1.5fr_1fr_1fr]">
-            {[sueAnn, jeff, mike].map((review) => <Review key={review.name} review={review} />)}
+          <div className="grid gap-x-10 lg:grid-cols-3">
+            {[sueAnn, jeff, sarah, mike, jennifer].map((review) => <Review key={review.name} review={review} />)}
           </div>
         </details>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6">

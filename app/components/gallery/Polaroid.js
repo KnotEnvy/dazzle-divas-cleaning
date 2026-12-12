@@ -186,8 +186,19 @@ export function PolaroidBack({ item, variant = 'modal', className = '' }) {
       {/* Main back content */}
       {hasBefore ? (
         <div className="my-2.5 flex min-h-0 flex-1 flex-col justify-between gap-2.5 [@media(max-height:500px)]:my-1.5 [@media(max-height:500px)]:gap-1.5">
-          {/* object-contain matte so vertical before photos (like the dirty sink) read completely */}
+          {/* Full photo stays readable (contain) over a soft blurred fill of itself, so
+              portrait before shots never sit between flat letterbox bars. */}
           <div className="relative min-h-0 flex-1 overflow-hidden rounded-[2px] border-[3px] border-white bg-[#e7ded0] shadow-sm ring-1 ring-black/10">
+            <Image
+              src={item.before.src}
+              alt=""
+              aria-hidden="true"
+              fill
+              loading="lazy"
+              draggable={false}
+              sizes={BEFORE_IMAGE_SIZES[variant] || BEFORE_IMAGE_SIZES.modal}
+              className="scale-110 object-cover object-center opacity-70 blur-xl"
+            />
             <Image
               src={item.before.src}
               alt={item.before.alt}

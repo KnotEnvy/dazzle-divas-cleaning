@@ -139,7 +139,7 @@ export default function PolaroidModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 h-[100dvh] w-full overflow-y-auto overscroll-contain"
+      className="fixed inset-0 z-[70] h-[100dvh] w-full overflow-y-auto overscroll-contain"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -219,7 +219,7 @@ export default function PolaroidModal({
                 aria-pressed={isFlipped}
                 aria-describedby={cardDescId}
                 data-testid="polaroid-modal-card-button"
-                className="group block w-full cursor-pointer rounded-[5px] text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-diva-pink-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#041827]"
+                className="group block w-full cursor-pointer rounded-[5px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-4 focus-visible:ring-offset-[#041827]"
               >
                 <motion.div
                   key={item.id}
