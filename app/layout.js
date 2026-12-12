@@ -16,6 +16,7 @@ const display = Fraunces({
   display: "swap",
 });
 
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 const SITE_URL = "https://www.dazzledivascleaning.com";
 const BUSINESS_NAME = "Dazzle Divas Cleaning";
 const BUSINESS_LEGAL_NAME = "Dazzle Divas Cleaning LLC";
@@ -366,6 +367,29 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        {GA_ID && (
+          // Queue config before any events, even while React is still downloading.
+          // Analytics takes over delegated link tracking after hydration.
+          <script
+            id="ga4-init"
+            data-id={GA_ID}
+            dangerouslySetInnerHTML={{ __html: `
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = function () { window.dataLayer.push(arguments); };
+              gtag('js', new Date());
+              gtag('config', document.currentScript.dataset.id, {
+                send_page_view: true
+              });
+
+              window.pendingAnalyticsLinks = [];
+              window.captureAnalyticsLink = function (event) {
+                var link = event.target.closest?.('a[href]');
+                if (link) window.pendingAnalyticsLinks.push([link.getAttribute('href'), location.pathname]);
+              };
+              document.addEventListener('click', window.captureAnalyticsLink, true);
+            ` }}
+          />
+        )}
         <link rel="preconnect" href="https://api.emailjs.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://api.emailjs.com" />
       </head>

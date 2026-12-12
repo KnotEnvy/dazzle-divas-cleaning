@@ -27,15 +27,14 @@ function isReviewHref(href) {
   }
 }
 
-function trackReviewClick(target) {
-  const link = target.closest?.('a[href]');
-  if (!link) return;
-  const href = link.getAttribute('href') || '';
-  if (!isReviewHref(href)) return;
-  track(EVENTS.REVIEW_CLICK, {
-    destination: href,
-    location: window.location.pathname,
-  });
+function trackLink(href, location) {
+  let event;
+  if (href.startsWith('tel:')) event = EVENTS.CALL_CLICK;
+  else if (href.startsWith('mailto:')) event = EVENTS.EMAIL_CLICK;
+  else if (isReviewHref(href)) event = EVENTS.REVIEW_CLICK;
+  else return;
+
+  track(event, { destination: href, location });
 }
 
 /**
@@ -51,18 +50,16 @@ function trackReviewClick(target) {
  */
 export default function Analytics() {
   useEffect(() => {
+    if (window.captureAnalyticsLink) {
+      document.removeEventListener('click', window.captureAnalyticsLink, true);
+      for (const [href, path] of window.pendingAnalyticsLinks) trackLink(href, path);
+      delete window.captureAnalyticsLink;
+      delete window.pendingAnalyticsLinks;
+    }
+
     const onClick = (e) => {
-      const link = e.target.closest?.('a[href^="tel:"], a[href^="mailto:"]');
-      if (!link) {
-        trackReviewClick(e.target);
-        return;
-      }
-      const href = link.getAttribute('href') || '';
-      const isCall = href.startsWith('tel:');
-      track(isCall ? EVENTS.CALL_CLICK : EVENTS.EMAIL_CLICK, {
-        destination: href,
-        location: window.location.pathname,
-      });
+      const link = e.target.closest?.('a[href]');
+      if (link) trackLink(link.getAttribute('href'), window.location.pathname);
     };
 
     document.addEventListener('click', onClick, { capture: true });
@@ -74,23 +71,12 @@ export default function Analytics() {
       <VercelAnalytics />
       <SpeedInsights />
 
-      {GA_ID ? (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-            strategy="afterInteractive"
-          />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              window.gtag = gtag;
-              gtag('js', new Date());
-              gtag('config', '${GA_ID}', { send_page_view: true });
-            `}
-          </Script>
-        </>
-      ) : null}
+      {GA_ID && (
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`}
+          strategy="lazyOnload"
+        />
+      )}
     </>
   );
 }
