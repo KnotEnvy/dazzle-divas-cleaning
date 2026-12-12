@@ -9,25 +9,23 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
-import dynamic from 'next/dynamic';
 import {
   AnimatePresence,
   LayoutGroup,
   motion,
+  useIsPresent,
   useReducedMotion,
 } from 'framer-motion';
 import { Layers } from 'lucide-react';
 import { GALLERY_ITEMS } from './galleryData';
 import { PolaroidFront, isPortraitItem } from './Polaroid';
+import PolaroidModal from './PolaroidModal';
 import PolaroidStack from './PolaroidStack';
 import {
   buildGalleryHands,
   getPolaroidScatter,
   getTabletopHeights,
 } from './scatter';
-
-// Lazy-load the modal so mobile visitors and initial page load never parse modal JS
-const PolaroidModal = dynamic(() => import('./PolaroidModal'), { ssr: false });
 
 const emptySubscribe = () => () => {};
 
@@ -186,6 +184,7 @@ function TablePrint({
   const descId = `${instanceId}-desc-${item.id}`;
   const portrait = isPortraitItem(item);
 
+  const isPresent = useIsPresent();
   const downPosRef = useRef(null);
   const draggedRef = useRef(false);
   const suppressClickUntilRef = useRef(0);
@@ -259,6 +258,7 @@ function TablePrint({
     <button
       type="button"
       draggable={false}
+      disabled={!isPresent}
       onClick={handleButtonClick}
       aria-describedby={descId}
       aria-haspopup="dialog"
@@ -411,6 +411,8 @@ export default function PolaroidTable({
   const instanceId = useId();
   const handStatusId = `${instanceId}-hand-status`;
   const tableRef = useRef(null);
+  const stackCardRef = useRef(null);
+  const dealRef = useRef(null);
 
   const [handIndex, setHandIndex] = useState(0);
   const [dealGeneration, setDealGeneration] = useState(0);
@@ -448,8 +450,13 @@ export default function PolaroidTable({
   useEffect(() => {
     if (wasOpenRef.current && !isModalOpen) {
       const target = originalTriggerRef.current;
-      if (target && typeof target.focus === 'function' && target.offsetParent !== null) {
-        target.focus();
+      // Crossing a breakpoint can replace the trigger or switch to the mobile stack.
+      const print = Array.from(tableRef.current.querySelectorAll('[data-polaroid-id]'))
+        .find((button) => button.dataset.polaroidId === target?.dataset.polaroidId);
+      if (stackCardRef.current?.offsetParent) {
+        stackCardRef.current.focus();
+      } else {
+        (print || dealRef.current)?.focus();
       }
       originalTriggerRef.current = null;
     }
@@ -601,6 +608,7 @@ export default function PolaroidTable({
         {/* Mobile (<768px): frameless fanned swipeable stack directly on the section surface */}
         <div className="md:hidden">
           <PolaroidStack
+            cardRef={stackCardRef}
             items={items}
             reducedMotion={prefersReducedMotion}
             onAnnounce={setTableAnnouncement}
@@ -710,6 +718,7 @@ export default function PolaroidTable({
 
             <button
               type="button"
+              ref={dealRef}
               onClick={handleDealNextHand}
               aria-describedby={handStatusId}
               data-testid="polaroid-deal-button"
@@ -738,23 +747,21 @@ export default function PolaroidTable({
       </div>
 
       {/* Backdrop fade (lightened ~4px blur so the dark navy table stays readable behind) */}
-      {isTabletOrDesktop && (
-        <AnimatePresence>
-          {isModalOpen && (
-            <motion.div
-              key="polaroid-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0.14 : 0.22 }}
-              aria-hidden="true"
-              className="pointer-events-none fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-[4px]"
-            />
-          )}
-        </AnimatePresence>
-      )}
+      <AnimatePresence>
+        {isModalOpen && (
+          <motion.div
+            key="polaroid-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.14 : 0.22 }}
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-[4px]"
+          />
+        )}
+      </AnimatePresence>
 
-      {/* Picked-up Polaroid Modal Dialog (browses all items; lazy-loaded on pickup) */}
+      {/* Picked-up Polaroid Modal Dialog (browses all items; images load on pickup) */}
       {activeItem && (
         <PolaroidModal
           item={activeItem}
@@ -775,10 +782,6 @@ export default function PolaroidTable({
       )}
     </div>
   );
-
-  if (!isTabletOrDesktop) {
-    return galleryContent;
-  }
 
   return <LayoutGroup id={instanceId}>{galleryContent}</LayoutGroup>;
 }

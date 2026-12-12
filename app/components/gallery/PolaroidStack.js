@@ -62,6 +62,7 @@ export default function PolaroidStack({
   items,
   reducedMotion,
   onAnnounce,
+  cardRef,
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -239,6 +240,7 @@ export default function PolaroidStack({
           <button
             type="button"
             draggable={false}
+            ref={cardRef}
             onClick={handleCardTap}
             aria-pressed={isFlipped}
             aria-describedby={cardDescId}
