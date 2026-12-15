@@ -1,12 +1,14 @@
 {
   "handoff": {
     "version": "1.4",
-    "generatedAt": "2026-12-12",
+    "generatedAt": "2026-12-15",
     "generatedBy": "Codex",
     "audience": "Next engineering/SEO team taking over site enhancements",
     "companionDocs": {
-      "REVAMP-PLAN.md": "What and when — phases, status, open questions",
-      "AGENTS.md": "How — architecture, conventions, RSC boundary rules, decisions not to undo"
+      "REVAMP-PLAN.md": "Historical Phase 0–4 record — phases, status, open questions",
+      "AGENTS.md": "How — architecture, conventions, RSC boundary rules, decisions not to undo",
+      "docs/motion.md": "Motion system and the two home versions (golden / flight)",
+      "docs/agents.md": "Agent-readiness endpoints, WebMCP, MCP server, and smoke tests"
     },
     "readFirst": [
       "invariants — several things that look like bugs are deliberate decisions",
@@ -40,8 +42,14 @@
     }
   },
   "currentState": {
-    "lastDeployedCommit": "da2d0a6 — PR #7, defer GA4 and upgrade Next.js to 16.5.1",
+    "lastDeployedCommit": "da2d0a6 — PR #7, defer GA4 and upgrade Next.js to 16.5.1 (c0d40b2 merged PR #8 sitewide speed optimization to master)",
     "lastDeployedDate": "2026-12-12",
+    "redesign20261215": {
+      "date": "2026-12-15",
+      "published": false,
+      "status": "Awaiting the owner's choice between the two home page versions; nothing from this redesign has been published to production.",
+      "summary": "Dual-version home redesign (app/versions/golden 'Golden Hour' and app/versions/flight 'Full Flight', selected by site.version.js / NEXT_PUBLIC_SITE_VERSION), shared butterfly mascot and motion engine (Reveal moves without opacity changes; MagneticButton moves only its label; ParallaxLayer removed), redesigned inner pages with /services and /cleaning hubs plus /services/move-in-move-out-cleaning, and the agent-readiness layer (app/lib/business-facts.mjs, /llms.txt, /llms-full.txt, proxy.js Markdown negotiation, /mcp, server card, /.well-known/ard.json, WebMCP). Removed aggregateRating and Review markup from JSON-LD on 2026-12-15."
+    },
     "branchInProgress": "perf/sitewide-speed-optimization — remove Framer Motion from initial bundles, defer Polaroid gallery, fix marketing hero LCP, switch Fraunces to static 400, optimize images/icons",
     "buildStatus": "Sitewide performance pass on Node 24.21.0 with Webpack passed lint, all 12 mocked quote tests, and the production build. All 27 sitemap URLs returned 200 with one H1, unchanged metadata, and raw-HTML JSON-LD. Zero console/page errors and zero horizontal overflow at 375px and 1366px. Verified no-JS H1 visibility across all templates plus mobile stack, desktop deal, modal flip/close, FAQ search, and CompareServices dialog.",
     "securityAdvisory": "2026-12-12 production dependency audit on b711091 found one moderate package (Next.js, seven advisories). Zero after the 16.5.1 upgrade. Development dependencies still have seven moderate findings and one critical cross-spawn finding.",
@@ -248,8 +256,8 @@
         },
         {
           "task": "Re-source review markup from Google reviews",
-          "status": "DONE 2026-09-26 — the three Review objects are the real Google reviews with datePublished; aggregateRating mirrors the profile (5.0 / 3). Keep in sync as reviews arrive. This markup will never earn review stars (self-serving per Google); its value is for AI crawlers.",
-          "file": "app/layout.js",
+          "status": "UPDATED 2026-12-15 — rating and review markup (aggregateRating and Review) was removed from JSON-LD on 2026-12-15 because Google forbids marking up ratings copied from another site; the visible reviews on the page and the Google link stay. (Previously re-sourced 2026-09-26 in app/layout.js; JSON-LD is now built in app/lib/structured-data.mjs.)",
+          "file": "app/lib/structured-data.mjs",
           "owner": "engineering"
         },
         {
@@ -389,36 +397,42 @@
   ],
   "architecture": {
     "entryPoints": {
-      "home": "app/page.js -> app/components/Main.js -> home/ sections and FAQ.js inside Layout",
+      "home": "app/page.js -> #version/Home (app/versions/golden/Home.js or app/versions/flight/Home.js) inside Layout",
       "marketingPages": "app/(marketing)/layout.jsx -> PageShell (SiteHeader + Footer + StickyQuotePill)",
       "note": "Home uses home/HomeHeader.js with untinted glass. Marketing pages retain shell/SiteHeader.js."
     },
     "keyFiles": {
-      "app/layout.js": "Root metadata, title template, LocalBusiness + WebSite + Organization JSON-LD (plain script tags)",
+      "site.version.js": "Selects default home version ('golden' or 'flight'); overridden by NEXT_PUBLIC_SITE_VERSION and aliased via #version/* in next.config.js",
+      "app/layout.js": "Root metadata, title template, LocalBusiness + WebSite JSON-LD (plain script tag from app/lib/structured-data.mjs, no aggregateRating/review markup and no separate Organization node), ARD <link>, ButterflyCompanion, Analytics, WebMcpTools",
       "app/page.js": "Server component. Computes lastYear, sets revalidate = 86400",
       "app/components/Analytics.js": "GA4 + Vercel Analytics + Speed Insights + delegated click tracking",
       "app/lib/analytics.js": "track() helper and EVENTS map",
       "app/api/quote/route.js": "Server-side lead capture — validation, honeypot, IP rate limit, logging, optional webhook",
       "app/components/ContactForm.js": "Posts exclusively to /api/quote; optional Turnstile widget; preserves input on failure. Server dispatch lives in app/lib/quote-handler.mjs.",
-      "app/robots.js": "Explicitly allows AI/LLM crawlers",
-      "app/sitemap.js": "Enumerates all page routes; imports the guides registry so guides self-register",
+      "app/robots.txt/route.js": "Explicitly allows AI/LLM crawlers in one group with Content-Signal",
+      "app/sitemap.js": "Enumerates all 30 page routes; imports the guides registry so guides self-register",
       "app/components/guides/guides.js": "Single source of truth for /guides — slug, title, description, lastReviewed, readingMinutes. Add a guide here + a page.jsx; llms.txt is generated.",
       "app/review/route.js": "302 to the Google write-a-review link. Route handler, not a page — keep out of sitemap/llms.txt; link with plain <a>, not next/link",
       "app/reviews/route.js": "302 to the Google Maps profile by place ID",
       "docs/review-engine.md": "Owner playbook: short links, post-job ask flow, SMS/email templates, GBP completeness checklist",
       "app/lib/business-facts.mjs": "Single facts source for JSON-LD, robots.txt, llms.txt, Markdown, WebMCP and the MCP server. See docs/agents.md",
+      "proxy.js": "Markdown content negotiation for Accept: text/markdown requests (rewrites to app/md/[[...path]]/route.js)",
+      "app/mcp/route.js": "Read-only Streamable HTTP MCP server; server card at app/mcp/server-card/route.js; ARD manifest at app/api/agent/ai-catalog/route.js (/.well-known/ard.json)",
       "app/manifest.js": "Web app manifest",
       "AGENTS.md": "Conventions and decisions — read before editing anything",
-      "app/components/home/": "Main.js composes server sections. HomeHeader, CompareServices, GallerySection, MobileActions and FAQAccordion handle interaction. Keep hero text visible without JavaScript. Pass lastYear to BenefitsSection and ServicesSection for the comparison dialog."
+      "app/versions/": "golden/ (Golden Hour) and flight/ (Full Flight) home pages sharing HomeHeader, GallerySection, FAQ, MobileActions, Layout/Footer, and data arrays in app/components/home/."
     },
     "routes": [
       "/",
+      "/services",
       "/services/vacation-rental-turnover",
       "/services/emergency-cleaning",
       "/services/property-management",
       "/services/residential-house-cleaning",
       "/services/deep-cleaning",
       "/services/eco-friendly-cleaning",
+      "/services/move-in-move-out-cleaning",
+      "/cleaning",
       "/cleaning/ormond-beach",
       "/cleaning/daytona-beach",
       "/cleaning/new-smyrna-beach",
