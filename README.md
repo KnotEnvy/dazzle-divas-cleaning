@@ -35,6 +35,8 @@ Builds and development explicitly use Webpack because Turbopack rejects the exis
 
 The site shares inner marketing pages while [`site.version.js`](site.version.js) selects which home page ships (`golden` = Golden Hour calm editorial, `flight` = Full Flight scroll film).
 
+Golden Hour is the live version (the owner's choice, December 2026). Full Flight is kept on purpose: the owner wants to reuse its motion for the reviews and photos later, so do not delete `app/versions/flight/` or its assets as unused code.
+
 Preview or run either version in dev:
 
 ```bash
