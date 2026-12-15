@@ -53,11 +53,11 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Vacation Rental & House Cleaning in Volusia County, FL | Dazzle Divas",
+      "Airbnb & Vacation Rental Cleaning, Volusia FL | Dazzle Divas Cleaning",
     template: "%s | Dazzle Divas Cleaning",
   },
   description:
-    "Volusia County's trusted cleaning service since 2018. Vacation rental turnovers, Airbnb cleaning & residential. Licensed, insured, 5-star rated.",
+    "Airbnb, VRBO and vacation rental turnovers plus house cleaning across Volusia County since 2018. Licensed, insured, photo-verified. Quotes within 24 hours.",
   applicationName: BUSINESS_NAME,
   generator: "Next.js",
   referrer: "origin-when-cross-origin",

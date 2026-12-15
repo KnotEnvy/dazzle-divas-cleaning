@@ -229,6 +229,60 @@ const sections = [
     ),
   },
   {
+    id: 'zoning-maps',
+    title: 'Where to find the official zoning map',
+    content: (
+      <>
+        <p>
+          Each map below shows which zoning district a parcel sits in. It does not tell you whether
+          short stays are allowed there. Take the district name back to the city rules above, or
+          ask the planning staff, before you list.
+        </p>
+        <ul>
+          <li>
+            <strong>Unincorporated Volusia, including Ormond-by-the-Sea:</strong> the county&apos;s{' '}
+            <a href="https://www.volusia.org/services/growth-and-resource-management/planning-and-development/mapping-and-addressing/grm-interactive-map.stml">
+              GRM Interactive Map
+            </a>{' '}
+            shows zoning and future land use. Search by address or parcel number and open the
+            Land_Use_Zoning layer.
+          </li>
+          <li>
+            <strong>Daytona Beach:</strong> the city&apos;s{' '}
+            <a href="https://www.daytonabeach.gov/277/Maps">Maps page</a> lists its zoning map with
+            the other city GIS maps.
+          </li>
+          <li>
+            <strong>Ormond Beach:</strong>{' '}
+            <a href="https://www.ormondbeach.org/251/Zoning-Districts-Maps">Zoning Districts &amp; Maps</a>{' '}
+            has an interactive zoning map and a separate map for each district.
+          </li>
+          <li>
+            <strong>New Smyrna Beach:</strong> the city&apos;s{' '}
+            <a href="https://www.cityofnsb.com/236/Maps-GIS-Data">Maps &amp; GIS Data</a> page has
+            the zoning map as an interactive map and a PDF.
+          </li>
+          <li>
+            <strong>Daytona Beach Shores:</strong>{' '}
+            <a href="https://www.dbshores.org/172/Zoning-Future-Land-Use-Maps">Zoning &amp; Future Land Use Maps</a>{' '}
+            links the city&apos;s zoning maps. The city says they are for reference and that the
+            official maps are kept in the City Clerk&apos;s office.
+          </li>
+          <li>
+            <strong>Port Orange:</strong> the city&apos;s{' '}
+            <a href="https://www.port-orange.org/QuickLinks.aspx?CID=55">Zoning Tools &amp; Assistance</a>{' '}
+            page links a zoning map PDF.
+          </li>
+          <li>
+            <strong>Ponce Inlet:</strong> we did not find a published zoning map on the town&apos;s
+            website. The rental rules above already name the buildings where short stays are
+            allowed, so confirm with the town before you list.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
     id: 'before-you-list',
     title: 'A checklist before you list or buy',
     content: (
@@ -248,7 +302,15 @@ const sections = [
         <p>
           Inspection coming up? Our{' '}
           <Link href="/services/emergency-cleaning">emergency and same-day service</Link> includes
-          pre-inspection cleans.
+          pre-inspection cleans. Once you are licensed, our{' '}
+          <Link href="/services/vacation-rental-turnover">vacation rental turnover</Link> service
+          handles the cleaning between guests, and owners with three or more units can use our{' '}
+          <Link href="/services/property-management">property management</Link> plans. Still
+          choosing a cleaner? Read{' '}
+          <Link href={guidePath('how-to-hire-vacation-rental-cleaner-volusia')}>
+            how to hire a vacation rental cleaner
+          </Link>
+          .
         </p>
       </>
     ),
@@ -345,6 +407,36 @@ const sources = [
     title: 'Rental Permit Information',
     publisher: 'Town of Ponce Inlet',
     href: 'https://ponce-inlet.org/421/Rental-Permit-Information',
+  },
+  {
+    title: 'GRM Interactive Map',
+    publisher: 'Volusia County',
+    href: 'https://www.volusia.org/services/growth-and-resource-management/planning-and-development/mapping-and-addressing/grm-interactive-map.stml',
+  },
+  {
+    title: 'Maps',
+    publisher: 'City of Daytona Beach',
+    href: 'https://www.daytonabeach.gov/277/Maps',
+  },
+  {
+    title: 'Zoning Districts & Maps',
+    publisher: 'City of Ormond Beach',
+    href: 'https://www.ormondbeach.org/251/Zoning-Districts-Maps',
+  },
+  {
+    title: 'Maps & GIS Data',
+    publisher: 'City of New Smyrna Beach',
+    href: 'https://www.cityofnsb.com/236/Maps-GIS-Data',
+  },
+  {
+    title: 'Zoning & Future Land Use Maps',
+    publisher: 'City of Daytona Beach Shores',
+    href: 'https://www.dbshores.org/172/Zoning-Future-Land-Use-Maps',
+  },
+  {
+    title: 'Zoning Tools & Assistance',
+    publisher: 'City of Port Orange',
+    href: 'https://www.port-orange.org/QuickLinks.aspx?CID=55',
   },
 ];
 

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import ServiceHero from '../../components/service/ServiceHero';
 import FAQAccordion from '../../components/faq/FAQAccordion';
 import CTABand from '../../components/service/CTABand';
@@ -155,7 +156,22 @@ export default function FAQPage() {
       <ServiceHero
         eyebrow="Help Center"
         title="Vacation rental cleaning FAQ"
-        subtitle="Everything Volusia County hosts ask about vacation rental cleaning — booking, scope, pricing, local quirks, and 24/7 dispatch. Search or filter by category below."
+        subtitle={
+          <>
+            Everything Volusia County hosts ask about vacation rental cleaning: booking, scope,
+            pricing, local quirks, and 24/7 dispatch. Search or filter by category below. Prices
+            are on our <Link href="/pricing" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">pricing page</Link>, the{' '}
+            <Link href="/services/vacation-rental-turnover" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">turnover service</Link>{' '}
+            and <Link href="/services/emergency-cleaning" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">same-day cleaning</Link>{' '}
+            pages cover each service in full, and the towns we serve are on our{' '}
+            <Link href="/cleaning" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">service areas</Link> page. Hiring a cleaner for the
+            first time? Start with{' '}
+            <Link href="/guides/how-to-hire-vacation-rental-cleaner-volusia" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">
+              how to hire a vacation rental cleaner
+            </Link>
+            .
+          </>
+        }
         image="/images/cleanSink_divas.jpg"
         imageAlt="Clean kitchen sink in a vacation rental"
         breadcrumbs={breadcrumbs}
