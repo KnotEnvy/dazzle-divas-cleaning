@@ -132,7 +132,7 @@ export default function RootLayout({ children }) {
     // The inline script below may add data-motion before React hydrates.
     <html lang="en" data-version={process.env.NEXT_PUBLIC_SITE_VERSION} suppressHydrationWarning>
       <head>
-        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json" />
+        <link rel="ard" href="/.well-known/ard.json" type="application/ai-catalog+json" />
         {/* Motion off by choice, or for automated browsers: agents then get every
             chapter laid out and readable at once. Set dazzle-motion to "on" in
             localStorage to test motion with Playwright. */}

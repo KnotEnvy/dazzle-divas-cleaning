@@ -283,5 +283,6 @@ test('server card matches the ext-server-card schema; catalog points at it', asy
   assert.equal(catalog.specVersion, '0.9');
   assert.equal(catalog.entries[0].type, 'application/mcp-server-card+json');
   assert.equal(catalog.entries[0].url, serverCard().remotes[0].url + '/server-card');
+  assert.ok(catalog.entries[0].representativeQueries.length >= 2 && catalog.entries[0].representativeQueries.length <= 5);
   assert.match(catalog.entries[0].identifier, /^urn:air:www\.dazzledivascleaning\.com:[^:]+:mcp$/);
 });

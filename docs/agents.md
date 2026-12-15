@@ -29,7 +29,7 @@ the count and the review list disagree.
 | Same pages with `Accept: text/markdown` | The same Markdown, by content negotiation | `proxy.js` |
 | `/mcp` | Read-only MCP server (Streamable HTTP; 2026-07-28 and 2025-era clients) | `app/mcp/route.js` |
 | `/mcp/server-card` | MCP Server Card (also at `/.well-known/mcp/server-card.json`) | `app/mcp/server-card/route.js` |
-| `/.well-known/ai-catalog.json` | AI Catalog v0.9 listing the server card | `app/api/agent/ai-catalog/route.js` |
+| `/.well-known/ard.json` (old path: `ai-catalog.json`) | ARD manifest (AI Catalog v0.9) listing the server card | `app/api/agent/ai-catalog/route.js` |
 
 HTML pages with a Markdown version send `Link: <canonical>; rel="canonical", <path.md>; rel="alternate"`.
 Home also links `llms.txt` and the AI catalog. `proxy.js` runs only when a request's Accept header

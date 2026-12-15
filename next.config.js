@@ -37,6 +37,7 @@ const nextConfig = {
         { source: "/:slug.md", destination: "/md/:slug" },
         { source: "/:section/:slug.md", destination: "/md/:section/:slug" },
         // Agent discovery files, served by route handlers.
+        { source: "/.well-known/ard.json", destination: "/api/agent/ai-catalog" },
         { source: "/.well-known/ai-catalog.json", destination: "/api/agent/ai-catalog" },
         // Old draft path still checked by some scanners; same card, no old fields.
         { source: "/.well-known/mcp/server-card.json", destination: "/mcp/server-card" },
@@ -51,7 +52,7 @@ const nextConfig = {
       ? [{ source: "/:path*", headers: [{ key: "Origin-Trial", value: process.env.WEBMCP_OT_TOKEN }] }]
       : [];
     const home = '</llms.txt>; rel="describedby"; type="text/plain", ' +
-      '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", ';
+      '</.well-known/ard.json>; rel="ard"; type="application/ai-catalog+json", ';
     return [
       ...originTrial,
       // Pages with a Markdown version: advertise it, and vary on Accept,

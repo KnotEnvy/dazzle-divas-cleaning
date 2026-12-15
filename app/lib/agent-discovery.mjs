@@ -8,6 +8,9 @@
 // - AI Catalog: github.com/Agent-Card/ai-catalog specification v0.9
 //   (specVersion "0.9"; entries need identifier, type, and url or data;
 //   identifiers use urn:air:{publisher}:{name}[:{kind}]).
+// - Agentic Resource Discovery (agenticresourcediscovery.org): the same
+//   manifest at /.well-known/ard.json with rel="ard". representativeQueries
+//   (2 to 5) are what ARD registries index. ai-catalog.json is the old path.
 
 import { SITE_URL, business } from './business-facts.mjs';
 
@@ -50,6 +53,13 @@ export function aiCatalog() {
         type: SERVER_CARD_TYPE,
         url: SERVER_CARD_URL,
         description: MCP_DESCRIPTION,
+        representativeQueries: [
+          'How much does Airbnb turnover cleaning cost in Daytona Beach?',
+          'Who cleans vacation rentals in New Smyrna Beach or Ormond Beach?',
+          'Find a licensed and insured cleaner in Volusia County, Florida',
+          'Does Dazzle Divas Cleaning serve my town?',
+          'How do I request a house cleaning quote in Volusia County?',
+        ],
         tags: ['cleaning', 'vacation rental', 'Volusia County', 'Florida', 'local business'],
       },
     ],
