@@ -1,28 +1,29 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { Plus, Minus, Search } from 'lucide-react';
-import Reveal from '../motion/Reveal';
+import { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
+import { Plus, Search } from 'lucide-react';
+import Perch from '../butterfly/Perch';
+import { wakeEngine } from '../motion/engine';
+
+const ALL = 'All';
+const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export default function FAQAccordion({ items, categories }) {
-  const allLabel = 'All';
-  const [activeCategory, setActiveCategory] = useState(allLabel);
+  const [activeCategory, setActiveCategory] = useState(ALL);
   const [query, setQuery] = useState('');
   const [openKey, setOpenKey] = useState(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return items.filter((item) => {
-      const matchesCategory =
-        activeCategory === allLabel || item.category === activeCategory;
-      if (!matchesCategory) return false;
-      if (!q) return true;
-      return (
-        item.question.toLowerCase().includes(q) ||
-        item.answer.toLowerCase().includes(q)
-      );
+      if (activeCategory !== ALL && item.category !== activeCategory) return false;
+      return !q || item.question.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q);
     });
   }, [items, activeCategory, query]);
+
+  // The butterfly flies to whichever answer is open.
+  useEffect(() => { wakeEngine(); }, [openKey]);
 
   const ldJson = {
     '@context': 'https://schema.org',
@@ -38,118 +39,107 @@ export default function FAQAccordion({ items, categories }) {
   };
 
   return (
-    <section className="py-16 md:py-20 bg-white">
+    <section className="bg-white py-14 md:py-20 lg:py-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ldJson) }}
       />
-      <div className="container mx-auto px-6 max-w-4xl">
-        <Reveal>
+      <div className="container mx-auto grid gap-x-16 px-6 lg:grid-cols-[21rem_minmax(0,1fr)] xl:gap-x-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <div className="relative">
-            <Search
-              size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-              aria-hidden
-            />
+            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search frequently asked questions..."
-              className="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-diva-pink-400 focus:ring-2 focus:ring-diva-pink-200 outline-none transition-all"
+              className="quote-field min-h-12 border-slate-400 pl-11"
               aria-label="Search FAQ"
             />
           </div>
-        </Reveal>
 
-        <Reveal delay={0.1}>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {[allLabel, ...categories].map((cat) => {
+          <div role="group" aria-label="Filter by topic" className="mt-5 flex flex-wrap gap-x-6 gap-y-1 lg:mt-8 lg:block">
+            {[ALL, ...categories].map((cat) => {
               const active = cat === activeCategory;
+              const count = cat === ALL ? items.length : items.filter((item) => item.category === cat).length;
               return (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    active
-                      ? 'bg-diva-pink-700 text-white shadow-glow-pink'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
                   aria-pressed={active}
+                  className={`flex min-h-11 items-center gap-2 lg:w-full lg:justify-between lg:border-b lg:border-slate-200 ${
+                    active ? 'font-semibold text-diva-pink-700' : 'text-slate-700 hover:text-slate-900'
+                  }`}
                 >
-                  {cat}
+                  <span className={active ? 'underline decoration-2 underline-offset-[6px]' : ''}>{cat}</span>
+                  <span aria-hidden className={`text-sm tabular-nums ${active ? 'text-diva-pink-700' : 'text-slate-500'}`}>{count}</span>
                 </button>
               );
             })}
           </div>
-        </Reveal>
+        </div>
 
-        <div className="mt-10 space-y-3">
+        <div className="mt-8 lg:mt-0">
+          <p role="status" className="sr-only">
+            {filtered.length} {filtered.length === 1 ? 'question' : 'questions'} shown
+          </p>
           {filtered.length === 0 && (
-            <div className="text-center py-12 text-slate-500">
-              No questions match your search. Try a different term or category.
+            <div className="py-10 text-center text-slate-700">
+              <Image
+                src="/images/story/pieces/real-crab-solo.webp"
+                alt=""
+                width={1000}
+                height={507}
+                sizes="220px"
+                className="mx-auto h-auto w-[220px]"
+              />
+              <p className="mt-6">No questions match your search. Try a different term or category.</p>
             </div>
           )}
-          {filtered.map((item) => {
+          {filtered.map((item, i) => {
             const key = item.question;
             const isOpen = openKey === key;
-            const slug = key
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, '-')
-              .replace(/^-|-$/g, '');
+            const slug = slugify(key);
+            const newTopic = item.category && item.category !== filtered[i - 1]?.category;
             return (
-              <div
-                key={key}
-                id={slug}
-                className={`rounded-2xl border transition-colors ${
-                  isOpen
-                    ? 'border-diva-pink-300 bg-diva-pink-50/30'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
-              >
-                <button
-                  type="button"
-                  id={`${slug}-trigger`}
-                  className="w-full flex items-start justify-between gap-4 px-6 py-5 text-left"
-                  onClick={() => setOpenKey(isOpen ? null : key)}
-                  aria-expanded={isOpen}
-                  aria-controls={`${slug}-panel`}
-                >
-                  <span className="flex flex-col gap-1">
-                    {item.category && (
-                      <span className="eyebrow">
-                        {item.category}
-                      </span>
-                    )}
-                    <span className="text-base md:text-lg font-semibold text-slate-900">
+              <div key={key}>
+                {newTopic && <p className={`eyebrow pb-3 ${i ? 'pt-12' : ''}`}>{item.category}</p>}
+                <div id={slug} className={`scroll-mt-28 border-t border-slate-200 ${newTopic ? 'border-slate-400' : ''}`}>
+                  <button
+                    type="button"
+                    id={`${slug}-trigger`}
+                    className="group flex w-full items-start justify-between gap-5 py-5 text-left md:py-6"
+                    onClick={() => setOpenKey(isOpen ? null : key)}
+                    aria-expanded={isOpen}
+                    aria-controls={`${slug}-panel`}
+                  >
+                    <span className="font-display text-xl leading-snug text-slate-900 group-hover:text-diva-pink-700 md:text-2xl">
                       {item.question}
                     </span>
-                  </span>
-                  <span
-                    className={`flex-shrink-0 mt-1 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
-                      isOpen
-                        ? 'bg-diva-pink-500 text-white'
-                        : 'bg-slate-100 text-slate-600'
+                    <Plus
+                      size={24}
+                      strokeWidth={1.6}
+                      aria-hidden
+                      className={`mt-0.5 flex-none text-diva-pink-700 transition-transform duration-300 md:mt-1 ${isOpen ? 'rotate-45' : ''}`}
+                    />
+                  </button>
+                  {/* Answer stays mounted so crawlers and AI assistants can
+                      read it without a click. CSS-only open/close. */}
+                  <div
+                    id={`${slug}-panel`}
+                    role="region"
+                    aria-labelledby={`${slug}-trigger`}
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
+                      isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                     }`}
-                    aria-hidden
                   >
-                    {isOpen ? <Minus size={16} /> : <Plus size={16} />}
-                  </span>
-                </button>
-                {/* Answer stays mounted so crawlers and AI assistants can
-                    read it without a click. CSS-only open/close. */}
-                <div
-                  id={`${slug}-panel`}
-                  role="region"
-                  aria-labelledby={`${slug}-trigger`}
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
-                    isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="px-6 pb-5 text-slate-700 leading-relaxed">
-                      {item.answer}
+                    <div className="overflow-hidden">
+                      {/* The right margin is kept clear for the butterfly. */}
+                      <div className="relative pb-7 pr-16 text-lg leading-relaxed text-slate-700 md:pr-28">
+                        <p className="max-w-2xl">{item.answer}</p>
+                        {isOpen && <Perch size={0.95} className="right-6 top-8 md:bottom-12 md:right-10 md:top-auto" />}
+                      </div>
                     </div>
                   </div>
                 </div>

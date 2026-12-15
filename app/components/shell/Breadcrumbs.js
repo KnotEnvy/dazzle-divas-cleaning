@@ -42,7 +42,7 @@ export default function Breadcrumbs({ items, theme = 'light' }) {
             return (
               <li key={`${item.name}-${i}`} className="flex items-center gap-1">
                 {item.href && !isLast ? (
-                  <Link href={item.href} prefetch={false} className={`${linkColor} transition-colors`}>
+                  <Link href={item.href} prefetch={false} className={`${linkColor} inline-flex min-h-8 items-center transition-colors`}>
                     {item.name}
                   </Link>
                 ) : (

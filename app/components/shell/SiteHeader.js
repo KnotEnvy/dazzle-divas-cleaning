@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, ChevronDown } from 'lucide-react';
 
 const services = [
@@ -65,7 +66,7 @@ export default function SiteHeader() {
         style={{ transform: 'scaleX(0)' }}
         className="absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-gradient-to-r from-diva-pink-500 via-diva-cyan-400 to-diva-gold-400 transition-transform duration-75 ease-out will-change-transform"
       />
-      <nav className="container mx-auto px-6 py-4">
+      <nav aria-label="Main" className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link href="/" prefetch={false} className="flex items-center space-x-3 group" aria-label="Dazzle Divas Cleaning Vacation Rental Specialists home">
             <Image
@@ -75,26 +76,26 @@ export default function SiteHeader() {
               height={48}
               className="h-12 w-12 rounded-full transition-transform group-hover:scale-105"
             />
-            <div className="hidden sm:block">
-              <span className="block text-lg font-bold text-white leading-tight">Dazzle Divas Cleaning{' '}</span>
+            <div className="hidden min-[350px]:block md:hidden lg:block">
+              <span className="block text-base font-bold sm:text-lg text-white leading-tight">Dazzle Divas Cleaning{' '}</span>
               <span className="block text-xs text-diva-pink-300">Vacation Rental Specialists</span>
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-4 lg:gap-8">
             <DesktopDropdown label="Services" items={services} />
             <DesktopDropdown label="Service Areas" items={cities} />
             <DesktopDropdown label="Resources" items={resources} />
             <Link
               href="/#contact"
               prefetch={false}
-              className="text-white/90 hover:text-diva-pink-300 font-medium transition-colors"
+              className="inline-flex min-h-11 items-center text-white/90 hover:text-diva-pink-300 font-medium transition-colors"
             >
               Contact
             </Link>
             <a
               href="tel:+13863015775"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white px-5 py-2 rounded-full font-semibold hover:shadow-glow-pink transition-all"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-diva-pink-600 to-diva-pink-700 text-white px-5 min-h-11 rounded-full font-semibold hover:shadow-glow-pink transition-shadow whitespace-nowrap"
             >
               <Phone size={16} aria-hidden />
               Call Now
@@ -103,9 +104,10 @@ export default function SiteHeader() {
 
           <button
             type="button"
-            className="md:hidden text-white p-2"
+            className="-mr-2.5 grid size-11 place-items-center rounded-full text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-diva-pink-300 md:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
+            aria-controls="site-menu"
             onClick={() => setMobileOpen((v) => !v)}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -113,25 +115,32 @@ export default function SiteHeader() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden mt-4 border-t border-white/10 pt-4 space-y-3">
+          <div
+            id="site-menu"
+            onKeyDown={(event) => event.key === 'Escape' && setMobileOpen(false)}
+            className="-mx-6 mt-4 max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain border-t border-white/10 px-6 pb-8 pt-5 md:hidden"
+          >
+            {/* Call and quote first: most people who open this menu are ready to talk. */}
+            <div className="grid grid-cols-2 gap-3">
+              <a
+                href="tel:+13863015775"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-diva-pink-700 px-3 font-semibold text-white"
+              >
+                <Phone size={16} aria-hidden />
+                Call Now
+              </a>
+              <Link
+                href="/#contact"
+                prefetch={false}
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-3 font-semibold text-white"
+              >
+                Contact
+              </Link>
+            </div>
             <MobileGroup label="Services" items={services} onNavigate={() => setMobileOpen(false)} />
             <MobileGroup label="Service Areas" items={cities} onNavigate={() => setMobileOpen(false)} />
             <MobileGroup label="Resources" items={resources} onNavigate={() => setMobileOpen(false)} />
-            <Link
-              href="/#contact"
-              prefetch={false}
-              onClick={() => setMobileOpen(false)}
-              className="block py-2 text-white/90 hover:text-diva-pink-300"
-            >
-              Contact
-            </Link>
-            <a
-              href="tel:+13863015775"
-              className="mt-2 inline-flex items-center gap-2 bg-gradient-to-r from-diva-pink-500 to-diva-pink-600 text-white px-5 py-2 rounded-full font-semibold"
-            >
-              <Phone size={16} aria-hidden />
-              Call (386) 301-5775
-            </a>
           </div>
         )}
       </nav>
@@ -141,20 +150,28 @@ export default function SiteHeader() {
 
 function DesktopDropdown({ label, items }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const hover = (next) => (event) => {
+    // Touch fires enter right before click, which would open and shut it again.
+    if (event.pointerType === 'mouse') setOpen(next);
+  };
   return (
     <div
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
+      onPointerEnter={hover(true)}
+      onPointerLeave={hover(false)}
+      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !open) return;
+        setOpen(false);
+        event.currentTarget.querySelector('button').focus();
+      }}
     >
       <button
         type="button"
-        className="inline-flex items-center gap-1 text-white/90 hover:text-diva-pink-300 font-medium transition-colors"
+        className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap text-white/90 hover:text-diva-pink-300 font-medium transition-colors"
         aria-expanded={open}
-        aria-haspopup="menu"
-        onClick={() => setOpen((v) => !v)}
+        onClick={(event) => setOpen((v) => (event.nativeEvent.pointerType === 'mouse' ? true : !v))}
       >
         {label}
         <ChevronDown
@@ -164,19 +181,26 @@ function DesktopDropdown({ label, items }) {
         />
       </button>
       {open && (
-        <div role="menu" className="absolute left-0 top-full pt-3 min-w-[240px]">
-          <div className="bg-slate-900/95 backdrop-blur-md border border-white/10 rounded-xl shadow-xl py-2">
-            {items.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                role="menuitem"
-                className="block px-4 py-2 text-sm text-white/90 hover:bg-white/5 hover:text-diva-pink-300 transition-colors"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
+        <div className="absolute left-0 top-full pt-3 min-w-[250px]">
+          <ul className="bg-slate-900/95 backdrop-blur-md border border-white/10 rounded-xl shadow-xl py-2">
+            {items.map((item) => {
+              const current = pathname === item.href;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={current ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                    className={`flex min-h-10 items-center px-4 py-2 text-sm hover:bg-white/10 hover:text-diva-pink-300 transition-colors ${
+                      current ? 'text-diva-pink-300' : 'text-white/90'
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
     </div>
@@ -184,19 +208,26 @@ function DesktopDropdown({ label, items }) {
 }
 
 function MobileGroup({ label, items, onNavigate }) {
+  const pathname = usePathname();
   return (
-    <div>
-      <p className="text-xs uppercase tracking-wider text-white/50 mb-1">{label}</p>
-      {items.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          onClick={onNavigate}
-          className="block py-1.5 pl-2 text-white/90 hover:text-diva-pink-300"
-        >
-          {item.name}
-        </Link>
-      ))}
+    <div className="mt-7">
+      <p className="mb-1 border-b border-white/15 pb-2 font-display text-xl text-white">{label}</p>
+      <ul className="grid grid-cols-2 gap-x-4">
+        {items.map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              onClick={onNavigate}
+              aria-current={pathname === item.href ? 'page' : undefined}
+              className={`flex min-h-11 items-center py-1.5 text-[0.95rem] leading-tight hover:text-diva-pink-300 ${
+                pathname === item.href ? 'text-diva-pink-300' : 'text-white/90'
+              }`}
+            >
+              {item.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

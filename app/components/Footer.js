@@ -1,5 +1,9 @@
-import { Fragment } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
+import MotionToggle from './motion/MotionToggle';
+import { Scene, Piece } from './motion/Scene';
+import Perch from './butterfly/Perch';
+import { FLIGHT } from './inner-local/intensity';
 
 const navigationLinks = [
   { label: 'Services', href: '/#services' },
@@ -35,13 +39,15 @@ const serviceLinks = [
   { label: 'FAQ & info', href: '/faq' },
 ];
 
+const LINK = 'inline-flex min-h-11 items-center py-1 leading-snug md:min-h-9';
+
 function FooterLinks({ title, links }) {
   return (
     <div>
-      <h3 className="mb-1 font-semibold text-white">{title}</h3>
+      <h3 className="mb-2 font-display text-xl text-white">{title}</h3>
       <ul>
         {links.map(({ href, label }) => (
-          <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>
+          <li key={href}><Link href={href} prefetch={false} className={LINK}>{label}</Link></li>
         ))}
       </ul>
     </div>
@@ -50,44 +56,72 @@ function FooterLinks({ title, links }) {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-slate-900 text-sm leading-7 text-slate-300 [&_a:hover]:text-diva-pink-300 [&_a:hover]:underline">
-      <div className="container mx-auto px-5 py-8 md:px-6 md:py-16">
-        <div className="grid grid-cols-[0.85fr_1.15fr] gap-x-4 gap-y-4 lg:grid-cols-[1.3fr_0.8fr_1fr_1fr] lg:gap-12">
+    <Scene as="footer" mode="view" className="overflow-hidden bg-slate-900 text-sm text-slate-300 [&_a:hover]:text-diva-pink-300 [&_a:hover]:underline">
+      <div className="container mx-auto px-6 pb-24 pt-14 md:pb-20 md:pt-24">
+        {/* Our own towel swans, gliding along the line as the page comes to rest. */}
+        <div className="flex flex-col gap-x-12 gap-y-8 border-b border-white/25 md:flex-row md:items-end md:justify-between">
+          <p className="pull-quote max-w-xl text-[2rem] leading-[1.15] text-white md:pb-14 md:text-[2.75rem]">
+            <span className="block">Checkout at 11.</span> <span className="block">Check-in at 4.</span>{' '}
+            <span className="block">We take care of the middle.</span>
+          </p>
+          <Piece
+            keys={[[0, { x: FLIGHT ? -46 : -26 }], [0.62, { x: 0, e: 'out' }]]}
+            narrowKeys={[[0, { x: FLIGHT ? -50 : -34 }], [0.45, { x: 0, e: 'out' }]]}
+            className="relative -mb-1 w-64 flex-none self-end md:-mb-2 md:w-[23rem]"
+          >
+            <Image
+              src="/images/story/pieces/real-swans.webp"
+              alt="Two towel swans folded into a heart by the Dazzle Divas crew"
+              width={1000}
+              height={623}
+              sizes="(min-width: 768px) 368px, 256px"
+              className="h-auto w-full"
+            />
+            <Perch size={0.9} className="left-[49%] top-[-6%]" />
+          </Piece>
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 md:pt-14 lg:grid-cols-[1.35fr_0.8fr_1.1fr_1fr] lg:gap-12">
           <div className="col-span-2 lg:col-span-1">
-            <h3 className="mb-1 font-semibold text-white">Dazzle Divas Cleaning</h3>
-            <p>Elevating vacation rentals across Volusia County with professional, guest-ready cleaning services since 2018.</p>
-            <p>Licensed &amp; insured</p>
-            <div className="mt-2 flex flex-wrap gap-x-4">
-              <a href="https://facebook.com/dazzledivascleaning" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a href="https://instagram.com/dazzledivascleaning" target="_blank" rel="noopener noreferrer">Instagram</a>
-              <a href="/reviews">Google reviews</a>
+            <h3 className="mb-2 font-display text-xl text-white">Dazzle Divas Cleaning</h3>
+            <p className="max-w-sm leading-relaxed">Elevating vacation rentals across Volusia County with professional, guest-ready cleaning services since 2018.</p>
+            <p className="mt-2">Licensed &amp; insured</p>
+            <div className="mt-2 flex flex-wrap gap-x-5">
+              <a className={LINK} href="https://facebook.com/dazzledivascleaning" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a className={LINK} href="https://instagram.com/dazzledivascleaning" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a className={LINK} href="/reviews">Google reviews</a>
             </div>
           </div>
           <FooterLinks title="Quick links" links={navigationLinks} />
           <FooterLinks title="Our services" links={serviceLinks} />
-          <div className="col-span-2 min-w-0 lg:col-span-1">
-            <h3 className="mb-1 font-semibold text-white">Get in touch</h3>
-            <a className="block" href="tel:+13863015775">Call (386) 301-5775</a>
-            <a className="[overflow-wrap:anywhere]" href="mailto:info@dazzledivascleaning.com">info@dazzledivascleaning.com</a>
-            <p>Monday – Sunday · Call for appointment</p>
+          <div className="relative col-span-2 min-w-0 lg:col-span-1">
+            <Perch size={0.8} className="right-8 top-12 lg:-top-8 lg:right-10" />
+            <h3 className="mb-2 font-display text-xl text-white">Get in touch</h3>
+            <a className={`${LINK} text-base font-semibold text-white`} href="tel:+13863015775">Call (386) 301-5775</a>
+            <a className={`${LINK} [overflow-wrap:anywhere]`} href="mailto:info@dazzledivascleaning.com">info@dazzledivascleaning.com</a>
+            <p className="mt-1">Monday – Sunday · Call for appointment</p>
           </div>
         </div>
-        <div className="mt-4 lg:mt-12">
-          <h3 className="font-semibold text-white">Proudly serving Volusia County</h3>
-          <p>
-            {serviceAreas.map(({ name, href }, index) => (
-              <Fragment key={name}>
-                {index > 0 && ' · '}
-                {href ? <Link className="whitespace-nowrap" href={href} prefetch={false}>{name}</Link> : name}
-              </Fragment>
+
+        <div className="mt-10 lg:mt-14">
+          <h3 className="font-display text-xl text-white">Proudly serving Volusia County</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-6">
+            {serviceAreas.map(({ name, href }) => (
+              <li key={name} className="whitespace-nowrap">
+                {href ? <Link className={LINK} href={href} prefetch={false}>{name}</Link> : <span className={LINK}>{name}</span>}
+              </li>
             ))}
-          </p>
+          </ul>
         </div>
-        <div className="mt-4 flex flex-wrap justify-between gap-x-6 text-xs leading-6 text-slate-400">
-          <p>© {new Date().getFullYear()} Dazzle Divas Cleaning LLC. All rights reserved.</p>
-          <p><Link href="/privacy-policy" prefetch={false}>Privacy policy</Link> · <Link href="/terms-of-service" prefetch={false}>Terms of service</Link></p>
+
+        {/* Left aligned: the quote pill lives in the bottom right corner. */}
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-xs text-slate-400">
+          <MotionToggle className="min-h-11 rounded-full border border-white/35 px-5 text-sm font-medium text-white hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
+          <Link href="/privacy-policy" prefetch={false} className={LINK}>Privacy policy</Link>
+          <Link href="/terms-of-service" prefetch={false} className={LINK}>Terms of service</Link>
+          <p className="w-full md:w-auto">© {new Date().getFullYear()} Dazzle Divas Cleaning LLC. All rights reserved.</p>
         </div>
       </div>
-    </footer>
+    </Scene>
   );
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { BookOpen, CheckCircle2, ListChecks } from 'lucide-react';
+import { BookOpen, Check } from 'lucide-react';
 import GuideHeader from './GuideHeader';
+import ReadingTrail from '../inner-local/ReadingTrail';
 import ServiceFAQ from '../service/ServiceFAQ';
 import CrossSell from '../service/CrossSell';
 import CTABand from '../service/CTABand';
@@ -42,44 +43,14 @@ const PROSE = [
   '[&_a:hover]:text-diva-pink-800 [&_a:hover]:decoration-diva-pink-600',
 ].join(' ');
 
-const TOC_LINK =
-  'block rounded-lg px-3 py-2 text-sm leading-snug text-slate-600 transition-colors hover:bg-diva-pink-50 hover:text-diva-pink-700';
-
-function TocList({ items }) {
-  return (
-    <ol className="space-y-1">
-      {items.map((item) => (
-        <li key={item.id}>
-          <a href={`#${item.id}`} className={TOC_LINK}>
-            {item.title}
-          </a>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 function KeyTakeaways({ items }) {
   return (
-    <aside
-      aria-labelledby="key-takeaways-heading"
-      className="rounded-2xl border border-diva-pink-200 bg-diva-pink-50/60 p-6 md:p-8"
-    >
-      <h2
-        id="key-takeaways-heading"
-        className="section-title flex items-center gap-2 text-slate-900"
-      >
-        <ListChecks size={22} className="text-diva-pink-600" aria-hidden />
-        Key takeaways
-      </h2>
-      <ul className="mt-5 space-y-3">
+    <aside aria-labelledby="key-takeaways-heading" className="bg-diva-sand-50 p-6 md:p-9">
+      <h2 id="key-takeaways-heading" className="font-display text-3xl text-slate-900">Key takeaways</h2>
+      <ul className="mt-5 divide-y divide-diva-sand-200 border-t border-diva-sand-200">
         {items.map((item, i) => (
-          <li key={i} className="flex gap-3 leading-relaxed text-slate-700">
-            <CheckCircle2
-              size={20}
-              className="mt-1 flex-shrink-0 text-diva-pink-600"
-              aria-hidden
-            />
+          <li key={i} className="flex gap-4 py-4 leading-relaxed text-slate-700">
+            <Check size={20} strokeWidth={2.4} className="mt-1 flex-none text-diva-pink-700" aria-hidden />
             <span>{item}</span>
           </li>
         ))}
@@ -212,13 +183,14 @@ export default function GuideLayout({
           title={guide.headline}
           dek={guide.dek}
           breadcrumbs={breadcrumbs}
+          slug={slug}
         >
-          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/75">
+          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
             <span>
               By{' '}
               <Link
                 href="/about"
-                className="font-semibold text-white underline decoration-white/30 underline-offset-2 hover:decoration-white"
+                className="font-semibold text-slate-900 underline decoration-slate-400 underline-offset-2 hover:decoration-slate-900"
               >
                 Dazzle Divas Cleaning
               </Link>
@@ -232,34 +204,32 @@ export default function GuideLayout({
           </p>
         </GuideHeader>
 
-        <div className="container mx-auto px-6 py-14 md:py-20">
-          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-12 xl:gap-16">
-            <aside className="hidden lg:col-start-2 lg:row-start-1 lg:block">
+        <div className="container mx-auto px-6 pb-14 pt-20 md:pb-20">
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12 xl:gap-16">
+            {/* Starts below the header photo, which hangs into this column. */}
+            <aside className="hidden lg:col-start-2 lg:row-start-1 lg:block lg:pt-32">
               <nav aria-label="On this page" className="sticky top-28">
-                <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  On this page
-                </p>
-                <div className="mt-3 border-l border-slate-200 pl-2">
-                  <TocList items={toc} />
-                </div>
+                <p className="mb-4 font-display text-xl text-slate-900">On this page</p>
+                <ReadingTrail items={toc} />
               </nav>
             </aside>
 
             <div className="min-w-0 max-w-3xl lg:col-start-1 lg:row-start-1">
               {takeaways.length > 0 && <KeyTakeaways items={takeaways} />}
 
-              <details className="group mt-8 rounded-2xl border border-slate-200 bg-slate-50 lg:hidden">
-                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between px-5 py-3 font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
+              <details className="group mt-8 border-y border-slate-300 lg:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
                   On this page
-                  <span
-                    aria-hidden
-                    className="text-diva-pink-600 transition-transform group-open:rotate-45"
-                  >
-                    +
-                  </span>
+                  <span aria-hidden className="text-2xl font-normal text-diva-pink-700 transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <nav aria-label="On this page" className="px-2 pb-3">
-                  <TocList items={toc} />
+                <nav aria-label="On this page" className="pb-4">
+                  <ol>
+                    {toc.map(({ id, title }) => (
+                      <li key={id}>
+                        <a href={`#${id}`} className="flex min-h-11 items-center py-1.5 leading-snug text-slate-700">{title}</a>
+                      </li>
+                    ))}
+                  </ol>
                 </nav>
               </details>
 

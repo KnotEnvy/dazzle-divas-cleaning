@@ -1,0 +1,61 @@
+.sky { position: absolute; inset: 0 0 44%; }
+.water { position: absolute; inset: 54% 0 0; }
+.dune { position: absolute; bottom: -1px; left: 50%; width: max(100%, 150svh); translate: -50% 0; }
+.wash { position: absolute; inset: 0; background: linear-gradient(105deg, rgb(255 255 255 / 0.5), transparent 60%); }
+
+/* Two fours standing on the sand, with the bubble where the zero should be. */
+.numerals {
+  position: absolute;
+  inset: auto 0 8%;
+  display: flex;
+  justify-content: center;
+  gap: 21vw;
+  font-size: 27vw;
+  line-height: 0.72;
+  font-variant-numeric: lining-nums;
+  color: #be185d;
+}
+.numerals span { position: relative; }
+.numerals span::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: -22%;
+  bottom: -0.035em;
+  height: 0.1em;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(51 38 20 / 0.55), transparent);
+}
+.bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: 21vw;
+  aspect-ratio: 1;
+  margin-left: -10.5vw;
+  border-radius: 50%;
+}
+/* Three slow bobs and then still, so no pause control is needed. */
+.float { animation: bob 1.6s ease-in-out 3 alternate; }
+@keyframes bob { from { transform: translateY(4%) rotate(-3deg); } to { transform: translateY(-5%) rotate(3deg); } }
+
+.film { transition: transform 170ms ease-out, opacity 170ms ease-out; }
+.popped .film { transform: scale(1.22); opacity: 0; }
+
+.drop { position: absolute; left: 47%; top: 47%; width: 6%; opacity: 0; }
+.popped .drop { animation: splash 620ms cubic-bezier(0.2, 0.7, 0.4, 1); }
+@keyframes splash {
+  from { transform: rotate(var(--a)) translateY(-280%) scale(0.5); opacity: 1; }
+  to { transform: rotate(var(--a)) translateY(-1150%) scale(1); opacity: 0; }
+}
+
+/* The travelling butterfly is switched off with motion, so a still one stands in. */
+.still { display: none; }
+@media (prefers-reduced-motion: reduce) { .still { display: grid; } }
+:global(html[data-motion='off']) .still { display: grid; }
+@media (scripting: none) { .still { display: grid; } }
+
+@media (max-width: 767px) {
+  .numerals { font-size: 46vw; gap: 31vw; bottom: 15%; }
+  .bubble { width: 36vw; margin-left: -18vw; bottom: 14%; }
+}
