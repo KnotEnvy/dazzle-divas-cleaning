@@ -34,19 +34,35 @@
   .crabSolo { right: -1%; bottom: 11svh; width: 34vw; }
 }
 
-@media (max-width: 767px) {
-  .type { left: 4vw; right: 0; top: 14svh; }
-  .word { display: block; line-height: 0.92; font-size: 31.2vw; letter-spacing: -0.05em; }
-  .word:nth-child(3) { font-size: 15.6vw; line-height: 1.02; }
-  .word:nth-child(4) { font-size: 20.5vw; line-height: 1; }
+/* Upright phones: the words stack above the animals. One unit sizes both, by height on
+   short screens, so the animals never cover the words. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .picture { --v: min(1vw, 0.462svh); }
+  .type { left: 4vw; right: 0; top: max(14svh, 7rem); }
+  .word { display: block; line-height: 0.92; font-size: calc(31.2 * var(--v)); letter-spacing: -0.05em; }
+  .word:nth-child(3) { font-size: calc(15.6 * var(--v)); line-height: 1.02; }
+  .word:nth-child(4) { font-size: calc(20.5 * var(--v)); line-height: 1; }
   .floor { left: -60%; width: 220%; top: 70%; }
-  .note { top: 10.6svh; bottom: auto; font-size: 0.8125rem; }
-  .swans { left: -7%; right: auto; bottom: 27svh; width: 60vw; }
-  .elephant { left: auto; right: -8%; bottom: 18.5svh; width: 60vw; }
+  .note { top: max(10.6svh, 5.5rem); bottom: auto; font-size: 0.8125rem; }
+  .swans { left: -7%; right: auto; bottom: 27svh; width: calc(60 * var(--v)); }
+  .elephant { left: auto; right: -8%; bottom: 18.5svh; width: calc(60 * var(--v)); }
   .heart { display: none; }
-  .crabBig { left: -6%; bottom: 19svh; width: 62vw; }
-  .crabSmall { left: auto; right: 2%; bottom: 17svh; width: 36vw; }
-  .crabSolo { left: 30%; right: auto; bottom: 13.5svh; width: 40vw; }
+  .crabBig { left: -6%; bottom: 19svh; width: calc(62 * var(--v)); }
+  .crabSmall { left: auto; right: 2%; bottom: 17svh; width: calc(36 * var(--v)); }
+  .crabSolo { left: 30%; right: auto; bottom: 13.5svh; width: calc(40 * var(--v)); }
+}
+@media (max-width: 767px) and (max-height: 760px) and (orientation: portrait) {
+  .swans { bottom: 22svh; }
+}
+/* Phones held sideways: the caption sits between the clock and the back-to-top button. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .type { top: 5.5rem; }
+  .word { font-size: 4.6vw; }
+  .note { top: auto; bottom: 0.75rem; left: 19rem; right: 4.5rem; z-index: 1; font-size: 0.875rem; text-shadow: 0 1px 4px rgb(48 4 30 / 0.8); }
+}
+/* Below md the action bar takes that strip, so it is for screen readers only. */
+@media (max-width: 767px) and (max-height: 520px) and (orientation: landscape) {
+  .note { clip-path: inset(50%); }
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -56,7 +72,8 @@
   :global(html:not([data-motion='off'])) .flash { display: block; }
   :global(html:not([data-motion='off'])) .paper { display: flex; align-items: flex-end; justify-content: center; position: absolute; inset: -3.4vw -3.4vw -11vw; padding-bottom: 2.6vw; background: #fdfcf9; color: #082f49; font-size: 5vw; line-height: 1; }
 }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 768px),
+  (scripting: enabled) and (prefers-reduced-motion: no-preference) and (orientation: landscape) {
   /* One line far wider than the screen. Its last words are the ones left standing. */
   :global(html:not([data-motion='off'])) .type { left: auto; right: 4vw; top: 14svh; width: max-content; max-width: none; white-space: nowrap; }
   :global(html:not([data-motion='off'])) .word { font-size: min(21.6vw, 44svh); }

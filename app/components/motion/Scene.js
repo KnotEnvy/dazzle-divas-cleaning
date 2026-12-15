@@ -19,6 +19,9 @@ const SceneContext = createContext(null);
  *
  * onProgress(p, scene) runs inside the rAF loop: write to the DOM through refs and
  * never set React state from it. Keep it referentially stable.
+ *
+ * narrowWhen: media query for narrowKeys and `scene.narrow`. Match it to the CSS
+ * breakpoint where the layout itself changes.
  */
 export function Scene({
   as: Tag = 'section',
@@ -26,6 +29,7 @@ export function Scene({
   length = 2,
   damping,
   onProgress,
+  narrowWhen = '(max-width: 767.98px)',
   className = '',
   stageClassName = '',
   style,
@@ -40,8 +44,8 @@ export function Scene({
   // React detaches the refs its onProgress reads, so no frame can run after unmount.
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return undefined;
-    return addScene({ el: ref.current, stage: stageRef.current, mode, damping, onProgress, pieces });
-  }, [mode, damping, onProgress, pieces]);
+    return addScene({ el: ref.current, stage: stageRef.current, mode, damping, onProgress, narrowWhen, pieces });
+  }, [mode, damping, onProgress, narrowWhen, pieces]);
 
   return (
     <SceneContext.Provider value={pieces}>
@@ -59,7 +63,7 @@ export function Scene({
  *             x and y are % of the stage, s is scale, r/rx/ry are degrees, o is
  *             opacity, and e is the easing INTO that key: linear, in, out, io, back.
  *             A property left out carries over from the previous key.
- * narrowKeys: optional replacement below 768px.
+ * narrowKeys: optional replacement while the scene's narrowWhen matches (below 768px).
  */
 export function Piece({ as: Tag = 'div', keys, narrowKeys, className = '', style, children, ...rest }) {
   const pieces = useContext(SceneContext);

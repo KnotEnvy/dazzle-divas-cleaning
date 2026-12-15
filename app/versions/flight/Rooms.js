@@ -77,7 +77,8 @@ function Room({ service, wide, slats }) {
 // Every service is a room. The doors open as the visitor walks past.
 export default function Rooms({ lastYear }) {
   return (
-    <section id="services" data-chapter="Guest-ready" data-clock="3:00 PM">
+    // The doors swing wider than the page. Clip, not hidden: the hallway is sticky.
+    <section id="services" className="overflow-x-clip" data-chapter="Guest-ready" data-clock="3:00 PM">
       <RoomsWalk>
         <header className={styles.intro}>
           <p className="eyebrow">Specialized vacation rental services</p>

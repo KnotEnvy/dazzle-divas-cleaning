@@ -104,7 +104,8 @@ export default function HomeHeader() {
               : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
           }`}
         >
-          <div className="overflow-hidden bg-diva-navy-950 border-t border-white/10">
+          {/* Scrolls by itself where the list is taller than the screen: phones held sideways. */}
+          <div className="max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain bg-diva-navy-950 border-t border-white/10">
             <div className="container mx-auto px-6 py-4 space-y-1">
               {navigation.map((item) => (
                 <NavLink

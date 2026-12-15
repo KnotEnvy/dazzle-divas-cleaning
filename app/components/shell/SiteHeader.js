@@ -193,7 +193,7 @@ function DesktopDropdown({ label, items }) {
       </button>
       {open && (
         <div className="absolute left-0 top-full pt-3 min-w-[250px]">
-          <ul className="bg-slate-900/95 backdrop-blur-md border border-white/10 rounded-xl shadow-xl py-2">
+          <ul className="max-h-[calc(100svh-5.5rem)] overflow-y-auto overscroll-contain bg-slate-900/95 backdrop-blur-md border border-white/10 rounded-xl shadow-xl py-2">
             {items.map((item) => {
               const current = pathname === item.href;
               return (

@@ -94,7 +94,7 @@ function measure() {
     const stage = scene.stage || scene.el;
     scene.w = stage.clientWidth;
     scene.h = stage.clientHeight;
-    scene.narrow = window.innerWidth < 768;
+    scene.narrow = window.matchMedia(scene.narrowWhen).matches;
   }
 }
 

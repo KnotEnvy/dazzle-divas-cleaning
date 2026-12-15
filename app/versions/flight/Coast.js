@@ -64,9 +64,9 @@ export default function Coast() {
           </Piece>
           <div className={styles.mist} />
         </div>
-        <div className="relative z-[1] px-6 pb-[42svh] pt-24 md:px-[6vw]">
+        <div className={`relative z-[1] px-6 pb-[42svh] pt-24 md:px-[6vw] ${styles.towns}`}>
           {onTheGround.map((city, i) => (
-            <City key={city.href} {...city} className={i ? 'mt-5 md:mt-6' : ''} nameClass={i ? styles.last : styles.first} />
+            <City key={city.href} {...city} className={i ? `mt-5 md:mt-6 ${styles.second}` : ''} nameClass={i ? styles.last : styles.first} />
           ))}
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2]">

@@ -23,7 +23,8 @@ export default function ProcessSteps({ eyebrow, title, subtitle, steps, photos, 
     <section className="overflow-hidden bg-white py-20 md:py-28">
       <div className="container mx-auto px-6">
         <SectionIntro eyebrow={eyebrow} title={title} lead={subtitle} />
-        <Scene as="div" mode="view">
+        {/* The prints are only dealt sideways once the steps stand in one row. */}
+        <Scene as="div" mode="view" narrowWhen="(max-width: 1023.98px)">
           <ol className="grid gap-10 lg:grid-cols-4 lg:gap-7">
             {steps.map((step, i) => {
               const Icon = step.icon;

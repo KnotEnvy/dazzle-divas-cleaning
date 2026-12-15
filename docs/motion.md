@@ -15,7 +15,7 @@ check-in. Scrolling moves the clock. The butterfly leads the visitor through it.
 | File | Job |
 |---|---|
 | `components/motion/engine.js` | One rAF loop for all scroll motion. Never intercepts scrolling. Sleeps when idle |
-| `components/motion/Scene.js` | `Scene` (pinned or in flow) and `Piece` (keyframed element) |
+| `components/motion/Scene.js` | `Scene` (pinned or in flow) and `Piece` (keyframed element). `narrowKeys` apply below 768px unless the scene sets `narrowWhen` |
 | `versions/flight/SheetFilm.js` | Scroll-scrubbed image sequence on layered canvases |
 | `components/motion/LoopVideo.js` | Silent ambient film with a pause button, loaded near the viewport |
 | `components/motion/MotionToggle.js` | Site-level "Turn motion off" switch, remembered per browser . Automated browsers (`navigator.webdriver`) get motion off too, so agents read every chapter at once; set `localStorage["dazzle-motion"]="on"` to test motion with Playwright |

@@ -42,6 +42,7 @@ export default function Parade() {
   return (
     <ParadeScene
       length={4.8}
+      narrowWhen="(max-width: 767.98px) and (orientation: portrait)"
       aria-labelledby="parade-heading"
       data-chapter="The towel parade"
       data-clock="2:00 PM"

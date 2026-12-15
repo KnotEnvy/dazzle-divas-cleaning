@@ -16,7 +16,7 @@ function Attribution({ review: { name, role, rating, source }, className = '' })
   return (
     <figcaption className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-slate-300 ${className}`}>
       <Stars label={`${rating} out of 5 stars`} />
-      <span><span className="font-semibold text-white">{name}</span> · {role}</span>
+      <span><span className="font-semibold text-white">{name}</span>{role !== 'Google review' && <> · {role}</>}</span>
       {source === 'google' && (
         <a href="/reviews" className="inline-flex min-h-11 items-center text-sm font-medium text-diva-pink-300 hover:underline">
           Google review

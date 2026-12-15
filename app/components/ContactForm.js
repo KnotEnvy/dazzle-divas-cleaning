@@ -11,6 +11,7 @@ import { Loader2, AlertCircle } from 'lucide-react';
 import { track, EVENTS } from '../lib/analytics';
 import { STRIP_KEYS, parsePrefill, prefillMessage } from '../lib/quote-prefill.mjs';
 import { webMcpAvailable } from '../lib/webmcp-adapter.mjs';
+import { scrollBehavior } from '../hooks/useSmoothScroll';
 
 const FIELDS = ['name', 'email', 'phone', 'serviceType', 'message'];
 const PHONE = '(386) 301-5775';
@@ -94,6 +95,8 @@ export default function ContactForm() {
   const companyRef = useRef(null);
   const formRef = useRef(null);
   const submitRef = useRef(null);
+  const resultRef = useRef(null);
+  const answered = useRef(false); // a submit has just been answered and needs showing
   
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({
@@ -140,6 +143,26 @@ export default function ContactForm() {
     window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
   }, []);
 
+
+  // Show the visitor how their submit went: the first field to fix, or else the
+  // message, which can sit below the bottom of the screen. Focus goes with it.
+  useEffect(() => {
+    if (!answered.current || status.submitting) return;
+    answered.current = false;
+    const field = formRef.current.querySelector('[aria-invalid="true"]');
+    const target = field || resultRef.current;
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: field ? 'center' : 'nearest', behavior: scrollBehavior() });
+  }, [errors, status]);
+
+  // The browser's own "fill out this field" check leaves a field that is on
+  // screen but behind the fixed header where it is, so bring it out first.
+  const handleInvalid = (e) => {
+    if (e.target === formRef.current.querySelector(':invalid')) {
+      e.target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  };
 
   const validateField = validateValue;
 
@@ -208,6 +231,7 @@ export default function ContactForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (status.submitting) return;
+    answered.current = true;
 
     // Read what is in the form right now, over React state, so a fill that
     // set .value without input events (some agents do) is still sent.
@@ -311,7 +335,7 @@ export default function ContactForm() {
     // and moves focus to the heading if the bar had it.
     <div data-quote-card className="min-w-0 rounded-3xl bg-white p-5 text-slate-900 sm:p-9">
       <h3 tabIndex={-1} className="mb-6 text-2xl font-bold tracking-tight focus:outline-none">Get Free Quote</h3>
-      <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+      <form ref={formRef} onSubmit={handleSubmit} onInvalidCapture={handleInvalid} className="space-y-4">
         {/* Honeypot — visually hidden and skipped by assistive tech and
             autofill. Bots fill it; the server drops anything that has it. */}
         <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
@@ -475,7 +499,7 @@ export default function ContactForm() {
             is announced. Messages appear without animation. */}
         <div role="status" aria-live="polite">
           {status.submitted && (
-            <div className="mt-4 p-4 rounded-md border border-green-400/30 bg-green-500/10 text-green-800">
+            <div ref={resultRef} tabIndex={-1} className="mt-4 scroll-my-24 p-4 rounded-md border focus:outline-none border-green-400/30 bg-green-500/10 text-green-800">
               <p className="font-semibold">Request received.</p>
               <p className="mt-1">
                 {status.reference && <>Reference: {status.reference}. </>}
@@ -488,7 +512,7 @@ export default function ContactForm() {
 
         <div role="alert">
           {status.error && (
-            <div className="mt-4 p-4 rounded-md border border-red-400/30 bg-red-500/10 text-red-800 flex items-center">
+            <div ref={resultRef} tabIndex={-1} className="mt-4 scroll-my-24 p-4 rounded-md border focus:outline-none border-red-400/30 bg-red-500/10 text-red-800 flex items-center">
               <AlertCircle className="w-5 h-5 mr-2 shrink-0" aria-hidden="true" />
               <p>
                 {status.error.split(PHONE).map((part, i) => (

@@ -118,8 +118,10 @@ export default function HeroStage({ copy, photo, swans, caption, clock }) {
     shadeRef.current.style.opacity = shown.toFixed(3);
 
     // Hand the butterfly from the crown to the photographed swans to the next section.
-    crownRef.current.style.opacity = t < 0.12 ? '1' : '0';
-    bedRef.current.style.opacity = t > 0.5 && p < 0.78 ? '1' : '0';
+    // It leaves the crown before the caption passes, and the bed before the next section's text.
+    const captionTop = words.caption - p * travel * pace;
+    crownRef.current.style.opacity = t < 0.12 && (beside || captionTop > a.y + 75) ? '1' : '0';
+    bedRef.current.style.opacity = t > 0.5 && p < 0.72 ? '1' : '0';
   }, []);
 
   useEffect(() => {

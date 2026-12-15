@@ -88,7 +88,7 @@ const categories = [
     name: 'Account management',
     items: [
       'Dedicated manager assigned to your portfolio',
-      'One text fits all — coordinate every property',
+      'One call covers it all — coordinate every property',
       'Weekly check-in available on Pro+ tiers',
       'Owner escalation line, no relays',
       'Documented account brief per property',
@@ -186,7 +186,7 @@ const faqs = [
   {
     question: "What's a dedicated manager?",
     answer:
-      'A single point of contact at Dazzle Divas who knows your portfolio: each property\'s quirks, guest preferences, supply needs, and scheduling rhythms. You text one person, they coordinate across every property in your account.',
+      'A single point of contact at Dazzle Divas who knows your portfolio: each property\'s quirks, guest preferences, supply needs, and scheduling rhythms. You call or email one person, and they coordinate across every property in your account.',
   },
   {
     question: 'Can you integrate with our booking platform?',
