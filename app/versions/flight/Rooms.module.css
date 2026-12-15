@@ -1,0 +1,72 @@
+/* Base: a plain grid of rooms with their photographs. This is also what visitors
+   see with motion off. Doors exist only when they can open. */
+.walk { --wall: #f1e8da; background: var(--wall); }
+.track { display: grid; gap: 3.5rem; padding: 4.5rem 1.5rem; max-width: 82rem; margin-inline: auto; }
+.room { display: grid; gap: 1.5rem; align-content: start; }
+.doorway { position: relative; aspect-ratio: 5 / 4; background: #fffdf9; padding: 12px 12px 0; box-shadow: 0 0 0 1px rgb(120 95 60 / 0.18), 0 18px 30px -18px rgb(70 50 25 / 0.5); }
+.copy { position: relative; }
+.opening { position: relative; width: 100%; height: 100%; overflow: hidden; background: #3b2f25; }
+.view { position: absolute; inset: 0; }
+.leaf, .glow { display: none; }
+
+@media (min-width: 768px) {
+  .track { grid-template-columns: 1fr 1fr; gap: 4.5rem 3.5rem; padding-block: 6rem; }
+  .intro { grid-column: 1 / -1; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :global(html:not([data-motion='off'])) .track { column-gap: 5.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :global(html:not([data-motion='off'])) .doorway { perspective: 1300px; }
+  :global(html:not([data-motion='off'])) .view { inset: -2% -14%; }
+  :global(html:not([data-motion='off'])) .leaf {
+    display: block; position: absolute; top: 12px; bottom: 0; left: 12px; width: calc(50% - 12px);
+    transform-origin: 0 50%; transform-style: preserve-3d; pointer-events: none;
+  }
+  :global(html:not([data-motion='off'])) .leafRight { left: 50%; transform-origin: 100% 50%; }
+}
+
+/* The painted door: two sunk panels over a satin coat. */
+.face { position: absolute; inset: 0; display: grid; grid-template-rows: 1.35fr 1fr; gap: 7%; padding: 11% 14%; background: linear-gradient(100deg, rgb(255 255 255 / 0.2), transparent 30% 70%, rgb(0 0 0 / 0.14)), var(--paint); }
+.panel { box-shadow: inset 3px 3px 5px rgb(0 0 0 / 0.32), inset -2px -2px 3px rgb(255 255 255 / 0.26), 0 0 0 5px rgb(255 255 255 / 0.05), 1px 1px 0 6px rgb(0 0 0 / 0.1), -1px -1px 0 6px rgb(255 255 255 / 0.2); background: linear-gradient(160deg, rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1)); }
+.slats { background: repeating-linear-gradient(rgb(255 255 255 / 0.28) 0 2px, rgb(255 255 255 / 0.06) 3px 10px, rgb(0 0 0 / 0.34) 13px 15px); }
+.edge { position: absolute; top: 0; bottom: 0; right: 0; width: 16px; transform-origin: 100% 50%; transform: rotateY(-90deg); background: linear-gradient(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.22)), var(--paint); }
+.leafRight .edge { right: auto; left: 0; transform-origin: 0 50%; transform: rotateY(90deg); }
+.knob { position: absolute; right: 5%; top: 55%; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff6d8, #d9a642 42%, #7a5313 100%); box-shadow: 3px 5px 6px rgb(0 0 0 / 0.4); }
+.leafRight .knob { right: auto; left: 5%; }
+
+/* The hallway: one wall, six doors, and the camera walks along it. */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :global(html:not([data-motion='off'])) .walk { height: 640svh; }
+  :global(html:not([data-motion='off'])) .stage {
+    --door: 64svh;
+    position: sticky; top: 0; height: 100svh; overflow: hidden; overflow: clip; perspective: 1500px; perspective-origin: 50% 46%;
+  }
+  :global(html:not([data-motion='off'])) .track {
+    position: relative; display: flex; align-items: flex-end; gap: 0; width: max-content; max-width: none; height: 100%; margin: 0;
+    padding: 0 12vw 15svh 8vw; transform-style: preserve-3d; will-change: transform;
+    background:
+      linear-gradient(#fffdf8, #e9dfcf) 0 calc(100% - 13.2svh) / 100% 1.9svh no-repeat,
+      linear-gradient(#b99c77, #dcc7a8 60%, #c9b08c) 0 100% / 100% 13.2svh no-repeat,
+      linear-gradient(#e3d7c5, #f5eee3 34%, #efe5d6 84.9%, #efe5d6);
+  }
+  :global(html:not([data-motion='off'])) .intro { width: 37vw; align-self: center; padding-bottom: 4svh; }
+  :global(html:not([data-motion='off'])) .room { display: flex; align-items: flex-end; gap: 3rem; margin-left: 9.5vw; transform-style: preserve-3d; }
+  :global(html:not([data-motion='off'])) .doorway { flex: none; height: calc(var(--door) + 1.5svh); margin-bottom: -1.5svh; width: calc(var(--door) * 0.6); aspect-ratio: auto; padding: 18px 18px 0; perspective: none; transform-style: preserve-3d; }
+  :global(html:not([data-motion='off'])) .wide { gap: 8rem; margin-left: 6vw; }
+  :global(html:not([data-motion='off'])) .wide .doorway { width: calc(var(--door) * 1.02); }
+  :global(html:not([data-motion='off'])) .view { inset: -1% -30%; }
+  :global(html:not([data-motion='off'])) .wide .view { inset: -1% -16%; }
+  :global(html:not([data-motion='off'])) .leaf { top: 18px; left: 18px; width: calc(100% - 36px); }
+  :global(html:not([data-motion='off'])) .room:not(.wide) .leafRight { display: none; }
+  :global(html:not([data-motion='off'])) .wide .leaf { width: calc(50% - 18px); }
+  :global(html:not([data-motion='off'])) .wide .leafRight { left: 50%; }
+  :global(html:not([data-motion='off'])) .copy { width: 21.5rem; padding-bottom: 7svh; }
+  /* Daylight from the room, across the floor. */
+  :global(html:not([data-motion='off'])) .glow {
+    display: block; position: absolute; left: 4%; right: -26%; top: 100%; height: 13svh; opacity: 0; pointer-events: none;
+    clip-path: polygon(0 0, 78% 0, 100% 100%, 12% 100%);
+    background: linear-gradient(rgb(255 250 232 / 0.85), rgb(255 248 225 / 0.12));
+  }
+}

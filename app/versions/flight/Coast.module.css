@@ -1,0 +1,36 @@
+/* Seen from the air: words in normal flow over a sticky view of the shoreline. */
+.flight { --span: 6.5rem; position: relative; background: #f1e6d2; }
+.air { position: sticky; top: 0; height: 100svh; overflow: hidden; margin-bottom: -100svh;
+  background: linear-gradient(94deg, #f3e8d3 0 58%, #d3c1a4 64%, #fbfaf4 65.5%, #b6d8cd 67%, #6bb7b8 76%, #24798a 100%); }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; }
+.flight[data-live] .canvas { opacity: 1; }
+.flyer { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+.flyer > * { position: absolute; left: calc(var(--span) / -2); top: calc(var(--span) / -2.16); }
+.shadow > * { filter: brightness(0) blur(3px); opacity: 0.2; }
+.over { position: relative; }
+.name { font-size: clamp(3.4rem, 11.4vw, 11.5rem); line-height: 0.88; letter-spacing: -0.045em; text-wrap: balance; }
+@media (max-width: 767px) {
+  .flight { --span: 4.6rem; }
+  .air { background: linear-gradient(94deg, #f3e8d3 0 68%, #d3c1a4 74%, #fbfaf4 76%, #b6d8cd 78%, #4f9ea3 100%); }
+  .name { font-size: clamp(3rem, 16.4vw, 5rem); }
+}
+
+/* On the ground: the lighthouse, the dune, and the last two names. */
+.end { background: #8fa5cf; }
+.end :global(.scene-stage) { min-height: 100svh; overflow: hidden; }
+.mist { position: absolute; inset: 0 0 auto; height: 34svh; background: linear-gradient(#eff1f2, rgb(239 241 242 / 0)); }
+.horizon { position: absolute; inset-inline: 0; bottom: 0; height: 39svh; }
+.dune { position: absolute; inset-inline: -3%; height: max(46svh, 39.75vw); bottom: calc(43svh - max(46svh, 39.75vw)); }
+.oats { position: absolute; inset-inline: -6%; height: max(26svh, 34.6vw); bottom: calc(19svh - max(26svh, 34.6vw)); }
+.tower { position: absolute; right: 17%; bottom: 15.5svh; height: 64svh; aspect-ratio: 188 / 700; }
+@media (max-width: 767px) {
+  .tower { right: 7%; bottom: 20svh; height: 46svh; }
+  .dune { height: 40svh; bottom: 6svh; }
+  .oats { height: 22svh; bottom: 0; }
+}
+.first, .last { font-size: clamp(2.6rem, min(7.4vw, 12svh), 7.5rem); line-height: 0.9; letter-spacing: -0.04em; }
+
+/* A still of the same coast for visitors who get no moving one. */
+.flight[data-still] .air { background: url('./coast-still.webp') 69% 50% / cover; }
+:global(html[data-motion='off']) .air { background: url('./coast-still.webp') 69% 50% / cover; }
+@media (prefers-reduced-motion: reduce) { .air { background: url('./coast-still.webp') 69% 50% / cover; } }

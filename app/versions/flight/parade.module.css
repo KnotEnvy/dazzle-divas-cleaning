@@ -1,0 +1,69 @@
+/* Finished layout first: the headline as a poster with the group photo beneath it. */
+.parade { z-index: 10; }
+.stage { pointer-events: none; }
+.print { position: relative; min-height: 100svh; }
+.paper { display: none; }
+.picture { position: absolute; inset: 0; overflow: hidden; background: #082f49; }
+.floor { position: absolute; left: -25%; width: 150%; top: 66%; height: 120%; border-radius: 50%; background: #be185d; }
+
+.type { position: absolute; left: 5vw; right: 5vw; top: 14svh; overflow-wrap: normal; }
+.word { display: inline-block; white-space: pre; font-size: 8.2vw; line-height: 1; letter-spacing: -0.04em; }
+.note { position: absolute; left: 0; right: 0; bottom: 2.2svh; text-align: center; color: #fff; font-size: 1.125rem; }
+
+.marcher { position: absolute; }
+.walk { position: relative; transform-origin: 50% 96%; }
+.ground { position: absolute; left: 4%; right: 4%; bottom: -5%; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgb(48 4 30 / 0.55), rgb(48 4 30 / 0.2) 60%, transparent); }
+.swans { right: 4%; bottom: 25svh; width: min(37vw, 62svh); }
+.elephant { left: 5%; bottom: 14svh; width: min(37vw, 62svh); }
+.heart { left: 33%; bottom: 25svh; width: min(36vw, 60svh); }
+.crabBig { left: 35%; bottom: 10svh; width: min(34vw, 57svh); }
+.crabSmall { left: 9%; bottom: 6svh; width: min(21vw, 35svh); }
+.crabSolo { right: 5%; bottom: 7svh; width: min(24vw, 40svh); }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; display: none; }
+
+/* Clear of the story clock, which sits in the bottom left corner. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .note { top: 11svh; bottom: auto; }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1 / 1) {
+  .swans { right: -3%; bottom: 33svh; width: 48vw; }
+  .elephant { left: -5%; bottom: 20svh; width: 52vw; }
+  .heart { left: 30%; bottom: 31svh; width: 42vw; }
+  .crabBig { left: 31%; bottom: 17svh; width: 46vw; }
+  .crabSmall { left: 3%; bottom: 11svh; width: 32vw; }
+  .crabSolo { right: -1%; bottom: 11svh; width: 34vw; }
+}
+
+@media (max-width: 767px) {
+  .type { left: 4vw; right: 0; top: 14svh; }
+  .word { display: block; line-height: 0.92; font-size: 31.2vw; letter-spacing: -0.05em; }
+  .word:nth-child(3) { font-size: 15.6vw; line-height: 1.02; }
+  .word:nth-child(4) { font-size: 20.5vw; line-height: 1; }
+  .floor { left: -60%; width: 220%; top: 70%; }
+  .note { top: 10.6svh; bottom: auto; font-size: 0.8125rem; }
+  .swans { left: -7%; right: auto; bottom: 27svh; width: 60vw; }
+  .elephant { left: auto; right: -8%; bottom: 18.5svh; width: 60vw; }
+  .heart { display: none; }
+  .crabBig { left: -6%; bottom: 19svh; width: 62vw; }
+  .crabSmall { left: auto; right: 2%; bottom: 17svh; width: 36vw; }
+  .crabSolo { left: 30%; right: auto; bottom: 13.5svh; width: 40vw; }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Pinned underneath the bed, which then lifts off it like a sheet. */
+  :global(html:not([data-motion='off'])) .parade { margin-top: -100svh; }
+  :global(html:not([data-motion='off'])) .print { position: absolute; inset: 0; }
+  :global(html:not([data-motion='off'])) .flash { display: block; }
+  :global(html:not([data-motion='off'])) .paper { display: flex; align-items: flex-end; justify-content: center; position: absolute; inset: -3.4vw -3.4vw -11vw; padding-bottom: 2.6vw; background: #fdfcf9; color: #082f49; font-size: 5vw; line-height: 1; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  /* One line far wider than the screen. Its last words are the ones left standing. */
+  :global(html:not([data-motion='off'])) .type { left: auto; right: 4vw; top: 14svh; width: max-content; max-width: none; white-space: nowrap; }
+  :global(html:not([data-motion='off'])) .word { font-size: min(21.6vw, 44svh); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  :global(html:not([data-motion='off'])) .paper { inset: -5vw -5vw -20vw; padding-bottom: 5vw; font-size: 9vw; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 768px) and (max-aspect-ratio: 1 / 1) {
+  :global(html:not([data-motion='off'])) .type { top: 24svh; }
+}

@@ -1,0 +1,1 @@
+.stage:not([data-moving]) :global(.bf-wing) { animation-play-state: paused; }
