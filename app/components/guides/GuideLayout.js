@@ -172,13 +172,13 @@ export default function GuideLayout({
     articleSection: 'Host guides',
     author: {
       '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
+      '@id': `${SITE_URL}/#business`,
       name: 'Dazzle Divas Cleaning',
       url: `${SITE_URL}/about`,
     },
     publisher: {
       '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
+      '@id': `${SITE_URL}/#business`,
       name: 'Dazzle Divas Cleaning LLC',
       logo: {
         '@type': 'ImageObject',

@@ -37,7 +37,7 @@ const collectionLd = {
   url: `${SITE_URL}${GUIDES_PATH}`,
   inLanguage: 'en-US',
   isPartOf: { '@id': `${SITE_URL}/#website` },
-  publisher: { '@id': `${SITE_URL}/#organization` },
+  publisher: { '@id': `${SITE_URL}/#business` },
   mainEntity: {
     '@type': 'ItemList',
     numberOfItems: GUIDES.length,
