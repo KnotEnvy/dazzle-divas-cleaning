@@ -11,7 +11,7 @@ const PATH = '/services';
 export const metadata = {
   title: 'Cleaning Services for Hosts & Homes, Volusia',
   description:
-    'Airbnb and vacation rental turnovers, same-day cleaning, property management, house cleaning, deep cleans and move-outs across Volusia County. Quotes in 24 hours.',
+    'Airbnb and vacation rental turnovers, same-day cleaning, property management, house cleaning, deep cleans and move-outs in Volusia County. Quotes in 24 hours.',
   alternates: { canonical: PATH },
   openGraph: {
     title: 'Cleaning Services for Hosts & Homes, Volusia',

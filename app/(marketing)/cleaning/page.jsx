@@ -12,7 +12,7 @@ const PATH = '/cleaning';
 export const metadata = {
   title: 'Service Areas: Cleaning Across Volusia County',
   description:
-    'Airbnb, vacation rental and house cleaning in Daytona Beach, Daytona Beach Shores, Ormond Beach, Ormond-by-the-Sea, New Smyrna Beach, Port Orange and Ponce Inlet.',
+    'Airbnb, vacation rental and house cleaning in Daytona Beach, Daytona Beach Shores, Ormond Beach, Ormond-by-the-Sea, New Smyrna Beach, Port Orange, Ponce Inlet.',
   alternates: { canonical: PATH },
   openGraph: {
     title: 'Service Areas: Cleaning Across Volusia County',
