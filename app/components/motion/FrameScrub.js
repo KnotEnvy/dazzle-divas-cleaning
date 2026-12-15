@@ -3,6 +3,8 @@
 import { useEffect, useImperativeHandle, useRef } from 'react';
 import { prefersReducedMotion } from './engine';
 
+const WINDOW = 6; // frames decoded either side of the playhead
+
 /**
  * Film scrubbed by scroll, drawn from an image sequence on a canvas. Sequences
  * seek instantly everywhere, including iOS, where video.currentTime stutters.
@@ -21,22 +23,42 @@ export default function FrameScrub({ ref, path, narrowPath, count, still = count
     const handle = api.current;
     const context = canvas.getContext('2d');
     const base = narrowPath && window.innerWidth < 768 ? narrowPath : path;
-    const frames = new Array(count);
+    const blobs = new Array(count);
+    const decoded = new Map();
     const lite = prefersReducedMotion() || navigator.connection?.saveData;
     let wanted = lite ? still - 1 : 0;
     let drawn = -1;
     let cancelled = false;
 
+    // Keep compressed blobs for every frame but decode only a window around the
+    // playhead: 60 decoded frames at 1280px would hold about 220 MB.
+    const decoding = new Set();
+    const decodeAround = () => {
+      for (const [i, bitmap] of decoded) {
+        if (Math.abs(i - wanted) > WINDOW * 2) { bitmap.close(); decoded.delete(i); }
+      }
+      for (let d = 0; d <= WINDOW; d += 1) {
+        for (const i of d ? [wanted + d, wanted - d] : [wanted]) {
+          if (!blobs[i] || decoded.has(i) || decoding.has(i)) continue;
+          decoding.add(i);
+          createImageBitmap(blobs[i]).then((bitmap) => {
+            decoding.delete(i);
+            if (cancelled) { bitmap.close(); return; }
+            decoded.set(i, bitmap);
+            render();
+          }, () => decoding.delete(i));
+        }
+      }
+    };
+
     const render = (force) => {
-      // Nearest loaded frame, looking both ways.
       let index = -1;
-      for (let d = 0; d < count; d += 1) {
-        if (frames[wanted - d]) { index = wanted - d; break; }
-        if (frames[wanted + d]) { index = wanted + d; break; }
+      for (const i of decoded.keys()) {
+        if (index < 0 || Math.abs(i - wanted) < Math.abs(index - wanted)) index = i;
       }
       if (index < 0 || (index === drawn && !force)) return;
       drawn = index;
-      const image = frames[index];
+      const image = decoded.get(index);
       const scale = Math.max(canvas.width / image.width, canvas.height / image.height);
       const w = image.width * scale;
       const h = image.height * scale;
@@ -45,11 +67,9 @@ export default function FrameScrub({ ref, path, narrowPath, count, still = count
 
     const fetchFrame = async (i) => {
       const response = await fetch(`${base}/${String(i + 1).padStart(4, '0')}.webp`);
-      if (!response.ok) return;
-      const bitmap = await createImageBitmap(await response.blob());
-      if (cancelled) { bitmap.close(); return; }
-      frames[i] = bitmap;
-      render();
+      if (!response.ok || cancelled) return;
+      blobs[i] = await response.blob();
+      if (Math.abs(i - wanted) <= WINDOW || !decoded.size) decodeAround();
     };
 
     const loadAll = async () => {
@@ -83,6 +103,7 @@ export default function FrameScrub({ ref, path, narrowPath, count, still = count
     handle.draw = (p) => {
       if (lite) return;
       wanted = Math.round(Math.max(0, Math.min(1, p)) * (count - 1));
+      decodeAround();
       render();
     };
 
@@ -91,7 +112,7 @@ export default function FrameScrub({ ref, path, narrowPath, count, still = count
       handle.draw = () => {};
       resize.disconnect();
       near.disconnect();
-      frames.forEach((bitmap) => bitmap?.close());
+      decoded.forEach((bitmap) => bitmap.close());
     };
   }, [path, narrowPath, count, still]);
 
