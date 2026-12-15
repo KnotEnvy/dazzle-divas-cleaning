@@ -62,7 +62,7 @@ export default function SiteHeader() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-white/10">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-white/10 print:hidden">
       <div
         ref={progressRef}
         aria-hidden
@@ -71,7 +71,7 @@ export default function SiteHeader() {
       />
       <nav aria-label="Main" className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <Link href="/" prefetch={false} className="flex items-center space-x-3 group" aria-label="Dazzle Divas Cleaning Vacation Rental Specialists home">
+          <Link href="/" prefetch={false} className="flex items-center gap-2 min-[375px]:gap-3 group" aria-label="Dazzle Divas Cleaning Vacation Rental Specialists home">
             <Image
               src="/images/Divas_logo-pink.jpg"
               alt=""
@@ -105,9 +105,17 @@ export default function SiteHeader() {
             </a>
           </div>
 
+          {/* Phones: one tap to call from any inner page, without opening the menu. */}
+          <a
+            href="tel:+13863015775"
+            aria-label="Call (386) 301-5775"
+            className="ml-auto min-[375px]:mr-1 grid size-11 flex-none place-items-center rounded-full bg-diva-pink-700 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-diva-pink-300 md:hidden"
+          >
+            <Phone size={18} aria-hidden />
+          </a>
           <button
             type="button"
-            className="-mr-2.5 grid size-11 place-items-center rounded-full text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-diva-pink-300 md:hidden"
+            className="-mr-2.5 grid size-11 flex-none place-items-center rounded-full text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-diva-pink-300 md:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="site-menu"

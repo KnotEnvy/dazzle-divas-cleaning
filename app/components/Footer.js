@@ -58,10 +58,10 @@ function FooterLinks({ title, links }) {
 export default function Footer() {
   return (
     <Scene as="footer" mode="view" className="overflow-hidden bg-slate-900 text-sm text-slate-300 [&_a:hover]:text-diva-pink-300 [&_a:hover]:underline">
-      <div className="container mx-auto px-6 pb-24 pt-14 md:pb-20 md:pt-24">
+      <div className="container mx-auto px-6 pb-10 pt-14 md:pb-20 md:pt-24">
         {/* Our own towel swans, gliding along the line as the page comes to rest. */}
         <div className="flex flex-col gap-x-12 gap-y-8 border-b border-white/25 md:flex-row md:items-end md:justify-between">
-          <p className="pull-quote max-w-xl text-[2rem] leading-[1.15] text-white md:pb-14 md:text-[2.75rem]">
+          <p className="pull-quote max-w-xl text-[2rem] leading-[1.15] text-white md:pb-14 md:text-[2.25rem] lg:text-[2.75rem]">
             <span className="block">Checkout at 11.</span> <span className="block">Check-in at 4.</span>{' '}
             <span className="block">We take care of the middle.</span>
           </p>
@@ -82,7 +82,7 @@ export default function Footer() {
           </Piece>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 md:pt-14 lg:grid-cols-[1.35fr_0.8fr_1.1fr_1fr] lg:gap-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 md:pt-14 lg:grid-cols-[1.35fr_0.7fr_1.1fr_auto] lg:gap-8 xl:gap-12">
           <div className="col-span-2 lg:col-span-1">
             <h3 className="mb-2 font-display text-xl text-white">Dazzle Divas Cleaning</h3>
             <p className="max-w-sm leading-relaxed">Elevating vacation rentals across Volusia County with professional, guest-ready cleaning services since 2018.</p>
@@ -98,8 +98,10 @@ export default function Footer() {
           <div className="relative col-span-2 min-w-0 lg:col-span-1">
             <Perch size={0.8} className="right-8 top-12 lg:-top-8 lg:right-10" />
             <h3 className="mb-2 font-display text-xl text-white">Get in touch</h3>
-            <a className={`${LINK} text-base font-semibold text-white`} href="tel:+13863015775">Call (386) 301-5775</a>
-            <a className={`${LINK} [overflow-wrap:anywhere]`} href="mailto:info@dazzledivascleaning.com">info@dazzledivascleaning.com</a>
+            <div className="flex flex-col items-start">
+              <a className={`${LINK} text-base font-semibold text-white`} href="tel:+13863015775">Call (386) 301-5775</a>
+              <a className={`${LINK} whitespace-nowrap`} href="mailto:info@dazzledivascleaning.com">info@dazzledivascleaning.com</a>
+            </div>
             <p className="mt-1">Monday – Sunday · Call for appointment</p>
           </div>
         </div>

@@ -125,6 +125,7 @@ export default function DuskFlock({ className = '' }) {
       near.disconnect();
       sizes?.disconnect();
       stop?.();
+      flock?.destroy();
       window.removeEventListener('dazzle:celebrate', celebrate);
     };
   }, []);

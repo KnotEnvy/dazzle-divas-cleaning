@@ -19,7 +19,7 @@ export default function GuideHeader({ eyebrow, title, dek, breadcrumbs, children
           <Breadcrumbs items={breadcrumbs} />
           {eyebrow && <p className="eyebrow mt-8 lg:mt-12">{eyebrow}</p>}
           <h1 className="display-title mt-4 lg:text-[clamp(2.75rem,4.3vw,4.25rem)]">{title}</h1>
-          {dek && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-700 md:text-xl">{dek}</p>}
+          {dek && <p className="mt-5 max-w-[44rem] text-lg leading-relaxed text-slate-700 md:text-xl">{dek}</p>}
           {children}
         </div>
 

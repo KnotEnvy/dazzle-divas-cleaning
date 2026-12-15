@@ -1,6 +1,6 @@
 // app/terms-of-service/page.jsx
 
-import Layout from '../components/Layout';
+import PageShell from '../components/shell/PageShell';
 import TermsOfService from '../components/TermsOfService';
 
 export const metadata = {
@@ -31,8 +31,8 @@ export const metadata = {
 
 export default function TermsOfServiceRoute() {
   return (
-    <Layout>
+    <PageShell>
       <TermsOfService />
-    </Layout>
+    </PageShell>
   );
 }

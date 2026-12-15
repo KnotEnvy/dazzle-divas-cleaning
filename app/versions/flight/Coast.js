@@ -17,11 +17,11 @@ function City({ name, tagline, href, className, nameClass }) {
   return (
     <article className={`group relative ${className}`}>
       <h3 className={`font-display text-slate-900 transition-colors duration-300 group-hover:text-diva-pink-900 ${nameClass}`}>{name}</h3>
-      <p className="mt-4 max-w-[14.5rem] text-base font-medium leading-relaxed text-slate-900 md:max-w-md md:text-lg">{tagline}</p>
+      <p className="mt-4 max-w-[14.5rem] text-base font-medium leading-relaxed text-slate-900 md:max-w-lg md:text-xl md:leading-relaxed lg:text-[1.4rem]">{tagline}</p>
       <Link
         href={href}
         aria-label={`City guide — View ${name} cleaning details`}
-        className="mt-1 inline-flex min-h-11 items-center gap-2 font-semibold text-slate-900 underline decoration-diva-pink-700 decoration-2 underline-offset-[6px] after:absolute after:inset-0"
+        className="mt-1 inline-flex min-h-11 items-center gap-2 font-semibold text-slate-900 underline decoration-diva-pink-700 decoration-2 underline-offset-[6px] md:text-lg after:absolute after:inset-0"
       >
         City guide <ArrowRight aria-hidden size={17} className="shrink-0" />
       </Link>

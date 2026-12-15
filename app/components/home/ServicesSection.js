@@ -9,7 +9,7 @@ export const services = [
   },
   {
     title: "Emergency service",
-    description: "Last-minute cleanings and same-day turnovers available 24/7",
+    description: "Last-minute cleanings and same-day turnovers available 24/7. An emergency fee may apply, always quoted before dispatch.",
     price: "Standard rates",
     features: ["2-hour response goal", "No same-day surcharge", "Weekend available", "Text updates"],
     badge: "Same-day service",

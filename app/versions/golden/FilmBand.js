@@ -19,7 +19,9 @@ export default function FilmBand() {
       <Piece className="absolute inset-0 overflow-hidden bg-slate-900" keys={[[0, { s: 0.6 }], [0.5, { s: 1, e: 'out' }]]}>
         <Piece className="absolute inset-0" keys={[[0, { s: 1.667 }], [0.5, { s: 1, e: 'out' }]]}>
           <LoopVideo sources={sources} label="film of finished rentals" controlClassName="right-6 top-1/2" className="absolute inset-0">
-            <Image src="/video/photo-reel.webp" alt="" fill sizes="(min-width: 768px) 100vw, 160vw" quality={70} className="object-cover" />
+            {/* Phones get a portrait cut, so they get a poster cut the same way. */}
+            <Image src="/video/photo-reel-m.webp" alt="" fill sizes="(min-width: 768px) 1px, 105vw" quality={70} className="object-cover md:hidden" />
+            <Image src="/video/photo-reel.webp" alt="" fill sizes="(min-width: 768px) 100vw, 1px" quality={70} className="object-cover max-md:hidden" />
           </LoopVideo>
         </Piece>
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-slate-900/95 via-slate-900/75 via-50% to-transparent" />

@@ -175,6 +175,7 @@ export default function OrmondByTheSeaPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref="/?service=vacationTurnover&city=ormond-by-the-sea#contact"
         eyebrow="Service Area"
         title="Vacation rental cleaning in Ormond-by-the-Sea"
         subtitle="Beach houses and small condos along Ocean Shore Boulevard, from the Ormond Beach line north to Flagler County, cleaned by the crews that already work Ormond Beach."
@@ -237,6 +238,7 @@ export default function OrmondByTheSeaPage() {
         items={faqs}
       />
       <CTABand
+        quoteHref="/?service=vacationTurnover&city=ormond-by-the-sea#contact"
         title="Renting a place in Ormond-by-the-Sea?"
         subtitle="Free quote within 24 hours. Same Ormond Beach crews, a little farther up A1A."
       />

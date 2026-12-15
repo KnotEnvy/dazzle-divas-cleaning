@@ -16,18 +16,27 @@ export default function Dusk() {
           <Image src="/images/story/scene/ocean.webp" alt="" fill sizes="(min-width: 768px) 100vw, 200vw" className="object-cover object-top" />
         </div>
         <div data-roost="" className={styles.dune}>
-          <Image src="/images/story/scene/dune.webp" alt="" fill sizes="(min-width: 1024px) 104vw, 830px" className="object-cover" />
+          <Image src="/images/story/scene/dune.webp" alt="" fill sizes="(min-width: 1024px) 104vw, (min-width: 682px) 122vw, 832px" className="object-cover" />
         </div>
       </div>
       <DuskFlock />
 
-      <div className={`container relative z-10 mx-auto grid max-w-6xl gap-9 px-6 pt-20 md:gap-12 md:pt-32 lg:grid-cols-2 lg:gap-20 ${styles.content}`}>
+      <div className={`container relative z-10 mx-auto grid max-w-6xl gap-6 px-6 pt-7 md:gap-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-12 lg:pt-32 ${styles.content}`}>
         <div className="min-w-0">
-          <h2 className="display-title max-w-[12ch]">Let&apos;s get your rental guest-ready</h2>
-          <p className="mt-5 max-w-lg text-lead text-slate-100">
+          <h2 className="display-title max-w-[12ch] text-balance sm:max-lg:max-w-none">Let&apos;s get your rental guest-ready</h2>
+          <p className="mt-3 max-w-lg text-lead text-slate-100 lg:mt-5">
             Get your free quote within 24 hours. Same-day service available throughout Volusia County.
           </p>
-          <h3 className="mt-8 text-xl font-semibold md:mt-12">Get in touch</h3>
+        </div>
+        {/* Below lg the form comes straight after the lead, so a tap on "Free quote" lands on it.
+            Landing spots in the gaps, so the mascot never sits on the card. */}
+        <div className="relative min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <Perch size={0.8} className="right-6 top-[-1.4rem] lg:right-[-3.2rem] lg:top-6" />
+          <Perch size={0.8} className="bottom-[-2.6rem] right-10 lg:right-[-3.2rem]" />
+          <ContactForm />
+        </div>
+        <div className="mt-7 min-w-0 lg:col-start-1 lg:mt-0">
+          <h3 className="text-xl font-semibold">Get in touch</h3>
           <div className="mt-4 space-y-5 md:space-y-7">
             <a href="tel:+13863015775" className="flex items-center gap-4 transition-colors duration-300 hover:text-diva-pink-200">
               <Phone className="size-6 shrink-0 text-diva-pink-300" aria-hidden />
@@ -64,12 +73,6 @@ export default function Dusk() {
               Your guest reviews are our priority.
             </p>
           </div>
-        </div>
-        {/* Landing spots in the gaps, so the mascot never sits on the card. */}
-        <div className="relative min-w-0">
-          <Perch size={0.8} className="right-6 top-[-1.4rem] lg:right-[-3.2rem] lg:top-6" />
-          <Perch size={0.8} className="bottom-[-2.6rem] right-10 lg:right-[-3.2rem]" />
-          <ContactForm />
         </div>
       </div>
     </section>

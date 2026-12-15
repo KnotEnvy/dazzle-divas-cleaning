@@ -78,6 +78,12 @@ function remeasure() {
   wake();
 }
 
+// A scene whose element left the page (a client-side navigation, say) is
+// dropped before anything reads it or calls its onProgress.
+function dropDisconnected() {
+  for (const scene of scenes) if (!scene.el.isConnected) scenes.delete(scene);
+}
+
 function measure() {
   measureNeeded = false;
   const scroll = window.scrollY;
@@ -114,6 +120,7 @@ function loop(time) {
   frame = 0;
   const dt = lastTime ? Math.min(0.05, (time - lastTime) / 1000) : 1 / 60;
   lastTime = time;
+  dropDisconnected();
   if (measureNeeded) {
     measure();
     for (const scene of scenes) scene.dirty = true;

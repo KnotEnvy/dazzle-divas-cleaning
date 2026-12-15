@@ -40,10 +40,10 @@ const SCUTTLE = [
   [0.47, { x: 0, r: 0, e: 'out' }],
 ];
 
-const LEAN = [
-  [0.1, { x: 72, r: 26 }],
-  [0.42, { x: 0, r: -4, e: 'out' }],
-  [0.52, { r: 0, e: 'io' }],
+// The elephant gets up from behind the seam, a little sideways.
+const PEEK = [
+  [0.12, { x: 16, y: 104, r: 5 }],
+  [0.5, { x: 0, y: 0, r: 0, e: 'out' }],
 ];
 
 function Crab() {
@@ -92,13 +92,13 @@ export default function Benefits({ lastYear }) {
         </div>
       </div>
 
-      {/* Stands on the seam with the next section and leans in from the page edge. */}
-      <div className="pointer-events-none relative h-60 md:-mt-48 md:h-64 lg:static lg:mt-0 lg:h-0">
-        <div className="absolute -bottom-3 -right-16 w-[19rem] lg:-right-16 lg:bottom-[-1rem] lg:w-[clamp(21rem,29vw,28rem)]">
-          <Scene as="div" mode="view">
-            <Piece keys={LEAN} className="origin-bottom-right drop-shadow-[0_8px_10px_rgb(15_23_42/0.2)]">
-              <Image src={elephant} alt="Bath towels folded into an elephant holding a snack for the guests" sizes="(min-width: 1024px) 29vw, 304px" className="h-auto w-full" />
-              <Perch className="left-[60%] top-[2%]" />
+      {/* Peeks over the seam with the next section. The frame ends above the branded snack in its trunk. */}
+      <div className="pointer-events-none relative h-52 md:-mt-48 md:h-64 lg:static lg:mt-0 lg:h-0">
+        <div className="absolute -right-20 bottom-0 w-[26rem] lg:right-[-7vw] lg:w-[clamp(25rem,35vw,34rem)]">
+          <Scene as="div" mode="view" stageClassName="[overflow-x:visible] [overflow-y:clip]">
+            <Piece keys={PEEK} className="relative aspect-[1000/415] overflow-hidden">
+              <Image src={elephant} alt="Bath towels folded into an elephant with button eyes" sizes="(min-width: 1024px) 35vw, 416px" className="h-auto w-full" />
+              <Perch className="left-[60%] top-[4%]" />
             </Piece>
           </Scene>
         </div>

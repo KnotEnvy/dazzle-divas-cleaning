@@ -152,7 +152,7 @@ const tiers = [
     priceNote: 'Emergency fee depends on time of day and workload, quoted before dispatch.',
     featured: true,
     features: [
-      '4-hour dispatch SLA',
+      '4-hour dispatch goal',
       'Closest crew automatically pulled',
       'Real ETA, not a window',
       'Triage clean if time-pressed',
@@ -166,7 +166,7 @@ const tiers = [
     priceSuffix: 'rate + emergency fee',
     priceNote: 'Emergency fee depends on time of day and workload, quoted before dispatch.',
     features: [
-      '2-hour response SLA',
+      '2-hour response goal',
       'Crew pulled from active route',
       'Direct dispatcher hotline',
       'Mid-turnover handoff supported',
@@ -318,8 +318,8 @@ export default function EmergencyCleaningPage() {
         footnote={
           <>
             Pricing reflects standard turnover rates by property size. See our{' '}
-            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">turnover prices</Link> for detail; emergency tier adds the response-time
-            guarantee.
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">turnover prices</Link> for detail. Response windows are
+            goals, and a faster one may add an emergency fee, always quoted before dispatch.
           </>
         }
       />

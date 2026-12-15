@@ -328,5 +328,7 @@ export function createFlock(canvas, { count, maxRatio = 1.5, shade = [0.06, 0.12
         gl.drawArraysInstanced(gl.TRIANGLES, 0, 12, count);
       }
     },
+    /** Browsers allow few live contexts, so give this one back. */
+    destroy: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
   };
 }

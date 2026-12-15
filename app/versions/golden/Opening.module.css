@@ -8,10 +8,13 @@
 @media (min-width: 640px) { .hero { --arch-w: min(66vw, 50svh, 32rem); } }
 @media (min-width: 1024px) { .hero { --arch-w: min(34vw, 53svh, 33rem); --arch-h: calc(var(--arch-w) * 1.32); --drop: 0.23; } }
 
-.arch { position: relative; width: var(--arch-w); height: var(--arch-h); }
+/* On short phones the arch is shallow. --below carries the window on under the screen,
+   so it is tall enough to grow at the same pace as on any other phone. */
+.arch { position: relative; width: var(--arch-w); height: var(--arch-h); container-type: size; }
+.window, .ring { --below: max(0px, var(--arch-w) - 100cqh); }
 .window {
   position: absolute;
-  inset: 0;
+  inset: 0 0 calc(var(--below) * -1);
   overflow: hidden;
   border-radius: 999px 999px 1rem 1rem;
   transform-origin: 0 0;
@@ -19,7 +22,7 @@
 }
 .ring {
   position: absolute;
-  inset: -0.65rem;
+  inset: -0.65rem -0.65rem calc(-0.65rem - var(--below));
   border: 1px solid rgb(231 218 199 / 0.55);
   border-radius: 999px 999px 1.5rem 1.5rem;
 }
@@ -27,7 +30,7 @@
 .photo {
   position: absolute;
   left: -19%;
-  bottom: calc(var(--arch-w) * var(--drop) * -1);
+  bottom: calc(var(--below) - var(--arch-w) * var(--drop));
   width: 138%;
   aspect-ratio: 3 / 4;
   transform-origin: 0 0;
@@ -38,9 +41,15 @@
 @keyframes arrive { from { transform: translate3d(0, 2.75rem, 0) rotate(-2.5deg); } }
 
 .clock { position: absolute; opacity: 0; }
+.room { display: none; position: absolute; inset: 0; z-index: -1; }
+.room::after { content: ''; position: absolute; inset: 0; }
 /* Dark enough behind the clock for white text, clear over the bed and the window. */
-.shade { background: radial-gradient(86% 52% at 28% 22%, rgb(15 23 42 / 0.68), rgb(15 23 42 / 0.56) 50%, transparent), linear-gradient(rgb(15 23 42 / 0.5), transparent 32%); }
-@media (max-width: 767px) { .shade { background: linear-gradient(rgb(15 23 42 / 0.88), rgb(15 23 42 / 0.72) 30%, transparent 58%); } }
+.shade, .room::after { background: radial-gradient(86% 52% at 28% 22%, rgb(15 23 42 / 0.68), rgb(15 23 42 / 0.56) 50%, transparent), linear-gradient(rgb(15 23 42 / 0.5), transparent 32%); }
+@media (max-width: 767px) {
+  .shade { background: linear-gradient(rgb(15 23 42 / 0.88), rgb(15 23 42 / 0.72) 30%, transparent 58%); }
+  .room::after { background: linear-gradient(rgb(15 23 42 / 0.88), rgb(15 23 42 / 0.72) 18rem, transparent 27rem); }
+}
+@media (max-height: 35rem) { .room::after { background: linear-gradient(100deg, rgb(15 23 42 / 0.82) 40%, transparent 85%); } }
 /* Shade where the towels meet the bed, so the cutout sits in the picture. */
 .contact { position: absolute; inset: 52% 4% -7% 12%; background: radial-gradient(closest-side, rgb(15 23 42 / 0.7), transparent); }
 
@@ -101,9 +110,9 @@
 @media (prefers-reduced-motion: reduce), (scripting: none), (max-height: 35rem) {
   .hero.hero { height: auto; --arch-h: calc(var(--arch-w) * 1.32); }
   .figure { margin-bottom: 4.5rem; }
-  .clock > div { padding-top: 0; padding-bottom: 3.5rem; }
+  .room { display: block; }
   .hero.hero > div { position: relative; height: auto; min-height: 100svh; }
-  .clock { position: relative; opacity: 1; }
+  .clock { position: relative; isolation: isolate; min-height: max(24rem, 88svh); opacity: 1; }
   .rise { margin-top: 0; }
   .rise::before { display: none; }
 }
@@ -112,17 +121,15 @@
   .layer, .cover > .layer { position: relative; inset: auto; width: auto; height: auto; overflow: hidden; transform: none; container-type: size; border-radius: 1rem; }
   .cover { display: contents; }
   .edge { display: none; }
-  .align { inset: 0; width: 100%; height: 100%; }
 }
 html[data-motion='off'] .hero.hero { height: auto; --arch-h: calc(var(--arch-w) * 1.32); }
 html[data-motion='off'] .figure { margin-bottom: 4.5rem; }
-html[data-motion='off'] .clock > div { padding-top: 0; padding-bottom: 3.5rem; }
+html[data-motion='off'] .room { display: block; }
 html[data-motion='off'] .hero.hero > div { position: relative; height: auto; min-height: 100svh; }
-html[data-motion='off'] .clock { position: relative; opacity: 1; }
+html[data-motion='off'] .clock { position: relative; isolation: isolate; min-height: max(24rem, 88svh); opacity: 1; }
 html[data-motion='off'] .rise { margin-top: 0; }
 html[data-motion='off'] .rise::before { display: none; }
 html[data-motion='off'] .frame { display: grid; grid-template: 100% / 1fr 1fr; gap: 0.75rem; }
 html[data-motion='off'] .layer, html[data-motion='off'] .cover > .layer { position: relative; inset: auto; width: auto; height: auto; overflow: hidden; transform: none; container-type: size; border-radius: 1rem; }
 html[data-motion='off'] .cover { display: contents; }
 html[data-motion='off'] .edge { display: none; }
-html[data-motion='off'] .align { inset: 0; width: 100%; height: 100%; }

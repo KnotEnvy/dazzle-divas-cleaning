@@ -76,6 +76,7 @@ export const SUBJECTS = {
     tool: 'clean-plant',
   },
   move: {
+    photo: photo('turnover-29', { objectPosition: '45% 50%' }),
     print: photo('turnover-13'),
     lead: { name: 'clean-keys', width: 'clamp(9rem, 20vw, 19rem)', rotate: -8 },
     accent: { name: 'bubble-2', width: 'clamp(3.5rem, 8vw, 7.5rem)' },
@@ -139,6 +140,8 @@ export const SUBJECTS = {
   },
 };
 
+SUBJECTS.ormond = { ...SUBJECTS.beach, photo: photo('turnover-14') };
+
 // First match wins, so the narrow subjects come first.
 const HERO_RULES = [
   [/emergency/i, 'emergency'],
@@ -153,6 +156,7 @@ const HERO_RULES = [
   [/faq|question/i, 'faq'],
   [/ponce/i, 'inlet'],
   [/by-the-sea/i, 'patio'],
+  [/ormond beach/i, 'ormond'],
   [/daytona beach$/i, 'beachside'],
   [/shores/i, 'highrise'],
   [/port orange/i, 'mainland'],
@@ -196,8 +200,8 @@ const LINKS = {
   '/services/residential-house-cleaning': photo('glass-dining-room', { objectPosition: '50% 60%' }),
   '/services/deep-cleaning': photo('turnover-06'),
   '/services/eco-friendly-cleaning': photo('turnover-20'),
-  '/services/move-in-move-out-cleaning': photo('turnover-32'),
-  '/cleaning/ormond-beach': photo('oceanfront-stairs'),
+  '/services/move-in-move-out-cleaning': photo('turnover-29'),
+  '/cleaning/ormond-beach': photo('turnover-14'),
   '/cleaning/daytona-beach': photo('turnover-03'),
   '/cleaning/new-smyrna-beach': photo('turnover-19'),
   '/cleaning/ponce-inlet': photo('turnover-04'),

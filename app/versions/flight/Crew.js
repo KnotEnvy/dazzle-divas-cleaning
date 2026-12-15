@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import { Heart, ShieldCheck, Star, Zap } from 'lucide-react';
 import Perch from '../../components/butterfly/Perch';
-import { Piece, Scene } from '../../components/motion/Scene';
 import CrewStage from './CrewStage';
+import WarmImages from './WarmImages';
 import styles from './acts.module.css';
 
 // Lines from "What every turnover covers" on the vacation rental turnover page.
@@ -43,12 +43,13 @@ function Sink({ when }) {
   );
 }
 
-// Chapter 2, 11:30 AM. Four tools, one real sink, one wipe. Then the proof.
+// Chapter 2, 11:30 AM. Four tools, one real sink, one wipe. Then the trust strip.
 export default function Crew() {
   return (
     <section data-chapter="The crew" data-clock="11:30 AM" aria-labelledby="crew-title">
       <CrewStage className={styles.crew}>
         <div className={styles.crewStage}>
+          <WarmImages />
           <div data-crew="title" className={styles.crewTitle}>
             <p className="text-lead text-sky-100">11:30 AM</p>
             <h2 id="crew-title" className={`display-title ${styles.crewType}`}>The crew walks in.</h2>
@@ -90,46 +91,17 @@ export default function Crew() {
         </div>
       </CrewStage>
 
-      <Scene as="div" mode="view" className="overflow-hidden bg-diva-sand-100 text-slate-900">
-        <div className="container mx-auto px-6">
-          <ul className="grid grid-cols-2 gap-3 border-b border-diva-sand-200 py-5 text-sm font-medium text-slate-600 md:flex md:justify-between md:py-7 md:text-base">
-            {trust.map(([Icon, text], i) => (
-              <li key={i} className="inline-flex items-center gap-2">
-                <Icon className="shrink-0 text-diva-pink-700" size={18} aria-hidden /> {text}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="relative pb-14 pt-8 md:pb-28 md:pt-16">
-          <Piece
-            as="p"
-            keys={[[0, { x: -16 }], [0.5, { x: 0, e: 'out' }], [1, { x: 3 }]]}
-            className="relative whitespace-nowrap pl-5 text-diva-pink-700 md:pl-[3vw]"
-          >
-            <span className={`stat-number ${styles.huge}`}>550+</span>
-            <span className="eyebrow mt-2 block text-sm md:text-base">properties cleaned a year</span>
-            <Perch size={1.5} className="left-[min(58vw,62rem)] top-[4%]" />
-          </Piece>
-          <Piece
-            keys={[[0, { y: 16 }], [0.5, { y: 0, e: 'out' }]]}
-            narrowKeys={[[0, { y: 5 }], [0.45, { y: 0, e: 'out' }]]}
-            className="container relative mx-auto mt-8 px-6 md:-mt-[2.5vw] md:pl-[42%]"
-          >
-            <blockquote className="pull-quote text-3xl italic leading-snug md:text-5xl md:leading-[1.14]">
-              &ldquo;From new construction to ultra luxury they have come through for me as a property manager.&rdquo;
-            </blockquote>
-            <p className="mt-5 text-base text-slate-600">
-              Darnell Hatcher, Property Manager ·{' '}
-              <a href="/reviews" className="inline-flex min-h-11 items-center whitespace-nowrap font-medium text-diva-pink-700 underline-offset-4 hover:underline">Google review</a>
-            </p>
-            <div className="mt-6 border-t border-diva-sand-200 pt-5 text-base text-slate-600 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-8">
-              <p><span className="stat-number text-4xl text-slate-900">2–4 hr</span> average turnover</p>
-              <p>Available today · Emergency turnovers available</p>
-            </div>
-          </Piece>
-        </div>
-      </Scene>
+      {/* The wipe's last word, on the way into the bedroom. */}
+      <div className="relative overflow-hidden bg-diva-sand-100 text-slate-900">
+        <Perch size={1.4} className="right-[12%] top-6 md:right-[7%] md:top-8" />
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 px-6 pb-16 pt-24 md:px-[4vw] lg:flex lg:justify-between lg:pb-24 lg:pt-28">
+          {trust.map(([Icon, text], i) => (
+            <li key={i} className="max-w-[9ch] font-display text-[1.7rem] leading-[1.05] tracking-tight md:text-5xl md:leading-none lg:text-[3.6vw]">
+              <Icon className="mb-4 size-6 text-diva-pink-700 md:mb-6 md:size-8" aria-hidden /> {text}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

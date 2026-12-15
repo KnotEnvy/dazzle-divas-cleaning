@@ -8,7 +8,9 @@
 .flyer > * { position: absolute; left: calc(var(--span) / -2); top: calc(var(--span) / -2.16); }
 .shadow > * { filter: brightness(0) blur(3px); opacity: 0.2; }
 .over { position: relative; }
-.name { font-size: clamp(3.4rem, 11.4vw, 11.5rem); line-height: 0.88; letter-spacing: -0.045em; text-wrap: balance; }
+.name { font-size: clamp(3.4rem, 11.4vw, 11.5rem); line-height: 0.88; letter-spacing: -0.045em; text-wrap: balance; margin-bottom: 0.16em; }
+/* Dry sand close around the small words, over foam and scrub. */
+.name ~ * { text-shadow: 0 0 2px #f1e6d2, 0 0 10px #f1e6d2, 0 0 22px #f1e6d2; }
 @media (max-width: 767px) {
   .flight { --span: 4.6rem; }
   .air { background: linear-gradient(94deg, #f3e8d3 0 68%, #d3c1a4 74%, #fbfaf4 76%, #b6d8cd 78%, #4f9ea3 100%); }
@@ -28,7 +30,7 @@
   .dune { height: 40svh; bottom: 6svh; }
   .oats { height: 22svh; bottom: 0; }
 }
-.first, .last { font-size: clamp(2.6rem, min(7.4vw, 12svh), 7.5rem); line-height: 0.9; letter-spacing: -0.04em; }
+.first, .last { font-size: clamp(2.6rem, min(7.4vw, 12svh), 7.5rem); line-height: 0.9; letter-spacing: -0.04em; margin-bottom: 0.1em; }
 
 /* A still of the same coast for visitors who get no moving one. */
 .flight[data-still] .air { background: url('./coast-still.webp') 69% 50% / cover; }

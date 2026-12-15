@@ -159,7 +159,7 @@ export const tools = [
   {
     name: 'list_services',
     title: 'List services',
-    description: 'The six cleaning services Dazzle Divas Cleaning offers, each with a summary, its page URL and how it is priced.',
+    description: 'The cleaning services Dazzle Divas Cleaning offers, each with a summary, its page URL and how it is priced.',
     inputSchema: noInput,
     outputSchema: obj(
       {

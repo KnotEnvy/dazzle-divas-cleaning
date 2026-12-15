@@ -194,5 +194,7 @@ export function createCoast(canvas) {
       gl.uniform1f(at.time, time);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
+    /** Browsers allow few live contexts, so give this one back. */
+    destroy: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
   };
 }

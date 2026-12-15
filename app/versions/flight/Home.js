@@ -39,7 +39,8 @@ export default function Home({ lastYear }) {
         <Coast />
         <FAQ />
         <Dusk />
-        <MobileActions />
+        {/* From md up the Hud carries the quote link instead. */}
+        <div className="md:hidden"><MobileActions /></div>
       </div>
     </Layout>
   );

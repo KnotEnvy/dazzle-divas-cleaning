@@ -171,6 +171,7 @@ export default function NewSmyrnaBeachPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref="/?service=vacationTurnover&city=new-smyrna-beach#contact"
         eyebrow="Service Area"
         title="Vacation rental cleaning in New Smyrna Beach"
         subtitle="From Flagler Avenue beachside condos to canal-front houses along the Indian River. Boutique-rental focus, surf-tourism aware, photo-verified turnovers."
@@ -235,6 +236,7 @@ export default function NewSmyrnaBeachPage() {
         items={faqs}
       />
       <CTABand
+        quoteHref="/?service=vacationTurnover&city=new-smyrna-beach#contact"
         title="Cleaning your New Smyrna Beach rental?"
         subtitle="Free quote, no commitment. Boutique scope, hospitality standard."
       />

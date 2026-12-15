@@ -173,6 +173,7 @@ export default function DaytonaBeachShoresPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref="/?service=vacationTurnover&city=daytona-beach-shores#contact"
         eyebrow="Service Area"
         title="Vacation rental cleaning in Daytona Beach Shores"
         subtitle="High-rise condo turnovers along South Atlantic Avenue, with front-desk keys, elevator timing, and parking worked out before turnover day."
@@ -245,6 +246,7 @@ export default function DaytonaBeachShoresPage() {
         items={faqs}
       />
       <CTABand
+        quoteHref="/?service=vacationTurnover&city=daytona-beach-shores#contact"
         title="Own a condo in Daytona Beach Shores?"
         subtitle="Free quote within 24 hours. Tell us the building and we will plan around its rules."
       />

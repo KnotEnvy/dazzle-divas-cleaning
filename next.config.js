@@ -55,10 +55,11 @@ const nextConfig = {
       '</.well-known/ard.json>; rel="ard"; type="application/ai-catalog+json", ';
     return [
       ...originTrial,
-      // Pages with a Markdown version: advertise it, and vary on Accept,
-      // because proxy.js serves Markdown at the same URL when asked for it.
-      // The Link header also reaches negotiated Markdown responses, so it
-      // carries the canonical HTML URL too.
+      // Pages with a Markdown version: advertise it. proxy.js serves Markdown
+      // at the same URL when asked for it. Next replaces this Vary on HTML
+      // responses, so only Markdown responses list Accept (see proxy.js and
+      // docs/agents.md). The Link header also reaches negotiated Markdown
+      // responses, so it carries the canonical HTML URL too.
       ...MARKDOWN_PATHS.map((path) => ({
         source: path,
         headers: [

@@ -38,10 +38,51 @@ export default function ButterflyCompanion() {
       body.dataset.state = next;
     };
 
+    // Only perches within a screen of the viewport are measured each frame. An
+    // IntersectionObserver keeps that set, and a MutationObserver hands it
+    // perches that mount later (client-side navigation, opened panels). It
+    // tracks the perch's real box, so pinned scenes and moving pieces work too.
+    const near = new Set();
+    const watched = new WeakSet();
+    const nearby = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) near.add(entry.target);
+        else near.delete(entry.target);
+      }
+      wakeEngine();
+    }, { rootMargin: '100% 0px' });
+    const perchesIn = (node) => {
+      if (node.nodeType !== 1) return [];
+      return node.matches('[data-perch]') ? [node] : node.querySelectorAll('[data-perch]');
+    };
+    const watch = (perch) => {
+      if (watched.has(perch)) return;
+      watched.add(perch);
+      nearby.observe(perch);
+    };
+    const forget = (perch) => {
+      if (perch.isConnected) return; // moved, not removed
+      watched.delete(perch);
+      near.delete(perch);
+      nearby.unobserve(perch);
+    };
+    perchesIn(document.body).forEach(watch);
+    const mounts = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.removedNodes) perchesIn(node).forEach(forget);
+        for (const node of record.addedNodes) perchesIn(node).forEach(watch);
+      }
+    });
+    mounts.observe(document.body, { childList: true, subtree: true });
+
     const findPerch = (vh) => {
       let best = null;
       let bestDistance = Infinity;
-      for (const perch of document.querySelectorAll('[data-perch]')) {
+      for (const perch of near) {
+        if (!perch.isConnected) {
+          forget(perch);
+          continue;
+        }
         const r = perch.getBoundingClientRect();
         if (r.bottom < 70 || r.top > vh - 40 || r.right < 0 || r.left > window.innerWidth) continue;
         // Skip perches on layers that a scene has faded out.
@@ -107,6 +148,8 @@ export default function ButterflyCompanion() {
     window.addEventListener('dazzle:celebrate', celebrate);
     return () => {
       stop();
+      nearby.disconnect();
+      mounts.disconnect();
       window.removeEventListener('dazzle:celebrate', celebrate);
     };
   }, []);

@@ -8,10 +8,11 @@ import { photo } from '../inner-local/photos';
 
 // Street names set large, with a stack of our own photos dealt beside them.
 
+// The left prints come up from the middle of the pile, never across the words beside it.
 const DEALT = [
-  { place: 'left-[4%] top-[2%] rotate-[-7deg]', from: { x: -30, y: -18, r: -40 } },
+  { place: 'left-[4%] top-[2%] rotate-[-7deg]', from: { x: 12, y: 16, r: -40 } },
   { place: 'right-[2%] top-[10%] rotate-[5deg]', from: { x: 34, y: -10, r: 36 } },
-  { place: 'left-[0%] top-[43%] rotate-[4deg]', from: { x: -34, y: 24, r: 30 } },
+  { place: 'left-[0%] top-[43%] rotate-[4deg]', from: { x: 14, y: 12, r: 30 } },
   { place: 'right-[5%] top-[49%] rotate-[-4deg]', from: { x: 30, y: 34, r: -34 } },
 ];
 

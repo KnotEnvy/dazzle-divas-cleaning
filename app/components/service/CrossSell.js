@@ -16,7 +16,7 @@ export default function CrossSell({ title, items }) {
       <div className="container mx-auto px-6">
         {title && <h2 className="section-title mb-10 max-w-3xl text-slate-900 md:mb-14">{title}</h2>}
         <Scene as="div" mode="view">
-          <ul className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
+          <ul className="grid gap-x-8 gap-y-10 md:grid-cols-3 lg:gap-y-16">
             {items.map((item, i) => {
               const Icon = item.icon;
               const view = item.photo || linkPhoto(item.href);
@@ -31,7 +31,7 @@ export default function CrossSell({ title, items }) {
                           alt=""
                           fill
                           quality={65}
-                          sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 11rem"
+                          sizes="(min-width: 768px) 30vw, 11rem"
                           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           style={{ objectPosition: view.objectPosition }}
                         />

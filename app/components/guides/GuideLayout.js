@@ -37,7 +37,7 @@ const PROSE = [
   '[&_ul]:mt-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6',
   '[&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-6',
   '[&_li]:pl-1 [&_li::marker]:text-diva-pink-500',
-  '[&_h3]:mt-10 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-snug [&_h3]:text-slate-900',
+  '[&_h3]:mt-10 [&_h3]:font-display [&_h3]:text-2xl [&_h3]:leading-tight [&_h3]:text-slate-900',
   '[&_strong]:font-semibold [&_strong]:text-slate-900',
   '[&_a]:font-medium [&_a]:text-diva-pink-700 [&_a]:underline [&_a]:decoration-diva-pink-300 [&_a]:underline-offset-2',
   '[&_a:hover]:text-diva-pink-800 [&_a:hover]:decoration-diva-pink-600',
@@ -265,7 +265,10 @@ export default function GuideLayout({
       </article>
 
       {relatedCards.length + services.length > 0 && (
-        <CrossSell title="Related guides and services" items={[...relatedCards, ...services]} />
+        // Every guide lists four, so they run two by two, then four across.
+        <div className="md:[&_ul]:grid-cols-2 xl:[&_ul]:grid-cols-4">
+          <CrossSell title="Related guides and services" items={[...relatedCards, ...services]} />
+        </div>
       )}
 
       <CTABand

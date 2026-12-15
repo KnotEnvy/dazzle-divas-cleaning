@@ -157,8 +157,8 @@ const pageLd = graph(
     path: PATH,
     name: metadata.title,
     description: metadata.description,
-    image: '/images/stairsOcean_divas.jpg',
-    imageAlt: 'Ocean view from a Volusia County coastal vacation rental',
+    image: '/images/gallery/turnover-14-living-room.jpg',
+    imageAlt: 'Living room after a Dazzle Divas turnover: folded throws on the seating overlooking an ocean view',
     about: { '@id': serviceNode['@id'] },
   }),
 );
@@ -171,11 +171,12 @@ export default function OrmondBeachPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref="/?service=vacationTurnover&city=ormond-beach#contact"
         eyebrow="Service Area"
         title="Vacation rental cleaning in Ormond Beach"
         subtitle="From oceanfront condos along Ocean Shore Boulevard to mainland homes in Halifax Plantation. Hospitality-grade turnovers, photo-verified, same-day available."
-        image="/images/stairsOcean_divas.jpg"
-        imageAlt="Ocean view from a Volusia County coastal vacation rental"
+        image="/images/gallery/turnover-14-living-room.jpg"
+        imageAlt="Living room after a Dazzle Divas turnover: folded throws on the seating overlooking an ocean view"
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
@@ -244,6 +245,7 @@ export default function OrmondBeachPage() {
         items={faqs}
       />
       <CTABand
+        quoteHref="/?service=vacationTurnover&city=ormond-beach#contact"
         title="Cleaning your Ormond Beach rental?"
         subtitle="Free quote, no commitment. Most Ormond quotes returned within 24 hours."
       />

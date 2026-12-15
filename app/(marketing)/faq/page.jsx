@@ -31,32 +31,31 @@ const breadcrumbs = [
 const categories = faqCategories;
 const items = faq;
 
+const LINK = 'font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800';
+
 export default function FAQPage() {
   return (
     <>
       <ServiceHero
         eyebrow="Help Center"
         title="Vacation rental cleaning FAQ"
-        subtitle={
-          <>
-            Everything Volusia County hosts ask about vacation rental cleaning: booking, scope,
-            pricing, local quirks, and 24/7 dispatch. Search or filter by category below. Prices
-            are on our <Link href="/pricing" className="font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800">pricing page</Link>, the{' '}
-            <Link href="/services/vacation-rental-turnover" className="font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800">turnover service</Link>{' '}
-            and <Link href="/services/emergency-cleaning" className="font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800">same-day cleaning</Link>{' '}
-            pages cover each service in full, and the towns we serve are on our{' '}
-            <Link href="/cleaning" className="font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800">service areas</Link> page. Hiring a cleaner for the
-            first time? Start with{' '}
-            <Link href="/guides/how-to-hire-vacation-rental-cleaner-volusia" className="font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800">
-              how to hire a vacation rental cleaner
-            </Link>
-            .
-          </>
-        }
+        subtitle="Everything Volusia County hosts ask about vacation rental cleaning: booking, scope, pricing, local quirks, and 24/7 dispatch."
         image="/images/cleanSink_divas.jpg"
         imageAlt="Clean kitchen sink in a vacation rental"
         breadcrumbs={breadcrumbs}
       />
+      <div className="container mx-auto px-6 pt-14 md:pt-20">
+        <p className="max-w-3xl text-lg leading-relaxed text-slate-700">
+          Search or filter by category below. Prices are on our{' '}
+          <Link href="/pricing" className={LINK}>pricing page</Link>, the{' '}
+          <Link href="/services/vacation-rental-turnover" className={LINK}>turnover service</Link> and{' '}
+          <Link href="/services/emergency-cleaning" className={LINK}>same-day cleaning</Link> pages cover each
+          service in full, and the towns we serve are on our{' '}
+          <Link href="/cleaning" className={LINK}>service areas</Link> page. Hiring a cleaner for the first time?
+          Start with{' '}
+          <Link href="/guides/how-to-hire-vacation-rental-cleaner-volusia" className={LINK}>how to hire a vacation rental cleaner</Link>.
+        </p>
+      </div>
       <FAQAccordion items={items} categories={categories} />
       <CTABand
         title="Still have a question?"

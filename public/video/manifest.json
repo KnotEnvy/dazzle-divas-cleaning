@@ -62,12 +62,13 @@
     "route": "OpenCV subpixel pushes and cross-dissolves on gallery turnover-04, turnover-20, turnover-02 and swan_divas.jpg.",
     "mobile": {
       "file": "photo-reel-m.mp4",
-      "width": 1280,
-      "height": 720,
+      "width": 720,
+      "height": 1280,
       "duration": 14,
       "fps": 24,
-      "bytes": 599450,
-      "codec": "h264"
+      "bytes": 2044586,
+      "codec": "h264",
+      "poster": "photo-reel-m.webp"
     }
   },
   "ocean-dawn": {

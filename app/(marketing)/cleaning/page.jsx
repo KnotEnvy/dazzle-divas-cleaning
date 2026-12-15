@@ -4,7 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import ServiceHero from '../../components/service/ServiceHero';
 import ServiceAreaMap from '../../components/city/ServiceAreaMap';
 import CTABand from '../../components/service/CTABand';
-import Reveal, { StaggerGroup, StaggerItem } from '../../components/motion/Reveal';
+import Perch from '../../components/butterfly/Perch';
+import SectionIntro from '../../components/inner/SectionIntro';
+import { StaggerGroup, StaggerItem } from '../../components/motion/Reveal';
 import { SITE_URL, BUSINESS_REF, WEBSITE_REF, graph } from '../../lib/seo';
 
 const PATH = '/cleaning';
@@ -40,8 +42,8 @@ const towns = [
   {
     name: 'Ormond Beach',
     href: '/cleaning/ormond-beach',
-    image: '/images/stairsOcean_divas.jpg',
-    alt: 'Ocean view from a Volusia County coastal vacation rental',
+    image: '/images/gallery/turnover-20-living-room.jpg',
+    alt: 'Living room after a Dazzle Divas turnover: freshly vacuumed rug facing wide-open windows',
     line: 'Oceanfront condos on Ocean Shore Boulevard and mainland homes in Halifax Plantation and The Trails.',
     note: 'Snowbird season, October to April, means longer stays and deeper turnovers.',
   },
@@ -49,7 +51,7 @@ const towns = [
     name: 'Daytona Beach',
     href: '/cleaning/daytona-beach',
     image: '/images/livingroom_divas.jpg',
-    alt: 'Living area in a Daytona Beach vacation rental',
+    alt: 'Living area in a Volusia County vacation rental',
     line: 'High-rise condos along North Atlantic Avenue, homes on the South Peninsula, and family rentals inland.',
     note: 'Race weeks and Bike Week compress a month of bookings into a few days, so we reserve capacity ahead.',
   },
@@ -81,7 +83,7 @@ const towns = [
     name: 'New Smyrna Beach',
     href: '/cleaning/new-smyrna-beach',
     image: '/images/livingroom2_divas.jpg',
-    alt: 'Bright living space in a New Smyrna Beach vacation rental',
+    alt: 'Bright living space in a Volusia County vacation rental',
     line: 'Flagler Avenue beachside condos, canal-front houses on the Indian River, Coronado Island, and Bethune Beach.',
     note: 'Sand and salt come standard, so patios and porches get the same care as the inside.',
   },
@@ -124,32 +126,38 @@ const pageLd = graph({
   },
 });
 
-function TownCard({ town }) {
+// Seven towns without a gap: rows of 2, 3 and 2 on desktop. On a tablet the
+// third town takes a full row, so the pairs around it come out even.
+const spanOf = (i) => [
+  i > 1 && i < 5 ? 'lg:col-span-2' : 'lg:col-span-3',
+  i === 2 ? 'md:col-span-2' : '',
+].join(' ');
+const frameOf = (i) => [
+  i > 1 && i < 5 ? 'lg:aspect-[4/5]' : 'lg:aspect-[3/2]',
+  i === 2 ? 'md:aspect-[2/1]' : '',
+].join(' ');
+
+function TownCard({ town, frame }) {
   return (
-    <Link
-      href={town.href}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:border-diva-pink-300 hover:shadow-colored-pink"
-    >
-      <div className="relative aspect-[4/3] bg-slate-200">
+    <Link href={town.href} className="group block">
+      <div className={`relative aspect-[4/3] overflow-hidden bg-slate-200 ${frame}`}>
         <Image
           src={town.image}
           alt={town.alt}
           fill
-          sizes="(min-width: 1536px) 459px, (min-width: 1280px) 384px, (min-width: 1024px) 299px, (min-width: 768px) 336px, calc(100vw - 48px)"
-          className="object-cover"
+          sizes="(min-width: 1024px) 46vw, 100vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-bold text-slate-900 transition-colors group-hover:text-diva-pink-700">
-          {town.name}
-        </h3>
-        <p className="mt-3 leading-relaxed text-slate-700">{town.line}</p>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">{town.note}</p>
-        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-diva-pink-700 transition-all group-hover:gap-2">
-          Cleaning in {town.name}
-          <ArrowRight size={14} aria-hidden />
-        </span>
-      </div>
+      <h3 className="mt-5 border-b border-slate-300 pb-4 font-display text-3xl leading-tight text-slate-900 group-hover:text-diva-pink-700">
+        {town.name}
+      </h3>
+      <p className="mt-4 leading-relaxed text-slate-700">{town.line}</p>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600">{town.note}</p>
+      <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-diva-pink-700">
+        Cleaning in {town.name}
+        <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" />
+      </span>
     </Link>
   );
 }
@@ -169,19 +177,13 @@ export default function ServiceAreasPage() {
         imageAlt="Ocean view from a Volusia County coastal vacation rental"
         breadcrumbs={breadcrumbs}
       />
-      <section className="bg-white py-20 md:py-28">
+      <section className="overflow-hidden bg-white py-20 md:py-28">
         <div className="container mx-auto px-6">
-          <div className="mb-12 max-w-3xl">
-            <Reveal>
-              <span className="eyebrow">North to south</span>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 className="section-title mt-3 text-slate-900">
-                Airbnb and vacation rental cleaning, town by town
-              </h2>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <p className="mt-5 text-lg leading-relaxed text-slate-600">
+          <SectionIntro
+            eyebrow="North to south"
+            title="Airbnb and vacation rental cleaning, town by town"
+            lead={
+              <>
                 Turnover prices are the same published rates in every town, set by bedroom count on
                 our{' '}
                 <Link href="/pricing" className={LINK_CLASS}>
@@ -193,16 +195,17 @@ export default function ServiceAreasPage() {
                 </Link>{' '}
                 are the same too: turnovers, same-day cleaning, house cleaning, deep cleans, and
                 move-outs.
-              </p>
-            </Reveal>
-          </div>
+              </>
+            }
+          />
           <StaggerGroup
             stagger={0.06}
-            className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+            className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-6 lg:gap-y-20"
           >
-            {towns.map((town) => (
-              <StaggerItem key={town.href} className="h-full">
-                <TownCard town={town} />
+            {towns.map((town, i) => (
+              <StaggerItem key={town.href} className={`relative ${spanOf(i)}`}>
+                <Perch size={0.9} className="right-12 top-0" />
+                <TownCard town={town} frame={frameOf(i)} />
               </StaggerItem>
             ))}
           </StaggerGroup>

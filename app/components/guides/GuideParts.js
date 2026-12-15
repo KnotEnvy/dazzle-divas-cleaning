@@ -54,50 +54,45 @@ export function Callout({ title, children }) {
   );
 }
 
-// Simple comparison table. The first cell of each row is a row header.
-// Scrolls horizontally inside its own box on narrow screens so the page
-// itself never scrolls sideways.
+// Simple comparison table. The first cell of each row is a row header. Below sm each
+// row stacks, with the column name above its value, so nothing is cut off. The roles
+// keep it a table for assistive tech when CSS changes the display.
 export function DataTable({ caption, columns, rows }) {
   return (
-    <div
-      className="mt-8 overflow-x-auto border-y border-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-diva-pink-700"
-      role="region"
-      aria-label={caption}
-      tabIndex={0}
-    >
-      <table className="w-full min-w-[34rem] text-left text-base">
-        <caption className="sr-only">{caption}</caption>
-        <thead className="bg-diva-sand-50 text-sm text-slate-700">
-          <tr>
-            {columns.map((column) => (
-              <th key={column} scope="col" className="px-4 py-3 font-semibold">
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-200">
-          {rows.map((row) => (
-            <tr key={row[0]}>
-              {row.map((cell, j) =>
-                j === 0 ? (
-                  <th
-                    key={j}
-                    scope="row"
-                    className="px-4 py-3 align-top font-semibold text-slate-900"
-                  >
-                    {cell}
-                  </th>
-                ) : (
-                  <td key={j} className="px-4 py-3 align-top leading-relaxed text-slate-700">
-                    {cell}
-                  </td>
-                )
-              )}
-            </tr>
+    <table role="table" className="mt-8 block w-full border-y border-slate-300 text-left text-base sm:table">
+      <caption className="sr-only">{caption}</caption>
+      <thead role="rowgroup" className="sr-only bg-diva-sand-50 text-sm text-slate-700 sm:not-sr-only sm:table-header-group">
+        <tr role="row">
+          {columns.map((column) => (
+            <th key={column} role="columnheader" scope="col" className="px-4 py-3 font-semibold">
+              {column}
+            </th>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </tr>
+      </thead>
+      <tbody role="rowgroup" className="block divide-y divide-slate-300 sm:table-row-group">
+        {rows.map((row) => (
+          <tr key={row[0]} role="row" className="block py-5 sm:table-row sm:py-0">
+            {row.map((cell, j) =>
+              j === 0 ? (
+                <th
+                  key={j}
+                  role="rowheader"
+                  scope="row"
+                  className="block align-top font-display text-xl font-normal leading-tight text-slate-900 sm:table-cell sm:px-4 sm:py-4"
+                >
+                  {cell}
+                </th>
+              ) : (
+                <td key={j} role="cell" className="mt-3 block align-top leading-relaxed text-slate-700 sm:table-cell sm:px-4 sm:py-4">
+                  <span aria-hidden className="block text-sm text-slate-600 sm:hidden">{columns[j]}</span>
+                  {cell}
+                </td>
+              )
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

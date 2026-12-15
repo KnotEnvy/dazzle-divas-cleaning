@@ -33,9 +33,11 @@ the count and the review list disagree.
 
 HTML pages with a Markdown version send `Link: <canonical>; rel="canonical", <path.md>; rel="alternate"`.
 Home also links `llms.txt` and the AI catalog. `proxy.js` runs only when a request's Accept header
-mentions `text/markdown`, so browsers never reach it and the HTML stays static and cached.
-Locally, `next start` replaces the `Vary: Accept` set in `next.config.js` on HTML responses. The
-Markdown responses do carry `Vary: Accept`. On Vercel the proxy runs before the CDN cache.
+mentions markdown (in any letter case), so browsers never reach it and the HTML stays static and cached.
+Next replaces the `Vary: Accept` set in `next.config.js` on HTML responses, so the HTML does not list
+Accept. The Markdown responses do carry `Vary: Accept`. On Vercel the proxy runs before the CDN cache,
+and Cloudflare, which sits in front, does not cache HTML by default, so this is safe. If a Cloudflare
+"cache everything" rule is ever added, exclude these paths or serve Markdown only at the `.md` URLs.
 
 ## Tools
 

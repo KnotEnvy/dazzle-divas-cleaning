@@ -1,9 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import ServiceHero from '../../components/service/ServiceHero';
 import CTABand from '../../components/service/CTABand';
-import Reveal from '../../components/motion/Reveal';
+import SectionIntro from '../../components/inner/SectionIntro';
+import RoomPhoto from './_components/RoomPhoto';
 import { SITE_URL, BUSINESS_REF, WEBSITE_REF, graph } from '../../lib/seo';
 
 const PATH = '/services';
@@ -31,6 +31,7 @@ const hostServices = [
   {
     href: '/services/vacation-rental-turnover',
     name: 'Airbnb & vacation rental turnover',
+    linkName: 'Airbnb & vacation rental turnover',
     image: '/images/master_divas.jpg',
     alt: 'Pristine staged bedroom in a Volusia County vacation rental',
     what: 'The clean between checkout and check-in. Guest-ready in 2–4 hours, with linens and laundry, restocking, and a 30-point photo checklist sent to your phone before we leave.',
@@ -40,6 +41,7 @@ const hostServices = [
   {
     href: '/services/emergency-cleaning',
     name: 'Emergency & same-day cleaning',
+    linkName: 'emergency & same-day cleaning',
     image: '/images/livingroom_divas.jpg',
     alt: 'Clean, staged living room ready for vacation rental guests',
     what: 'For a surprise booking, a cleaner who did not show, or a property after a storm. We answer the phone 24/7 and aim to respond within 2 hours.',
@@ -49,6 +51,7 @@ const hostServices = [
   {
     href: '/services/property-management',
     name: 'Property management cleaning',
+    linkName: 'property management cleaning',
     image: '/images/livingroom2_divas.jpg',
     alt: 'Spacious living area in a managed Volusia County vacation rental',
     what: 'One point of contact for every unit, calendar sync, monthly reporting, and reserved capacity in peak weeks.',
@@ -61,6 +64,7 @@ const homeServices = [
   {
     href: '/services/residential-house-cleaning',
     name: 'House cleaning',
+    linkName: 'house cleaning',
     image: '/images/diningRoom_divas.jpg',
     alt: 'Dining room with a spotless glass table, woven chairs, and white plantation shutters',
     what: 'Weekly, bi-weekly, monthly, or one-time cleaning of the home you live in, held to the standard we use on rentals.',
@@ -70,6 +74,7 @@ const homeServices = [
   {
     href: '/services/deep-cleaning',
     name: 'Deep cleaning',
+    linkName: 'deep cleaning',
     image: '/images/kitchen_divas.jpg',
     alt: 'Bright kitchen with a white range, dishwasher, and wiped-down cabinets in a Volusia County rental',
     what: 'The work regular cleans skip: ceiling fans, baseboards, grout, and the inside of cabinets and appliances.',
@@ -79,6 +84,7 @@ const homeServices = [
   {
     href: '/services/move-in-move-out-cleaning',
     name: 'Move-in & move-out cleaning',
+    linkName: 'move-in & move-out cleaning',
     image: '/images/bath2_divas.jpg',
     alt: 'Tiled walk-in shower and wood vanity with a round mirror, cleaned and staged for guests',
     what: 'An empty-home clean that reaches inside cabinets, drawers, closets, and appliances, timed to your lease end or closing date.',
@@ -88,6 +94,7 @@ const homeServices = [
   {
     href: '/services/eco-friendly-cleaning',
     name: 'Eco-friendly cleaning',
+    linkName: 'eco-friendly cleaning',
     image: '/images/twinBed_divas.jpg',
     alt: 'Bright bedroom with two made twin beds in seashell quilts and a ceiling fan',
     what: 'Non-toxic, fragrance-conscious products on any service above, with the same checklist and photo verification.',
@@ -125,67 +132,46 @@ const pageLd = graph({
 
 function ServiceRow({ service, flip }) {
   return (
-    <Reveal>
-      <article className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
-        <div
-          className={`relative aspect-[4/3] overflow-hidden rounded-3xl bg-slate-200 shadow-xl ${
-            flip ? 'md:order-2' : ''
-          }`}
-        >
-          <Image
-            src={service.image}
-            alt={service.alt}
-            fill
-            sizes="(min-width: 1536px) 720px, (min-width: 1280px) 592px, (min-width: 1024px) 464px, (min-width: 768px) 336px, calc(100vw - 48px)"
-            className="object-cover"
-          />
-        </div>
-        <div>
-          <h3 className="text-2xl font-bold text-slate-900">
-            <Link href={service.href} className="hover:text-diva-pink-700">
-              {service.name}
-            </Link>
-          </h3>
-          <p className="mt-4 text-lg leading-relaxed text-slate-700">{service.what}</p>
-          <dl className="mt-5 space-y-3 text-slate-600">
-            <div>
-              <dt className="eyebrow text-slate-600">Who it suits</dt>
-              <dd className="mt-1 leading-relaxed">{service.who}</dd>
-            </div>
-            <div>
-              <dt className="eyebrow text-slate-600">Price</dt>
-              <dd className="mt-1 leading-relaxed">{service.price}</dd>
-            </div>
-          </dl>
-          <Link
-            href={service.href}
-            className="mt-6 inline-flex items-center gap-1 font-semibold text-diva-pink-700 transition-all hover:gap-2"
-          >
-            More on {service.name.toLowerCase()}
-            <ArrowRight size={16} aria-hidden />
+    <article className="grid items-center gap-x-16 gap-y-8 md:grid-cols-2 lg:grid-cols-12">
+      <RoomPhoto
+        src={service.image}
+        alt={service.alt}
+        sizes="(min-width: 1024px) 56vw, (min-width: 768px) 48vw, 100vw"
+        className={`aspect-[4/3] md:aspect-square lg:col-span-7 lg:aspect-[3/2] ${flip ? '-mr-6 md:order-2 md:mr-0' : '-ml-6 md:ml-0'}`}
+      />
+      <div className="lg:col-span-5">
+        <h3 className="font-display text-3xl leading-tight text-slate-900 lg:text-4xl">
+          <Link href={service.href} className="hover:text-diva-pink-700">
+            {service.name}
           </Link>
-        </div>
-      </article>
-    </Reveal>
+        </h3>
+        <p className="mt-4 text-lg leading-relaxed text-slate-700">{service.what}</p>
+        <dl className="mt-6 divide-y divide-slate-900/20 border-y border-slate-900/20">
+          {[['Who it suits', service.who], ['Price', service.price]].map(([term, detail]) => (
+            <div key={term} className="grid grid-cols-[6.5rem_1fr] gap-4 py-4 leading-relaxed md:max-lg:block">
+              <dt className="text-sm font-semibold leading-relaxed text-slate-900">{term}</dt>
+              <dd className="text-slate-700">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link
+          href={service.href}
+          className="group mt-4 inline-block text-balance py-2.5 font-semibold text-diva-pink-700 hover:text-diva-pink-800"
+        >
+          More on {service.linkName}
+          <ArrowRight size={16} aria-hidden className="ml-1.5 inline transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
+    </article>
   );
 }
 
 function ServiceBand({ eyebrow, title, intro, items, tone }) {
   return (
-    <section className={`py-20 md:py-28 ${tone === 'sand' ? 'bg-diva-sand-100' : 'bg-white'}`}>
+    <section className={`overflow-hidden py-20 md:py-28 ${tone === 'sand' ? 'bg-diva-sand-100' : 'bg-white'}`}>
       <div className="container mx-auto px-6">
-        <div className="mb-14 max-w-3xl">
-          <Reveal>
-            <span className="eyebrow">{eyebrow}</span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="section-title mt-3 text-slate-900">{title}</h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">{intro}</p>
-          </Reveal>
-        </div>
-        <div className="space-y-16 md:space-y-20">
+        <SectionIntro eyebrow={eyebrow} title={title} lead={intro} />
+        <div className="space-y-16 md:space-y-24">
           {items.map((service, i) => (
             <ServiceRow key={service.href} service={service} flip={i % 2 === 1} />
           ))}

@@ -398,7 +398,14 @@ export default function PricingPage() {
         subject="pricing"
         eyebrow="Transparent pricing"
         title="Vacation rental turnovers in Volusia County start at $100"
-        subtitle="$100–$140 for a studio or 1 bedroom, $140–$200 for 2 bedrooms, and $200–$280 for 3 bedrooms and up. Laundry, restocking, and 30-point photo verification come with every tier."
+        subtitle={
+          <>
+            <span className="whitespace-nowrap">$100–$140</span> for a studio or 1 bedroom,{' '}
+            <span className="whitespace-nowrap">$140–$200</span> for 2, and{' '}
+            <span className="whitespace-nowrap">$200–$280</span> for 3 and up. Laundry, restocking, and{' '}
+            <span className="whitespace-nowrap">30-point</span> photo verification included.
+          </>
+        }
         image="/images/swans_divas.jpg"
         imageAlt="Towel swans and a welcome treat staged on a freshly made bed in a beach rental"
         breadcrumbs={breadcrumbs}

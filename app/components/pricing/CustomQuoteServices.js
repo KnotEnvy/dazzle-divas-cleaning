@@ -36,8 +36,9 @@ export default function CustomQuoteServices({
             return (
               <li key={service.name} className="border-t border-slate-300">
                 <Scene as="article" mode="view" stageClassName="grid grid-cols-[5.5rem_1fr] gap-x-6 py-10 sm:grid-cols-[10rem_1fr] sm:gap-x-8">
+                  {/* Rises inside its own column: the words are on one side, a neighbour on the other. */}
                   <Piece
-                    keys={tune([[0.08, { x: i % 2 ? 14 : -14, r: i % 2 ? 22 : -22 }], [0.5, { x: 0, r: 0, e: 'out' }], [1, { r: i % 2 ? -7 : 7 }]])}
+                    keys={tune([[0.08, { y: 12, r: i % 2 ? 22 : -22 }], [0.35, { y: 0, r: 0, e: 'out' }], [1, { r: i % 2 ? -7 : 7 }]])}
                     className="self-start"
                   >
                     <Cutout name={object} sizes="(min-width: 640px) 10rem, 5.5rem" />

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useMemo, useRef } from 'react';
+import { createContext, useContext, useLayoutEffect, useMemo, useRef } from 'react';
 import { addScene, compileKeys, prefersReducedMotion, sampleKeys } from './engine';
 
 const SceneContext = createContext(null);
@@ -36,7 +36,9 @@ export function Scene({
   const stageRef = useRef(null);
   const pieces = useMemo(() => new Set(), []);
 
-  useEffect(() => {
+  // Layout effects unregister during the commit that removes the scene, before
+  // React detaches the refs its onProgress reads, so no frame can run after unmount.
+  useLayoutEffect(() => {
     if (prefersReducedMotion()) return undefined;
     return addScene({ el: ref.current, stage: stageRef.current, mode, damping, onProgress, pieces });
   }, [mode, damping, onProgress, pieces]);
@@ -69,7 +71,7 @@ export function Piece({ as: Tag = 'div', keys, narrowKeys, className = '', style
     return { track: compileKeys(wide), narrowTrack: narrow && compileKeys(narrow) };
   }, [signature]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!pieces) return undefined;
     const piece = { el: ref.current, ...tracks };
     pieces.add(piece);

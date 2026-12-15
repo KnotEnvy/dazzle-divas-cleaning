@@ -16,7 +16,6 @@ import {
   DoorOpen,
   Leaf,
   Home,
-  ArrowRight,
   Tag,
 } from 'lucide-react';
 import ServiceHero from '../../../components/service/ServiceHero';
@@ -28,11 +27,14 @@ import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CrossSell from '../../../components/service/CrossSell';
 import CTABand from '../../../components/service/CTABand';
 import { BUSINESS_REF, AREA_SERVED, webPageNode, graph } from '../../../lib/seo';
-import Reveal, { StaggerGroup, StaggerItem } from '../../../components/motion/Reveal';
+import InfoGrid from '../../../components/pricing/InfoGrid';
+import SectionIntro from '../../../components/inner/SectionIntro';
+import PriceFactors from '../_components/PriceFactors';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
 const PATH = '/services/deep-cleaning';
+const QUOTE_HREF = '/?service=residential#contact';
 
 export const metadata = {
   title: 'Deep Cleaning Service in Volusia County, FL',
@@ -166,19 +168,19 @@ const triggers = [
   {
     icon: Sun,
     title: 'Opening for the season',
-    description:
+    body:
       'Weeks shut up let dust settle everywhere and humidity mark the bathrooms. Start the season clean, not catching up.',
   },
   {
     icon: Hammer,
     title: 'After a renovation',
-    description:
+    body:
       'Drywall dust drifts into vents, fixtures, and cabinets and takes repeated passes to clear. Book it after the last trade leaves.',
   },
   {
     icon: Hourglass,
     title: 'After a long stay',
-    description:
+    body:
       <>
         A monthly guest or snowbird season leaves oven residue, shower scale, and overhead dust
         that a turnover is not built to reverse. Our{' '}
@@ -189,7 +191,7 @@ const triggers = [
   {
     icon: Camera,
     title: 'Before listing photos',
-    description:
+    body:
       'A camera catches what guests half notice: dusty fan blades, dull grout, smudged glass. Deep clean first, then shoot.',
   },
 ];
@@ -321,206 +323,48 @@ const serviceNode = {
 
 function TurnoverComparison({ rows }) {
   return (
-    <section className="py-20 md:py-28 bg-white">
+    <section className="bg-white py-20 md:py-28">
       <div className="container mx-auto px-6">
-        <div className="max-w-3xl mb-12">
-          <Reveal>
-            <span className="eyebrow">
-              Deep clean vs. turnover
-            </span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="section-title mt-3 text-slate-900">
-              How a deep clean differs from a turnover
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-5 text-lg text-slate-600 leading-relaxed">
-              A turnover resets a rental for the next guest inside a tight window;
-              a deep clean resets the property itself.
-            </p>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.15}>
-          <div className="max-w-4xl overflow-x-auto rounded-2xl border border-slate-200">
-            <table className="w-full text-left text-sm md:text-base">
-              <caption className="sr-only">
-                Comparison of a vacation rental turnover and a deep clean
-              </caption>
-              <thead className="bg-slate-50 text-slate-900">
-                <tr>
-                  <th scope="col" className="px-4 md:px-6 py-4 font-semibold">
-                    <span className="sr-only">Attribute</span>
-                  </th>
-                  <th scope="col" className="px-4 md:px-6 py-4 font-semibold">
-                    Turnover
-                  </th>
-                  <th scope="col" className="px-4 md:px-6 py-4 font-semibold text-diva-pink-700">
-                    Deep clean
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {rows.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row" className="px-4 md:px-6 py-4 font-semibold text-slate-900 align-top">
-                      {row.label}
-                    </th>
-                    <td className="px-4 md:px-6 py-4 text-slate-600 align-top">
-                      {row.turnover}
-                    </td>
-                    <td className="px-4 md:px-6 py-4 text-slate-700 align-top">
-                      {row.deep}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.2}>
-          <p className="mt-8 max-w-3xl text-slate-600 leading-relaxed">
-            Rentals run best with both, since a periodic deep clean keeps every
-            turnover fast.{' '}
-            <Link
-              href="/services/vacation-rental-turnover"
-              className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2"
-            >
-              See what a turnover includes
-            </Link>
-            .
-          </p>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function WhenToBook({ items }) {
-  return (
-    <section className="py-20 md:py-28 bg-diva-sand-100">
-      <div className="container mx-auto px-6">
-        <div className="max-w-3xl mb-14">
-          <Reveal>
-            <span className="eyebrow">
-              When to book
-            </span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="section-title mt-3 text-slate-900">
-              Four moments a rental needs one
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-5 text-lg text-slate-600 leading-relaxed">
-              Book a deep clean when the property has sat empty, been worked on,
-              been lived in hard, or is about to be photographed. After a storm,
-              start with our{' '}
-              <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">post-storm cleanup guide</Link>.
-              We deep clean homes and rentals in{' '}
-              <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Daytona Beach</Link>{' '}
-              and across Volusia County.
-            </p>
-          </Reveal>
-        </div>
-
-        <StaggerGroup
-          stagger={0.08}
-          className="grid grid-cols-1 md:grid-cols-2 gap-5"
-        >
-          {items.map((item) => {
-            const Icon = item.icon;
-            return (
-              <StaggerItem
-                key={item.title}
-                className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6"
-              >
-                <div className="w-11 h-11 flex-shrink-0 rounded-xl bg-diva-cyan-50 text-diva-cyan-600 flex items-center justify-center">
-                  <Icon size={22} aria-hidden />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900">{item.title}</h3>
-                  <p className="mt-1 text-slate-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
-      </div>
-    </section>
-  );
-}
-
-function PricingFactors({ factors }) {
-  return (
-    <section className="py-20 md:py-28 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="max-w-3xl mb-14">
-          <Reveal>
-            <span className="eyebrow">
-              How pricing works
-            </span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="section-title mt-3 text-slate-900">
-              Twice a standard clean, $200 minimum
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-5 text-lg text-slate-600 leading-relaxed">
-              A deep clean is priced per job at twice the standard clean for your
-              home, with a $200 minimum. The factors below set the standard clean,
-              and your quote arrives within 24 hours.
-            </p>
-          </Reveal>
-        </div>
-
-        <StaggerGroup
-          stagger={0.08}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          {factors.map((factor) => {
-            const Icon = factor.icon;
-            return (
-              <StaggerItem
-                key={factor.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6"
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-11 h-11 rounded-xl bg-diva-gold-50 text-diva-gold-600 flex items-center justify-center">
-                    <Icon size={22} aria-hidden />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900">{factor.title}</h3>
-                </div>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {factor.description}
-                </p>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
-
-        <Reveal delay={0.15}>
-          <div className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 rounded-2xl border border-diva-gold-200 bg-diva-gold-50 p-6 md:p-8">
-            <p className="text-slate-700 leading-relaxed max-w-2xl">
-              <strong className="text-slate-900">For reference:</strong>{' '}
-              turnovers start at $100, so deep cleans start at $200. A deep clean
-              is always twice the standard clean for the same home. Every rate is
-              on our <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">pricing page</Link>.
-            </p>
-            <Link
-              href="/#contact"
-              className="inline-flex flex-shrink-0 items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-diva-pink-700 text-white hover:bg-diva-pink-800 transition-all"
-            >
-              Get a free quote
-              <ArrowRight size={16} aria-hidden />
-            </Link>
-          </div>
-        </Reveal>
+        <SectionIntro
+          eyebrow="Deep clean vs. turnover"
+          title="How a deep clean differs from a turnover"
+          lead="A turnover resets a rental for the next guest inside a tight window; a deep clean resets the property itself."
+          className="mb-10 max-w-3xl"
+        />
+        <table className="w-full table-fixed text-left">
+          <caption className="sr-only">Comparison of a vacation rental turnover and a deep clean</caption>
+          <thead>
+            <tr className="border-b-2 border-slate-900 align-bottom">
+              <th scope="col" className="hidden w-1/5 py-4 md:table-cell">
+                <span className="sr-only">Attribute</span>
+              </th>
+              <th scope="col" className="py-4 pr-4 text-base font-medium text-slate-600 md:text-lg">Turnover</th>
+              <th scope="col" className="bg-diva-sand-100 px-4 py-4 text-base font-semibold text-diva-pink-700 md:px-8 md:text-lg">Deep clean</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-300">
+            {rows.map((row) => (
+              <tr key={row.label} className="align-top md:align-baseline">
+                <th scope="row" className="hidden py-6 pr-4 font-medium text-slate-600 md:table-cell">{row.label}</th>
+                <td className="py-5 pr-4 leading-snug text-slate-700 md:py-6 md:text-lg">
+                  <span aria-hidden className="mb-1 block text-sm text-slate-600 md:hidden">{row.label}</span>
+                  {row.turnover}
+                </td>
+                <td className="bg-diva-sand-100 px-4 py-5 font-display text-xl leading-tight text-slate-900 md:px-8 md:py-6 md:text-2xl">{row.deep}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-8 max-w-3xl leading-relaxed text-slate-600">
+          Rentals run best with both, since a periodic deep clean keeps every turnover fast.{' '}
+          <Link
+            href="/services/vacation-rental-turnover"
+            className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2"
+          >
+            See what a turnover includes
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
@@ -546,6 +390,7 @@ export default function DeepCleaningPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref={QUOTE_HREF}
         subject="deep"
         eyebrow="Top-to-bottom detail"
         title="Deep cleaning service"
@@ -556,7 +401,23 @@ export default function DeepCleaningPage() {
       />
       <AtAGlance items={stats} />
       <TurnoverComparison rows={comparison} />
-      <WhenToBook items={triggers} />
+      <InfoGrid
+        eyebrow="When to book"
+        title="Four moments a rental needs one"
+        lead={
+          <>
+            Book a deep clean when the property has sat empty, been worked on, been lived in hard,
+            or is about to be photographed. After a storm, start with our{' '}
+            <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">post-storm cleanup guide</Link>.
+            We deep clean homes and rentals in{' '}
+            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Daytona Beach</Link>{' '}
+            and across Volusia County.
+          </>
+        }
+        items={triggers}
+        columns={4}
+        art="clean-duster"
+      />
       <ProcessSteps
         subject="deep"
         eyebrow="Our method"
@@ -571,7 +432,20 @@ export default function DeepCleaningPage() {
         subtitle="On top of a standard clean, every deep clean adds the work below, room by room."
         categories={categories}
       />
-      <PricingFactors factors={pricingFactors} />
+      <PriceFactors
+        quoteHref={QUOTE_HREF}
+        title="Twice a standard clean, $200 minimum"
+        lead="A deep clean is priced per job at twice the standard clean for your home, with a $200 minimum. The factors below set the standard clean, and your quote arrives within 24 hours."
+        factors={pricingFactors}
+        note={
+          <>
+            <strong className="text-slate-900">For reference:</strong> turnovers start at $100, so
+            deep cleans start at $200. A deep clean is always twice the standard clean for the same
+            home. Every rate is on our{' '}
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">pricing page</Link>.
+          </>
+        }
+      />
       <BeforeAfter
         beforeSrc="/images/dirtySink_divas.jpg"
         afterSrc="/images/cleanSink_divas.jpg"
@@ -586,6 +460,7 @@ export default function DeepCleaningPage() {
       />
       <CrossSell title="After the deep clean" items={crossSell} />
       <CTABand
+        quoteHref={QUOTE_HREF}
         title="Ready to reset the whole property?"
         subtitle="New season, renovation, long stay, or photo shoot: tell us what changed and your custom quote arrives within 24 hours."
       />

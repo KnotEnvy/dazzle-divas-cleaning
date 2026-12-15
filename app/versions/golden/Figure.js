@@ -6,13 +6,13 @@ import { Scene, Piece } from '../../components/motion/Scene';
  */
 export default function Figure({ children: text, className = '' }) {
   const keys = (i) => [
-    [0.06 + i * 0.045, { y: 108 }],
-    [0.3 + i * 0.045, { y: 0, e: 'out' }],
+    [0.01 + i * 0.01, { y: 108 }],
+    [0.11 + i * 0.01, { y: 0, e: 'out' }],
   ];
   return (
     <div className={`stat-number tracking-[-0.045em] text-slate-900 ${className}`}>
       <span className="sr-only">{text}</span>
-      <Scene as="div" mode="view" aria-hidden="true" stageClassName="flex w-max whitespace-pre pr-[0.06em] leading-[0.92] [overflow-x:visible] [overflow-y:clip]">
+      <Scene as="div" mode="view" aria-hidden="true" stageClassName="flex w-max whitespace-pre -mb-[0.08em] pb-[0.08em] pr-[0.06em] leading-[0.92] [overflow-x:visible] [overflow-y:clip]">
         {[...text].map((char, i) => (
           <Piece key={i} as="span" className="block" keys={keys(i)}>{char}</Piece>
         ))}

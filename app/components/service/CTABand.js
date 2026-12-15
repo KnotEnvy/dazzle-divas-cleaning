@@ -8,7 +8,7 @@ import { tune } from '../inner/intensity';
 import styles from './CTABand.module.css';
 
 /** The end of the turnover day: the beach at dusk, rising as the visitor arrives. */
-export default function CTABand({ title, subtitle }) {
+export default function CTABand({ title, subtitle, quoteHref = '/#contact' }) {
   return (
     <Scene mode="view" className="bg-slate-900 text-white" stageClassName="overflow-hidden">
       <Image src="/images/story/scene/dusk-sky.webp" alt="" fill quality={60} sizes="100vw" className="object-cover object-bottom" />
@@ -19,7 +19,7 @@ export default function CTABand({ title, subtitle }) {
           <h2 className="section-title">{title}</h2>
           {subtitle && <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/90 md:text-xl">{subtitle}</p>}
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <MagneticButton href="/#contact" className="quote-link">
+            <MagneticButton href={quoteHref} className="quote-link">
               Get a free quote
               <ArrowRight size={18} aria-hidden />
             </MagneticButton>

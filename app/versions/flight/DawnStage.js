@@ -20,6 +20,7 @@ export default function DawnStage({ children, ...props }) {
   }, []);
 
   const onProgress = useCallback((p, scene) => {
+    if (!iris.current) return; // a last frame while the page is being left
     if (p > 0.004 && p < IRIS_FROM) flap.current?.();
     const t = span(p, IRIS_FROM, 0.985);
     const hover = scene.narrow ? HOVER.narrow : HOVER.wide;

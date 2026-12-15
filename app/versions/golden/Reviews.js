@@ -39,7 +39,7 @@ function Review({ review, perch, className = '' }) {
 }
 
 export default function Reviews() {
-  const [darnell, sueAnn, delaney, kbs, jeff, sarah, mike, jennifer] = testimonials;
+  const [darnell, sueAnn, delaney, kbs, ...others] = testimonials;
 
   return (
     <section id="testimonials" className="bg-slate-900 py-16 text-white md:py-28">
@@ -77,7 +77,7 @@ export default function Reviews() {
             <ChevronDown aria-hidden className="shrink-0 text-diva-pink-300 group-open:rotate-180" />
           </summary>
           <div className="grid gap-x-16 gap-y-16 pb-12 pt-14 lg:grid-cols-2">
-            {[sueAnn, jeff, sarah, mike, jennifer].map((review) => <Review key={review.name} review={review} perch="hidden group-open:block" />)}
+            {[sueAnn, ...others].map((review) => <Review key={review.name} review={review} perch="hidden group-open:block" />)}
           </div>
         </details>
 

@@ -20,7 +20,7 @@ const swing = (i) => {
 };
 
 /** Price tiers as door hangers, the one sign every rental guest knows. */
-export default function PricingGrid({ eyebrow, title, subtitle, tiers, footnote, ctaHref = '/#contact' }) {
+export default function PricingGrid({ eyebrow, title, subtitle, tiers, footnote, quoteHref = '/#contact' }) {
   return (
     <section className="overflow-hidden bg-white py-20 md:py-28">
       <div className="container mx-auto px-6">
@@ -59,7 +59,7 @@ export default function PricingGrid({ eyebrow, title, subtitle, tiers, footnote,
                     ))}
                   </ul>
                   <Link
-                    href={ctaHref}
+                    href={quoteHref}
                     className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold transition-colors ${
                       tier.featured ? 'bg-white text-diva-pink-800 hover:bg-diva-pink-50' : 'bg-slate-900 text-white hover:bg-slate-700'
                     }`}

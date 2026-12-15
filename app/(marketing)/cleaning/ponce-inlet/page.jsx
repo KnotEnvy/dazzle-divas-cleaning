@@ -173,6 +173,7 @@ export default function PonceInletPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref="/?service=vacationTurnover&city=ponce-inlet#contact"
         eyebrow="Service Area"
         title="Vacation rental cleaning in Ponce Inlet"
         subtitle="Oceanfront condos on South Atlantic Avenue and riverfront homes near Inlet Harbor, turned over with the care a small, high-end rental market expects."
@@ -239,6 +240,7 @@ export default function PonceInletPage() {
         items={faqs}
       />
       <CTABand
+        quoteHref="/?service=vacationTurnover&city=ponce-inlet#contact"
         title="Have a Ponce Inlet rental to turn over?"
         subtitle="Free quote within 24 hours. Send us the unit details and your checklist."
       />

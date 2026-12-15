@@ -88,6 +88,9 @@ export function shore(view) {
   ].join('');
 }
 
+/** How far west of the shoreline the river runs beside a city, in %. */
+export const riverGap = (view, city) => -riverAt(view, rowTop(view, city + 1) + MARKER);
+
 /** The same marker as a share of the chart's height. */
 export const markerAt = (view, city) => ((rowTop(view, city + 1) + MARKER) / total(view)).toFixed(4);
 

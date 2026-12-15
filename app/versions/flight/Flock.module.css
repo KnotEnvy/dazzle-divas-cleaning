@@ -19,6 +19,13 @@
 .scene:not([data-flock='on']) .stage { padding-block: 7rem; }
 
 @media (max-width: 767px), (max-aspect-ratio: 1) {
-  .box { top: 23%; width: 92vw; height: 42%; }
+  .box { top: 23%; width: 92vw; height: min(42%, 77% - 17.5rem); } /* stops above the captions */
   .scene[data-flock='on'] .captions { bottom: 8.5rem; height: 8rem; }
+}
+/* Phones held sideways: the figure on the left, its words on the right. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .box { left: 4%; top: 27%; width: 46vw; height: 52%; translate: none; }
+  .scene[data-flock='on'] :is(.heading, .captions) { left: 61%; right: 1.5rem; padding: 0; text-align: left; translate: none; }
+  .scene[data-flock='on'] .heading { top: 6.25rem; font-size: 2.35vw; white-space: nowrap; }
+  .scene[data-flock='on'] .captions { top: 9.5rem; bottom: auto; width: auto; }
 }

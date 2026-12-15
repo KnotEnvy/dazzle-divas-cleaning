@@ -23,7 +23,8 @@ function label(total) {
  * The clock runs between neighbouring chapter times as the visitor scrolls. It is
  * decorative: the same times are in the page text. The link is not decorative. It
  * stays until the quote section is on screen. Below 1024px it waits until the hero's
- * own quote button has gone. On phones it then sits above the action bar.
+ * own quote button has gone. Phones have the action bar for that, so there only the
+ * clock shows, as a tab on top of the bar.
  */
 export default function Hud() {
   const ref = useRef(null);
@@ -105,10 +106,10 @@ export default function Hud() {
     <div
       ref={ref}
       data-hero=""
-      className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] left-3 z-40 flex h-11 items-center rounded-full bg-[#071426] pl-1.5 text-white ring-1 ring-white/20 transition-[opacity,visibility] duration-300 data-[away]:invisible data-[away]:opacity-0 max-lg:data-[hero]:invisible max-lg:data-[hero]:opacity-0 md:bottom-6 md:left-6 md:h-14 md:pl-2 print:hidden"
+      className="fixed bottom-[calc(58px+max(0.625rem,env(safe-area-inset-bottom)))] left-3 z-40 flex h-8 items-center rounded-t-xl bg-slate-900 px-2.5 text-white transition-[opacity,visibility] duration-300 data-[away]:invisible data-[away]:opacity-0 max-lg:data-[hero]:invisible max-lg:data-[hero]:opacity-0 md:bottom-6 md:left-6 md:h-14 md:rounded-full md:bg-[#071426] md:pl-2 md:pr-0 md:ring-1 md:ring-white/20 md:[@media(max-height:520px)]:bottom-3 md:[@media(max-height:520px)]:h-11 max-md:[@media(max-height:520px)]:hidden print:hidden"
     >
       <span aria-hidden="true" className="flex items-center gap-2 md:gap-3">
-        <svg viewBox="0 0 40 40" className="size-8 md:size-10">
+        <svg viewBox="0 0 40 40" className="size-5 md:size-10 md:[@media(max-height:520px)]:size-8">
           <circle cx="20" cy="20" r="18.5" fill="#fff" stroke="#f472b6" strokeWidth="3" />
           <path d="M20 5v3M20 32v3M5 20h3M32 20h3" stroke="#0f2b47" strokeWidth="1.6" strokeLinecap="round" />
           <path data-hud="hour" d="M20 20V12.5" stroke="#0f2b47" strokeWidth="3" strokeLinecap="round" style={{ transformOrigin: '20px 20px', transform: 'rotate(210deg)' }} />
@@ -116,13 +117,13 @@ export default function Hud() {
           <circle cx="20" cy="20" r="1.8" fill="#be185d" />
         </svg>
         <span className="leading-none">
-          <span data-hud="time" className="block min-w-[4.1rem] whitespace-nowrap font-display text-[0.95rem] tabular-nums md:min-w-[5.6rem] md:text-xl md:leading-none">7:00 AM</span>
-          <span data-hud="name" className="mt-0.5 block max-w-[7rem] truncate text-[0.68rem] text-slate-200 md:max-w-[10rem] md:text-xs">Dawn</span>
+          <span data-hud="time" className="block min-w-[3.6rem] whitespace-nowrap font-display text-sm leading-none tabular-nums md:min-w-[5.6rem] md:text-xl md:leading-none">7:00 AM</span>
+          <span data-hud="name" className="mt-0.5 hidden max-w-[10rem] truncate text-xs text-slate-200 md:block">Dawn</span>
         </span>
       </span>
       <a
         href="#contact"
-        className="ml-3 inline-flex h-full items-center gap-1.5 rounded-r-full border-l border-white/20 pl-3 pr-4 text-[0.8rem] font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-diva-pink-300 md:pl-4 md:pr-5 md:text-sm"
+        className="ml-3 hidden h-full items-center gap-1.5 rounded-r-full border-l border-white/20 pl-4 pr-5 text-sm font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-diva-pink-300 md:inline-flex"
       >
         Skip to a quote <ArrowDown size={15} aria-hidden />
       </a>

@@ -43,10 +43,9 @@ export default function Contact() {
         {/* On phones the form comes straight after the promise it answers. */}
         <div className="relative min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <ContactForm />
-          {/* The butterfly waits in the margin beside the card, clear of every field. */}
-          <span aria-hidden="true" className="pointer-events-none absolute inset-y-6 -right-3 w-px xl:-right-12">
-            <span data-perch="0.5" className="sticky top-[42svh] block h-px w-px xl:hidden" />
-            <span data-perch="1.1" className="sticky top-[42svh] block h-px w-px max-xl:hidden" />
+          {/* The butterfly waits in the margin beside the card, where there is room for it. */}
+          <span aria-hidden="true" className="pointer-events-none absolute inset-y-6 -right-12 w-px max-xl:hidden">
+            <span data-perch="1.1" className="sticky top-[42svh] block h-px w-px" />
           </span>
         </div>
 

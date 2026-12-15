@@ -130,7 +130,7 @@ export default function HomeHeader() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 hidden size-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-diva-pink-700 md:flex"
+          className="fixed bottom-6 right-6 z-40 hidden size-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-diva-pink-700 lg:flex"
         >
           <ArrowUp className="w-5 h-5" aria-hidden="true" />
         </button>

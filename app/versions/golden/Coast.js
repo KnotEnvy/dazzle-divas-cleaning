@@ -8,7 +8,7 @@ import dune from '../../../public/images/story/scene/dune.webp';
 import lighthouse from '../../../public/images/story/scene/lighthouse.webp';
 import CoastChart from './CoastChart';
 import styles from './Coast.module.css';
-import { markerAt, markerX, river, rowTemplate, sea, shore } from './shoreline';
+import { markerAt, markerX, river, riverGap, rowTemplate, sea, shore } from './shoreline';
 
 const NORTH_TO_SOUTH = [
   'ormond-by-the-sea', 'ormond-beach', 'daytona-beach', 'daytona-beach-shores',
@@ -63,7 +63,7 @@ function Lighthouse() {
 }
 
 function City({ city: { name, tagline, href }, index }) {
-  const inland = name === 'Port Orange';
+  const inland = name === 'Port Orange'; // its marker sits on the river, not the beach
   const lit = name === 'Ponce Inlet';
   return (
     <li
@@ -72,13 +72,13 @@ function City({ city: { name, tagline, href }, index }) {
       style={{
         '--nx': markerX('narrow', index).toFixed(2),
         '--wx': markerX('wide', index).toFixed(2),
-        '--inland-nx': inland ? 11 : 0,
-        '--inland-wx': inland ? 7.4 : 0,
+        '--inland-nx': inland ? riverGap('narrow', index).toFixed(2) : 0,
+        '--inland-wx': inland ? riverGap('wide', index).toFixed(2) : 0,
         gridRow: index + 2,
       }}
     >
       {lit && <Lighthouse />}
-      <span aria-hidden="true" className={`absolute top-[1.15rem] h-px bg-slate-900/50 max-lg:hidden ${inland || lit ? 'opacity-0' : ''} ${styles.leader}`} />
+      <span aria-hidden="true" className={`absolute top-[1.15rem] h-px bg-slate-900/50 max-lg:hidden ${lit ? 'opacity-0' : ''} ${styles.leader}`} />
       <span aria-hidden="true" className={`absolute top-[1.15rem] -ml-2 -mt-2 size-4 rounded-full border-[3px] border-white bg-diva-pink-600 shadow-sm ${styles.dot}`} />
       <Perch size={1.3} className={`top-5 ${styles.perch}`} />
       <div className={`group relative ${styles.label} ${lit ? styles.lit : ''}`}>

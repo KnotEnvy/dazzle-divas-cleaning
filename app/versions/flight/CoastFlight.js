@@ -51,6 +51,13 @@ export default function CoastFlight({ children }) {
       wakeEngine();
     };
 
+    const lost = (event) => {
+      event.preventDefault();
+      stop?.();
+      delete flight.dataset.live;
+      flight.dataset.still = '';
+    };
+
     const start = async () => {
       const gl = await import('./coastGl');
       if (cancelled) return;
@@ -59,6 +66,7 @@ export default function CoastFlight({ children }) {
         flight.dataset.still = '';
         return;
       }
+      canvas.addEventListener('webglcontextlost', lost);
       measure();
       observer = new ResizeObserver(measure);
       observer.observe(document.body);
@@ -121,6 +129,8 @@ export default function CoastFlight({ children }) {
       near.disconnect();
       observer?.disconnect();
       stop?.();
+      canvas.removeEventListener('webglcontextlost', lost);
+      coast?.destroy();
     };
   }, []);
 

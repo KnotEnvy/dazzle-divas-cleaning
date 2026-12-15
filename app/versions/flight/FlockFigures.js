@@ -42,6 +42,7 @@ export default function FlockFigures({ figures, narrowFigures = figures, childre
 
     const layout = async (gl) => {
       const rect = stage.getBoundingClientRect();
+      if (!rect.width) return; // the page is being left
       top = rect.top + window.scrollY - (parseFloat(getComputedStyle(stage).top) || 0);
       const outer = scene.getBoundingClientRect();
       top = outer.top + window.scrollY;
@@ -134,12 +135,12 @@ export default function FlockFigures({ figures, narrowFigures = figures, childre
       });
     };
 
+    // Take the pinned layout now, while it is off screen, so nothing shifts in view.
+    scene.dataset.flock = 'on';
     // Build it a screen and a half ahead, so the first wings are already up.
     const near = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       near.disconnect();
-      // Take the pinned layout now, while it is off screen, so nothing shifts in view.
-      scene.dataset.flock = 'on';
       start().catch(giveUp);
     }, { rootMargin: '150% 0px' });
     near.observe(scene);
@@ -152,6 +153,7 @@ export default function FlockFigures({ figures, narrowFigures = figures, childre
       stage.removeEventListener('pointermove', move);
       stage.removeEventListener('pointerleave', leave);
       canvas.removeEventListener('webglcontextlost', lost);
+      flock?.destroy();
     };
   }, [signature]);
 

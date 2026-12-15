@@ -171,6 +171,7 @@ export default function DaytonaBeachPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref="/?service=vacationTurnover&city=daytona-beach#contact"
         eyebrow="Service Area"
         title="Vacation rental cleaning in Daytona Beach"
         subtitle="From beachside condos along North Atlantic Avenue to oceanfront homes on the South Peninsula. Race-week capacity reserved, hospitality-grade turnovers, photo-verified."
@@ -244,6 +245,7 @@ export default function DaytonaBeachPage() {
         items={faqs}
       />
       <CTABand
+        quoteHref="/?service=vacationTurnover&city=daytona-beach#contact"
         title="Cleaning your Daytona Beach rental?"
         subtitle="Free quote, no commitment. Race-week capacity confirmed at booking."
       />

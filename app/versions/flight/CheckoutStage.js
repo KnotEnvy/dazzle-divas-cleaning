@@ -19,7 +19,7 @@ export default function CheckoutStage({ children, ...props }) {
   }, []);
 
   const onProgress = useCallback((p) => {
-    gust.current.draw(p);
+    gust.current?.draw(p);
     if (p > GUST[0] && p < GUST[1]) flap.current?.();
   }, []);
 

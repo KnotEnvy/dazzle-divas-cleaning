@@ -130,7 +130,8 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
         {
           category: "Emergency response",
           items: [
-            "2-hour guaranteed response time",
+            "2-hour response goal",
+            "Any emergency fee quoted before dispatch",
             "Available 365 days per year",
             "Holiday and weekend availability",
             "Storm damage cleanup coordination",
@@ -161,7 +162,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
       competitiveAdvantages: [
         "Only round-the-clock emergency service in Volusia County",
         "No same-day surcharge",
-        "2-hour response guarantee",
+        "2-hour response goal",
         "Disaster cleanup expertise",
         "Insurance claim support and documentation",
         "Direct communication with property managers"

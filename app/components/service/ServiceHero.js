@@ -20,7 +20,7 @@ const drift = (x, y, r, s = 1) => ({
  * subject: optional key from inner/subjects.js. Left out, the last breadcrumb
  * decides which photographs and cutouts belong to the page.
  */
-export default function ServiceHero({ eyebrow, title, subtitle, image, imageAlt = '', breadcrumbs, subject }) {
+export default function ServiceHero({ eyebrow, title, subtitle, image, imageAlt = '', breadcrumbs, subject, quoteHref = '/#contact' }) {
   const art = heroSubject(subject, breadcrumbs);
   const main = art.photo || { src: image, alt: imageAlt };
   const { dark, lead, accent, print } = art;
@@ -31,15 +31,15 @@ export default function ServiceHero({ eyebrow, title, subtitle, image, imageAlt 
       className={dark ? 'bg-slate-900 text-white' : 'bg-diva-sand-100 text-slate-900'}
       stageClassName="flex flex-col overflow-hidden lg:min-h-[min(calc(100svh-9rem),56rem)] lg:justify-center"
     >
-      <div className="container relative z-10 mx-auto px-6 pb-14 pt-12 lg:py-16">
+      <div className="container relative z-10 mx-auto px-6 pb-14 pt-8 lg:py-16">
         {/* Hero copy never animates: it is readable in the first HTML. */}
         <div className="lg:w-1/2 lg:pr-14">
           <Breadcrumbs items={breadcrumbs} theme={dark ? 'dark' : 'light'} />
-          {eyebrow && <p className={`eyebrow mt-6 lg:mt-10 ${dark ? 'text-diva-pink-200' : ''}`}>{eyebrow}</p>}
-          <h1 className="display-title mt-3 lg:mt-5 lg:text-[clamp(2.75rem,4.5vw,4.5rem)]">{title}</h1>
-          <p className={`mt-5 max-w-xl leading-relaxed lg:text-lg xl:text-xl ${dark ? 'text-white/85' : 'text-slate-700'}`}>{subtitle}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <MagneticButton href="/#contact" className="quote-link">
+          {eyebrow && <p className={`eyebrow mt-3 lg:mt-10 ${dark ? 'text-diva-pink-200' : ''}`}>{eyebrow}</p>}
+          <h1 className="display-title mt-2 text-[clamp(2rem,9.2vw,2.5rem)] lg:mt-5 lg:text-[clamp(2.75rem,4.5vw,4.5rem)]">{title}</h1>
+          <p className={`mt-4 max-w-xl leading-relaxed lg:mt-5 lg:text-lg xl:text-xl ${dark ? 'text-white/85' : 'text-slate-700'}`}>{subtitle}</p>
+          <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
+            <MagneticButton href={quoteHref} className="quote-link">
               Get a free quote
               <ArrowRight size={18} aria-hidden />
             </MagneticButton>
@@ -57,7 +57,8 @@ export default function ServiceHero({ eyebrow, title, subtitle, image, imageAlt 
         </div>
       </div>
 
-      <div className="relative order-first h-[30svh] min-h-56 lg:absolute lg:inset-y-0 lg:right-0 lg:order-none lg:h-auto lg:w-[46%]">
+      {/* On a phone the photo gives up height first, so the quote button stays on the first screen. */}
+      <div className="relative order-first h-[clamp(7rem,calc(50svh-12.5rem),19rem)] lg:absolute lg:inset-y-0 lg:right-0 lg:order-none lg:h-auto lg:w-[46%]">
         <div className="absolute inset-0 overflow-hidden lg:bottom-20">
           <Piece {...drift(0, 9, 0, 1.06)} className="absolute inset-0">
             <Image
@@ -92,7 +93,7 @@ export default function ServiceHero({ eyebrow, title, subtitle, image, imageAlt 
 
         <Piece
           {...drift(2, -24, 7)}
-          className="absolute -bottom-12 right-[5%] lg:bottom-[2%] lg:left-[24%] lg:right-auto"
+          className="absolute -bottom-6 right-[5%] lg:bottom-[2%] lg:left-[24%] lg:right-auto"
           style={{ width: lead.width }}
         >
           <div className={styles.land} style={{ '--land-delay': '90ms' }}>

@@ -4,7 +4,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { Fragment, useState, useEffect, useRef } from 'react';
 import Script from 'next/script';
 
 import { Loader2, AlertCircle } from 'lucide-react';
@@ -13,6 +13,7 @@ import { STRIP_KEYS, parsePrefill, prefillMessage } from '../lib/quote-prefill.m
 import { webMcpAvailable } from '../lib/webmcp-adapter.mjs';
 
 const FIELDS = ['name', 'email', 'phone', 'serviceType', 'message'];
+const PHONE = '(386) 301-5775';
 
 // Validation rules
 const VALIDATION_RULES = {
@@ -264,9 +265,10 @@ export default function ContactForm() {
           submitting: false,
           submitted: false,
           reference: null,
-          error:
-            result.error ||
-            'Please check the highlighted fields and try again.',
+          // A gateway failure (502, 504) has no JSON: no field is at fault.
+          error: result.error || (result.errors
+            ? 'Please check the highlighted fields and try again.'
+            : `Something went wrong on our side. Please try again, or call ${PHONE}.`),
         });
         track(EVENTS.QUOTE_SUBMIT_FAILED, { stage: 'capture', status: res.status });
         return;
@@ -305,8 +307,10 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="min-w-0 rounded-3xl bg-white p-5 text-slate-900 sm:p-9">
-      <h3 className="mb-6 text-2xl font-bold tracking-tight">Get Free Quote</h3>
+    // data-quote-card: MobileActions hides its bar while this card is on screen
+    // and moves focus to the heading if the bar had it.
+    <div data-quote-card className="min-w-0 rounded-3xl bg-white p-5 text-slate-900 sm:p-9">
+      <h3 tabIndex={-1} className="mb-6 text-2xl font-bold tracking-tight focus:outline-none">Get Free Quote</h3>
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
         {/* Honeypot — visually hidden and skipped by assistive tech and
             autofill. Bots fill it; the server drops anything that has it. */}
@@ -485,8 +489,15 @@ export default function ContactForm() {
         <div role="alert">
           {status.error && (
             <div className="mt-4 p-4 rounded-md border border-red-400/30 bg-red-500/10 text-red-800 flex items-center">
-              <AlertCircle className="w-5 h-5 mr-2" />
-              {status.error}
+              <AlertCircle className="w-5 h-5 mr-2 shrink-0" aria-hidden="true" />
+              <p>
+                {status.error.split(PHONE).map((part, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && <a href="tel:+13863015775" className="underline">{PHONE}</a>}
+                    {part}
+                  </Fragment>
+                ))}
+              </p>
             </div>
           )}
         </div>

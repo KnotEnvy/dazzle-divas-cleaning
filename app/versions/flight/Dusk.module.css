@@ -5,8 +5,8 @@
 .dune img { filter: brightness(0.46) saturate(0.8); }
 .content { padding-bottom: max(24rem, 35vw); }
 @media (max-width: 1023px) {
-  .land { height: 26rem; }
+  .land { height: max(26rem, 47vw); }
   .sea { height: 14rem; }
-  .dune { left: 0; bottom: -1rem; width: max(104vw, 52rem); translate: -14% 0; }
-  .content { padding-bottom: 22rem; }
+  .dune { left: 0; bottom: -1rem; width: max(122vw, 52rem); translate: -14% 0; }
+  .content { padding-bottom: max(22rem, 40vw); }
 }
