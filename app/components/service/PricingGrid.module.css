@@ -1,0 +1,17 @@
+/* A door hanger: rounded card with a real hole through it, so the section shows
+   through, and a brass knob it hangs from. */
+.tag {
+  border-radius: 1.75rem;
+  mask: radial-gradient(circle at 50% 4.25rem, transparent 2.6rem, #000 calc(2.6rem + 1px));
+}
+.knob {
+  position: absolute;
+  top: 4.25rem;
+  left: 50%;
+  width: 3.5rem;
+  height: 3.5rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff6dc, #e3b567 34%, #a87426 72%, #7b5216);
+  box-shadow: 0 10px 16px rgb(15 23 42 / 0.3), inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}

@@ -153,7 +153,8 @@ export function StaggerGroup({
   );
 }
 
-export function StaggerItem({ children, direction = 'up', className = '', style }) {
+// Grouped items slide in from the side, one after another, as if dealt.
+export function StaggerItem({ children, direction = 'left', className = '', style }) {
   const ctx = useContext(StaggerContext);
   const ref = useRef(null);
   useRevealRef(ref, ctx);

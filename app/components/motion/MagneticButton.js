@@ -14,28 +14,33 @@ export default function MagneticButton({
   ...rest
 }) {
   const ref = useRef(null);
+  const center = useRef(null);
+
+  // Measured once, at rest: reading it on every move would chase its own transform.
+  const handleEnter = () => {
+    if (prefersReducedMotion()) return;
+    const rect = ref.current.getBoundingClientRect();
+    center.current = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  };
 
   const handleMove = (e) => {
-    const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion()) return;
-    const rect = el.getBoundingClientRect();
-    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
-    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
-    el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    if (!center.current) return;
+    const dx = (e.clientX - center.current.x) * strength;
+    const dy = (e.clientY - center.current.y) * strength;
+    ref.current.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
   };
 
   const handleLeave = () => {
-    if (ref.current) {
-      ref.current.style.transform = 'translate3d(0, 0, 0)';
-    }
+    center.current = null;
+    ref.current.style.transform = '';
   };
 
   const shared = {
     ref,
+    onMouseEnter: handleEnter,
     onMouseMove: handleMove,
     onMouseLeave: handleLeave,
-    className: `${className} transition-[transform,color,background-color,border-color,box-shadow] duration-300 ease-out will-change-transform`.trim(),
+    className: `${className} transition-[transform,color,background-color,border-color,box-shadow] duration-300 ease-out`.trim(),
     onClick,
     'aria-label': ariaLabel,
     ...rest,

@@ -1,90 +1,73 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
-import Reveal from '../motion/Reveal';
+import { Scene, Piece } from '../motion/Scene';
+import Perch from '../butterfly/Perch';
+import SectionIntro from '../inner/SectionIntro';
+import { tune } from '../inner/intensity';
+import { linkPhoto } from '../inner/subjects';
 
-// Server component. Cities with a dedicated page render as linked cards;
-// the rest are named as plain chips (no link until their page exists).
-export default function WhereWeWork({
-  id,
-  eyebrow,
-  title,
-  lead,
-  featured,
-  others,
-  othersLabel = 'Also serving',
-}) {
+// Server component. Featured cities are tall photo doors to their pages.
+// others: a name (plain text), or { name, href } once that city has a page.
+export default function WhereWeWork({ id, eyebrow, title, lead, featured, others, othersLabel = 'Also serving' }) {
   const headingId = id ? `${id}-heading` : undefined;
 
   return (
-    <section id={id} aria-labelledby={headingId} className="py-20 md:py-28 bg-white">
+    <section id={id} aria-labelledby={headingId} className="overflow-hidden bg-white py-20 md:py-28">
       <div className="container mx-auto px-6">
-        <div className="max-w-3xl mb-12">
-          {eyebrow && (
-            <Reveal>
-              <span className="eyebrow">
-                {eyebrow}
-              </span>
-            </Reveal>
-          )}
-          <Reveal delay={0.1}>
-            <h2
-              id={headingId}
-              className="section-title mt-3 text-slate-900"
-            >
-              {title}
-            </h2>
-          </Reveal>
-          {lead && (
-            <Reveal delay={0.2}>
-              <p className="mt-5 text-lg text-slate-600 leading-relaxed">{lead}</p>
-            </Reveal>
-          )}
-        </div>
+        <SectionIntro id={headingId} eyebrow={eyebrow} title={title} lead={lead} />
 
-        <ul role="list" className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {featured.map((city, i) => (
-            <li key={city.href}>
-              <Reveal delay={0.05 * i} className="h-full">
-                <Link
-                  href={city.href}
-                  className="group block h-full p-6 rounded-2xl border border-slate-200 bg-white hover:border-diva-pink-300 hover:shadow-colored-pink transition-all"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-diva-pink-500 to-diva-pink-600 text-white flex items-center justify-center flex-shrink-0">
-                      <MapPin size={20} aria-hidden />
-                    </div>
-                    <h3 className="text-lg font-bold text-slate-900">{city.name}</h3>
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">{city.description}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-diva-pink-600 font-semibold text-sm group-hover:gap-2 transition-all">
-                    {city.cta}
-                    <ArrowRight size={14} aria-hidden />
-                  </span>
-                </Link>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        <Scene as="div" mode="view">
+          <ul className="grid gap-5 md:grid-cols-3">
+            {featured.map((city, i) => {
+              const view = linkPhoto(city.href);
+              return (
+                <li key={city.href} className="relative h-96 overflow-hidden bg-slate-900 md:h-[32rem]">
+                  <Piece keys={tune([[0, { x: 2 - i * 2, y: -4, s: 1.16 }], [1, { x: 0, y: 4, s: 1.08 }]])} className="absolute inset-0">
+                    <Image
+                      src={view.src}
+                      alt={view.alt}
+                      fill
+                      quality={65}
+                      sizes={`(min-width: 768px) ${view.wide ? 62 : 33}vw, 100vw`}
+                      className="object-cover"
+                      style={{ objectPosition: view.objectPosition }}
+                    />
+                  </Piece>
+                  <Perch size={1} className="right-10 top-12" />
+                  <Link
+                    href={city.href}
+                    className="group absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-slate-900 from-10% via-slate-900/75 via-40% to-transparent to-75% p-6 text-white focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-white md:p-7"
+                  >
+                    <h3 className="font-display text-3xl leading-tight">{city.name}</h3>
+                    <p className="mt-2 leading-relaxed text-white/90">{city.description}</p>
+                    <span className="mt-4 inline-flex items-center gap-2 font-semibold">
+                      {city.cta}
+                      <ArrowRight size={17} aria-hidden className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Scene>
 
         {others?.length > 0 && (
-          <Reveal delay={0.2}>
-            <div className="mt-10">
-              <p className="eyebrow text-slate-600">
-                {othersLabel}
-              </p>
-              <ul role="list" className="mt-4 flex flex-wrap gap-3">
-                {others.map((name) => (
-                  <li
-                    key={name}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800"
-                  >
-                    <MapPin size={16} className="text-diva-pink-500 flex-shrink-0" aria-hidden />
-                    {name}
+          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-slate-300 pt-6">
+            <p className="text-sm font-semibold text-slate-600">{othersLabel}</p>
+            <ul className="flex flex-wrap gap-x-8">
+              {others.map((city) => {
+                const { name, href } = typeof city === 'string' ? { name: city } : city;
+                const label = <><MapPin size={18} strokeWidth={1.5} aria-hidden className="shrink-0 text-diva-pink-700" />{name}</>;
+                const look = 'inline-flex min-h-11 items-center gap-2 font-display text-xl text-slate-900';
+                return (
+                  <li key={name}>
+                    {href ? <Link href={href} className={`${look} underline decoration-diva-pink-300 underline-offset-4 hover:text-diva-pink-700`}>{label}</Link> : <span className={look}>{label}</span>}
                   </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+                );
+              })}
+            </ul>
+          </div>
         )}
       </div>
     </section>

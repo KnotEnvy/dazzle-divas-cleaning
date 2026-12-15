@@ -1,38 +1,50 @@
 import Image from 'next/image';
-import Reveal from '../motion/Reveal';
+import { Scene, Piece } from '../motion/Scene';
+import { tune } from '../inner/intensity';
+import { photo } from '../inner/subjects';
 
-// Server component. A captioned row of real job photos from public/images.
-// No heading on purpose: it is a visual break, labelled for assistive tech.
-export default function PhotoStrip({ label, photos, caption }) {
+// Alternating tall and wide frames give the rows an uneven, hand-laid rhythm.
+const SHAPES = ['aspect-[3/4]', 'aspect-[3/2]', 'aspect-square', 'aspect-[4/3]'];
+const MORE = ['turnover-01', 'turnover-04', 'turnover-12', 'turnover-23', 'turnover-32', 'turnover-40', 'turnover-13', 'turnover-36'].map((id) => photo(id));
+
+function Row({ photos, shift, keys, narrowKeys, className = '' }) {
   return (
-    <section aria-label={label} className="py-16 md:py-20 bg-diva-sand-100">
-      <div className="container mx-auto px-6">
-        <Reveal>
-          <figure>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {photos.map((photo) => (
-                <div
-                  key={photo.src}
-                  className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-200 shadow-md"
-                >
-                  {/* Rendered width: one column below sm, then one third of the
-                      container (px-6 gutters, gap-4), capped by the 2xl container. */}
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(min-width: 1536px) 488px, (min-width: 640px) 31vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-            {caption && (
-              <figcaption className="mt-4 text-sm text-slate-600">{caption}</figcaption>
-            )}
-          </figure>
-        </Reveal>
-      </div>
+    <Piece keys={keys} narrowKeys={narrowKeys} className={`flex w-max gap-3 md:gap-5 ${className}`}>
+      {photos.map((item, i) => (
+        <div key={item.src} className={`relative h-44 shrink-0 overflow-hidden bg-slate-200 md:h-72 xl:h-80 ${SHAPES[(i + shift) % SHAPES.length]}`}>
+          <Image
+            src={item.src}
+            alt={item.alt}
+            fill
+            quality={65}
+            sizes="(min-width: 1280px) 30rem, (min-width: 768px) 27rem, 17rem"
+            className="object-cover"
+            style={{ objectPosition: item.objectPosition }}
+          />
+        </div>
+      ))}
+    </Piece>
+  );
+}
+
+/**
+ * The about page's signature moment: two rows of the company's own job photos
+ * slide past each other as the visitor scrolls. They only move with the scroll.
+ * No heading on purpose: it is a visual break, labelled for assistive tech.
+ */
+export default function PhotoStrip({ label, photos, caption, more = MORE }) {
+  const all = [...photos, ...more];
+  const half = Math.ceil(all.length / 2);
+
+  return (
+    <section aria-label={label} className="bg-diva-sand-100 py-16 md:py-24">
+      <Scene as="div" mode="view" stageClassName="overflow-hidden">
+        <figure>
+          <Row photos={all.slice(0, half)} shift={0} keys={tune([[0, { x: 10 }], [1, { x: -12 }]])} narrowKeys={tune([[0, { x: 8 }], [1, { x: -90 }]])} className="ml-[-4vw]" />
+          <Row photos={all.slice(half)} shift={1} keys={tune([[0, { x: -14 }], [1, { x: 6 }]])} narrowKeys={tune([[0, { x: -80 }], [1, { x: 4 }]])} className="ml-[-10vw] mt-3 md:mt-5" />
+          {caption && <figcaption className="container mx-auto mt-6 px-6 text-slate-700">{caption}</figcaption>}
+        </figure>
+      </Scene>
     </section>
   );
 }
