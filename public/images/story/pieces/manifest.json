@@ -1,0 +1,194 @@
+{
+  "mess-beach-towel.webp": {
+    "width": 900,
+    "height": 870,
+    "bytes": 78440,
+    "kind": "mess"
+  },
+  "mess-sheet.webp": {
+    "width": 900,
+    "height": 865,
+    "bytes": 80184,
+    "kind": "mess"
+  },
+  "mess-pizza-box.webp": {
+    "width": 900,
+    "height": 839,
+    "bytes": 71686,
+    "kind": "mess"
+  },
+  "mess-cups.webp": {
+    "width": 900,
+    "height": 781,
+    "bytes": 66678,
+    "kind": "mess"
+  },
+  "mess-flipflops.webp": {
+    "width": 900,
+    "height": 895,
+    "bytes": 80884,
+    "kind": "mess"
+  },
+  "mess-sand.webp": {
+    "width": 900,
+    "height": 491,
+    "bytes": 81340,
+    "kind": "mess"
+  },
+  "clean-pillow-white.webp": {
+    "width": 900,
+    "height": 749,
+    "bytes": 46728,
+    "kind": "clean"
+  },
+  "clean-pillow-navy.webp": {
+    "width": 900,
+    "height": 881,
+    "bytes": 76012,
+    "kind": "clean"
+  },
+  "clean-towel-stack.webp": {
+    "width": 900,
+    "height": 825,
+    "bytes": 78260,
+    "kind": "clean"
+  },
+  "clean-duvet.webp": {
+    "width": 900,
+    "height": 618,
+    "bytes": 52178,
+    "kind": "clean"
+  },
+  "clean-spray.webp": {
+    "width": 405,
+    "height": 900,
+    "bytes": 51956,
+    "kind": "clean"
+  },
+  "clean-squeegee.webp": {
+    "width": 841,
+    "height": 900,
+    "bytes": 57410,
+    "kind": "clean"
+  },
+  "clean-brush.webp": {
+    "width": 900,
+    "height": 693,
+    "bytes": 80382,
+    "kind": "clean"
+  },
+  "clean-bucket.webp": {
+    "width": 743,
+    "height": 900,
+    "bytes": 74522,
+    "kind": "clean"
+  },
+  "clean-duster.webp": {
+    "width": 551,
+    "height": 900,
+    "bytes": 71818,
+    "kind": "clean"
+  },
+  "clean-lamp.webp": {
+    "width": 514,
+    "height": 900,
+    "bytes": 51362,
+    "kind": "clean"
+  },
+  "clean-plant.webp": {
+    "width": 709,
+    "height": 900,
+    "bytes": 80564,
+    "kind": "clean"
+  },
+  "clean-mug.webp": {
+    "width": 637,
+    "height": 900,
+    "bytes": 72600,
+    "kind": "clean"
+  },
+  "clean-keys.webp": {
+    "width": 900,
+    "height": 819,
+    "bytes": 80862,
+    "kind": "clean"
+  },
+  "bubble-1.webp": {
+    "width": 493,
+    "height": 500,
+    "bytes": 34602,
+    "kind": "accent"
+  },
+  "bubble-2.webp": {
+    "width": 500,
+    "height": 500,
+    "bytes": 35418,
+    "kind": "accent"
+  },
+  "bubble-3.webp": {
+    "width": 498,
+    "height": 500,
+    "bytes": 32198,
+    "kind": "accent"
+  },
+  "shell-1.webp": {
+    "width": 468,
+    "height": 500,
+    "bytes": 34332,
+    "kind": "accent"
+  },
+  "starfish.webp": {
+    "width": 500,
+    "height": 457,
+    "bytes": 32740,
+    "kind": "accent"
+  },
+  "droplet.webp": {
+    "width": 345,
+    "height": 500,
+    "bytes": 25046,
+    "kind": "accent"
+  },
+  "real-swans-heart.webp": {
+    "width": 1000,
+    "height": 429,
+    "bytes": 61290,
+    "kind": "real",
+    "source": "public/images/swans_divas.jpg"
+  },
+  "real-swans.webp": {
+    "width": 1000,
+    "height": 623,
+    "bytes": 89674,
+    "kind": "real",
+    "source": "public/images/swans2_divas.jpg"
+  },
+  "real-crab-big.webp": {
+    "width": 1000,
+    "height": 374,
+    "bytes": 76550,
+    "kind": "real",
+    "source": "public/images/crabs_divas.jpg"
+  },
+  "real-crab-small.webp": {
+    "width": 1000,
+    "height": 526,
+    "bytes": 73694,
+    "kind": "real",
+    "source": "public/images/crabs_divas.jpg"
+  },
+  "real-crab-solo.webp": {
+    "width": 1000,
+    "height": 507,
+    "bytes": 67738,
+    "kind": "real",
+    "source": "public/images/smCrab_divas.jpg"
+  },
+  "real-elephant.webp": {
+    "width": 1000,
+    "height": 811,
+    "bytes": 114540,
+    "kind": "real",
+    "source": "public/images/elep_divas.jpg"
+  }
+}

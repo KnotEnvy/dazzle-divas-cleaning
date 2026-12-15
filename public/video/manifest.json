@@ -1,0 +1,166 @@
+{
+  "sheet-drop": {
+    "file": "sheet-drop.mp4",
+    "width": 1920,
+    "height": 1080,
+    "duration": 4,
+    "fps": 24,
+    "bytes": 1021120,
+    "codec": "h264",
+    "webm": {
+      "file": "sheet-drop.webm",
+      "width": 1920,
+      "height": 1080,
+      "duration": 4,
+      "fps": 24,
+      "bytes": 692457,
+      "codec": "vp9"
+    },
+    "poster": "sheet-drop.webp",
+    "posterBytes": 31988,
+    "loop": false,
+    "route": "Blender cloth simulation and Cycles render at 1286x723, composited and upscaled over a defocused master2_divas.jpg bedroom.",
+    "scrub": {
+      "frameCount": 64,
+      "start": 1,
+      "desktop": {
+        "pattern": "frames/sheet-drop/%04d.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 753194,
+        "averageBytes": 11769
+      },
+      "mobile": {
+        "pattern": "frames/sheet-drop-m/%04d.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 328808,
+        "averageBytes": 5138
+      }
+    }
+  },
+  "photo-reel": {
+    "file": "photo-reel.mp4",
+    "width": 1920,
+    "height": 1080,
+    "duration": 14,
+    "fps": 24,
+    "bytes": 2479885,
+    "codec": "h264",
+    "webm": {
+      "file": "photo-reel.webm",
+      "width": 1920,
+      "height": 1080,
+      "duration": 14,
+      "fps": 24,
+      "bytes": 2276140,
+      "codec": "vp9"
+    },
+    "poster": "photo-reel.webp",
+    "posterBytes": 117228,
+    "loop": true,
+    "route": "OpenCV subpixel pushes and cross-dissolves on gallery turnover-04, turnover-20, turnover-02 and swan_divas.jpg.",
+    "mobile": {
+      "file": "photo-reel-m.mp4",
+      "width": 1280,
+      "height": 720,
+      "duration": 14,
+      "fps": 24,
+      "bytes": 599450,
+      "codec": "h264"
+    }
+  },
+  "ocean-dawn": {
+    "file": "ocean-dawn.mp4",
+    "width": 1920,
+    "height": 1080,
+    "duration": 8,
+    "fps": 24,
+    "bytes": 1195742,
+    "codec": "h264",
+    "webm": {
+      "file": "ocean-dawn.webm",
+      "width": 1920,
+      "height": 1080,
+      "duration": 8,
+      "fps": 24,
+      "bytes": 1443016,
+      "codec": "vp9"
+    },
+    "poster": "ocean-dawn.webp",
+    "posterBytes": 62364,
+    "loop": true,
+    "route": "Custom periodic spectral wave and sunrise renderer. Open-water view, no visible beach.",
+    "mobile": {
+      "file": "ocean-dawn-m.mp4",
+      "width": 1280,
+      "height": 720,
+      "duration": 8,
+      "fps": 24,
+      "bytes": 499196,
+      "codec": "h264"
+    }
+  },
+  "curtain-breeze": {
+    "file": "curtain-breeze.mp4",
+    "width": 1080,
+    "height": 1350,
+    "duration": 8,
+    "fps": 24,
+    "bytes": 988110,
+    "codec": "h264",
+    "webm": {
+      "file": "curtain-breeze.webm",
+      "width": 1080,
+      "height": 1350,
+      "duration": 8,
+      "fps": 24,
+      "bytes": 1018482,
+      "codec": "vp9"
+    },
+    "poster": "curtain-breeze.webp",
+    "posterBytes": 32246,
+    "loop": true,
+    "route": "Procedural translucent pleats over a crop of master2_divas.jpg.",
+    "mobile": {
+      "file": "curtain-breeze-m.mp4",
+      "width": 720,
+      "height": 900,
+      "duration": 8,
+      "fps": 24,
+      "bytes": 397794,
+      "codec": "h264"
+    }
+  },
+  "sparkle-macro": {
+    "file": "sparkle-macro.mp4",
+    "width": 1280,
+    "height": 1280,
+    "duration": 6,
+    "fps": 24,
+    "bytes": 843965,
+    "codec": "h264",
+    "webm": {
+      "file": "sparkle-macro.webm",
+      "width": 1280,
+      "height": 1280,
+      "duration": 6,
+      "fps": 24,
+      "bytes": 1164716,
+      "codec": "vp9"
+    },
+    "poster": "sparkle-macro.webp",
+    "posterBytes": 68170,
+    "loop": true,
+    "route": "Procedural glass droplet refraction and squeegee over defocused master2_divas.jpg.",
+    "mobile": {
+      "file": "sparkle-macro-m.mp4",
+      "width": 720,
+      "height": 720,
+      "duration": 6,
+      "fps": 24,
+      "bytes": 366376,
+      "codec": "h264"
+    }
+  }
+}
