@@ -227,8 +227,8 @@ export default function PrivacyPolicy() {
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="display-title mt-6">Dazzle Divas Cleaning</h1>
-                <p className="text-gray-600">Privacy policy</p>
+                <p className="text-gray-600">Dazzle Divas Cleaning</p>
+                <h1 className="display-title mt-1">Privacy policy</h1>
               </div>
             </div>
 

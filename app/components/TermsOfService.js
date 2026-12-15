@@ -230,8 +230,8 @@ export default function TermsOfService() {
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="display-title mt-6">Dazzle Divas Cleaning</h1>
-                <p className="text-gray-600">Terms of service</p>
+                <p className="text-gray-600">Dazzle Divas Cleaning</p>
+                <h1 className="display-title mt-1">Terms of service</h1>
               </div>
             </div>
 
