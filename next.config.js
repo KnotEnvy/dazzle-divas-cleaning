@@ -8,6 +8,8 @@ if (!["golden", "flight"].includes(SITE_VERSION)) {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lets several builds of different versions run side by side.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   env: { NEXT_PUBLIC_SITE_VERSION: SITE_VERSION },
   // "#version/*" resolves to the active version, so the other never ships.
   webpack(config) {
