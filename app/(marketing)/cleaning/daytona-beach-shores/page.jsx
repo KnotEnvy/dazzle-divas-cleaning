@@ -23,7 +23,7 @@ const SITE_URL =
 const PATH = '/cleaning/daytona-beach-shores';
 const CITY = 'Daytona Beach Shores';
 const LINK_CLASS =
-  'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
+  'font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2';
 
 export const metadata = {
   title: 'Airbnb & VRBO Cleaning, Daytona Beach Shores',
@@ -181,6 +181,7 @@ export default function DaytonaBeachShoresPage() {
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
+        town="daytona-beach-shores"
         eyebrow="Local context"
         title="Turnovers in a city of condo towers"
         body={[
@@ -205,15 +206,15 @@ export default function DaytonaBeachShoresPage() {
           </Fragment>,
           <Fragment key="planning-links">
             {'Owners with several units in the towers can put them on one '}
-            <Link href="/services/property-management" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/services/property-management" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               property management plan
             </Link>
             {', with volume pricing and monthly reporting. If you rent during race weeks, the '}
-            <Link href="/guides/daytona-race-week-bike-week-rental-prep" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/guides/daytona-race-week-bike-week-rental-prep" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               race week and Bike Week prep guide
             </Link>
             {' covers booking cleaners early and setting minimum stays. Turnover prices by bedroom count are on our '}
-            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               pricing page
             </Link>
             {'.'}
@@ -222,6 +223,7 @@ export default function DaytonaBeachShoresPage() {
         highlights={highlights}
       />
       <ServiceAreaMap
+        town="daytona-beach-shores"
         title="Daytona Beach Shores coverage"
         subtitle="Every Shores building is in range, from the Daytona Beach line past Frank Rendon Park and Sunglow Pier to Wilbur-by-the-Sea."
         cityLabel="Daytona Beach Shores"
@@ -230,6 +232,7 @@ export default function DaytonaBeachShoresPage() {
         riverLabel="Halifax River"
       />
       <NeighborhoodGrid
+        town="daytona-beach-shores"
         eyebrow="Neighborhoods served"
         title="Shores buildings and blocks we cover"
         subtitle="The whole city is in our service area; these are the stretches our crews work most."

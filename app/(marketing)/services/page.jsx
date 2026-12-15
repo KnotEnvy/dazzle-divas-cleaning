@@ -24,7 +24,7 @@ export const metadata = {
 const breadcrumbs = [{ name: 'Home', href: '/' }, { name: 'Services' }];
 
 const LINK_CLASS =
-  'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
+  'font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2';
 
 // Every line below restates what the service's own page already says.
 const hostServices = [
@@ -159,7 +159,7 @@ function ServiceRow({ service, flip }) {
           </dl>
           <Link
             href={service.href}
-            className="mt-6 inline-flex items-center gap-1 font-semibold text-diva-pink-600 transition-all hover:gap-2"
+            className="mt-6 inline-flex items-center gap-1 font-semibold text-diva-pink-700 transition-all hover:gap-2"
           >
             More on {service.name.toLowerCase()}
             <ArrowRight size={16} aria-hidden />

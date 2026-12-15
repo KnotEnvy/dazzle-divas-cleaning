@@ -32,7 +32,7 @@ const HERO_ALT =
   'Clean bathroom with a tub, frosted sliding shower door, wiped-down vanity, and fresh towels on the bar';
 
 const LINK_CLASS =
-  'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
+  'font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2';
 
 export const metadata = {
   title: 'Move-In & Move-Out Cleaning in Volusia County',

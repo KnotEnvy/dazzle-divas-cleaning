@@ -108,7 +108,6 @@ export default function FlockFigures({ figures, narrowFigures = figures, childre
       const kit = { ...gl, count };
       await layout(kit);
       if (cancelled) return;
-      scene.dataset.flock = 'on';
       const sizes = new ResizeObserver(() => layout(kit));
       sizes.observe(stage);
       const page = new ResizeObserver(() => layout(kit));
@@ -139,6 +138,8 @@ export default function FlockFigures({ figures, narrowFigures = figures, childre
     const near = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       near.disconnect();
+      // Take the pinned layout now, while it is off screen, so nothing shifts in view.
+      scene.dataset.flock = 'on';
       start().catch(giveUp);
     }, { rootMargin: '150% 0px' });
     near.observe(scene);

@@ -7,16 +7,19 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, ChevronDown } from 'lucide-react';
 
 const services = [
+  { name: 'All Services', href: '/services' },
   { name: 'Vacation Rental Turnover', href: '/services/vacation-rental-turnover' },
   { name: 'Emergency Cleaning', href: '/services/emergency-cleaning' },
   { name: 'Property Management', href: '/services/property-management' },
   { name: 'Residential House Cleaning', href: '/services/residential-house-cleaning' },
   { name: 'Deep Cleaning', href: '/services/deep-cleaning' },
   { name: 'Eco-Friendly Cleaning', href: '/services/eco-friendly-cleaning' },
+  { name: 'Move-In & Move-Out', href: '/services/move-in-move-out-cleaning' },
   { name: 'Pricing', href: '/pricing' },
 ];
 
 const cities = [
+  { name: 'All Service Areas', href: '/cleaning' },
   { name: 'Daytona Beach', href: '/cleaning/daytona-beach' },
   { name: 'Daytona Beach Shores', href: '/cleaning/daytona-beach-shores' },
   { name: 'Ormond Beach', href: '/cleaning/ormond-beach' },

@@ -404,7 +404,7 @@ function PricingFactors({ factors }) {
               the published{' '}
               <Link
                 href="/pricing"
-                className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2"
+                className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2"
               >
                 turnover rates
               </Link>{' '}

@@ -23,7 +23,7 @@ const SITE_URL =
 const PATH = '/cleaning/ponce-inlet';
 const CITY = 'Ponce Inlet';
 const LINK_CLASS =
-  'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
+  'font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2';
 
 export const metadata = {
   title: 'Airbnb & VRBO Cleaning in Ponce Inlet, FL',
@@ -181,6 +181,7 @@ export default function PonceInletPage() {
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
+        town="ponce-inlet"
         eyebrow="Local context"
         title="Turnovers at the southern tip of the peninsula"
         body={[
@@ -199,15 +200,15 @@ export default function PonceInletPage() {
           </Fragment>,
           <Fragment key="planning-links">
             {'Oceanfront and riverfront homes at the inlet take the weather first, so our '}
-            <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               hurricane prep guide
             </Link>
             {' is worth reading before June. Turnover prices are on our '}
-            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               pricing page
             </Link>
             {', and we also clean on the mainland in '}
-            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Port Orange
             </Link>
             {'.'}
@@ -216,6 +217,7 @@ export default function PonceInletPage() {
         highlights={highlights}
       />
       <ServiceAreaMap
+        town="ponce-inlet"
         title="Ponce Inlet coverage"
         subtitle="The whole town is covered, from the Wilbur-by-the-Sea line south to Lighthouse Point Park, ocean side and river side."
         cityLabel="Ponce Inlet"
@@ -224,6 +226,7 @@ export default function PonceInletPage() {
         riverLabel="Halifax River"
       />
       <NeighborhoodGrid
+        town="ponce-inlet"
         eyebrow="Neighborhoods served"
         title="Ponce Inlet streets and landmarks we serve"
         subtitle="Small town, full coverage. If your rental has a Ponce Inlet address, we clean there."

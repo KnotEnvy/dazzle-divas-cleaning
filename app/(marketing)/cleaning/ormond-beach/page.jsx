@@ -179,6 +179,7 @@ export default function OrmondBeachPage() {
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
+        town="ormond-beach"
         eyebrow="Local context"
         title="Cleaning Ormond Beach's vacation rentals"
         body={[
@@ -187,7 +188,7 @@ export default function OrmondBeachPage() {
             {'Peak season runs October through April for snowbird inflows and overlaps with race weeks and Bike Week traffic on A1A. Summer brings family vacations and surf-tourism guests across the Granada corridor and '}
             <Link
               href="/cleaning/ormond-by-the-sea"
-              className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2"
+              className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2"
             >
               Ormond-by-the-Sea
             </Link>
@@ -196,23 +197,23 @@ export default function OrmondBeachPage() {
           "Most of our Ormond clients are owner-managed rentals or small portfolios — and we've built protocols around that: HOA-aware crews, documented property briefs, photo verification per turnover, and snowbird-season deep cleans baked into our standard scope.",
           <Fragment key="planning-links">
             {'Not every Ormond client rents. Owners who live here year-round book '}
-            <Link href="/services/residential-house-cleaning" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/services/residential-house-cleaning" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               house cleaning
             </Link>
             {' on a weekly or monthly routine. Hosts should read two guides before the season: '}
-            <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               snowbird season cleaning
             </Link>
             {' for the October to April long stays, and the '}
-            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Volusia County short-term rental rules
             </Link>
             {' for licensing and zoning. Turnover prices are on our '}
-            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               pricing page
             </Link>
             {', and we also clean just south in '}
-            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Daytona Beach
             </Link>
             {'.'}
@@ -221,6 +222,7 @@ export default function OrmondBeachPage() {
         highlights={highlights}
       />
       <ServiceAreaMap
+        town="ormond-beach"
         title="Where we clean in Ormond Beach"
         subtitle="Coverage across Ormond Beach and Ormond-by-the-Sea, both sides of the Granada Bridge."
         cityLabel="Ormond Beach"
@@ -229,6 +231,7 @@ export default function OrmondBeachPage() {
         riverLabel="Halifax River"
       />
       <NeighborhoodGrid
+        town="ormond-beach"
         eyebrow="Neighborhoods served"
         title="Across Ormond Beach"
         subtitle="If you don't see your neighborhood listed, ask — these are our most-served areas, not our coverage limit."

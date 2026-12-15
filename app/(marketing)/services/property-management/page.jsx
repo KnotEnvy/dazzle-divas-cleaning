@@ -306,9 +306,9 @@ export default function PropertyManagementPage() {
           <>
             Multi-property cleaning is operations, not just cleaning. We treat your account like a
             partnership: documented, predictable, reportable. Adding units? Our{' '}
-            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Volusia County short-term rental rules</Link>{' '}
+            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Volusia County short-term rental rules</Link>{' '}
             guide covers the license and tax accounts each one needs, and{' '}
-            <Link href="/guides/how-to-hire-vacation-rental-cleaner-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">how to hire a vacation rental cleaner</Link>{' '}
+            <Link href="/guides/how-to-hire-vacation-rental-cleaner-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">how to hire a vacation rental cleaner</Link>{' '}
             lists the questions to ask any cleaner, us included.
           </>
         }
@@ -330,8 +330,8 @@ export default function PropertyManagementPage() {
           <>
             Property management plans are priced monthly with month-to-month commitment. Custom
             Enterprise plans are quoted after a portfolio review. The discounts apply to the
-            turnover rates on our <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">pricing page</Link>, including condo units in{' '}
-            <Link href="/cleaning/daytona-beach-shores" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Daytona Beach Shores</Link>.
+            turnover rates on our <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">pricing page</Link>, including condo units in{' '}
+            <Link href="/cleaning/daytona-beach-shores" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Daytona Beach Shores</Link>.
           </>
         }
       />

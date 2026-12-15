@@ -6,8 +6,8 @@ import Perch from './butterfly/Perch';
 import { FLIGHT } from './inner-local/intensity';
 
 const navigationLinks = [
-  { label: 'Services', href: '/#services' },
-  { label: 'Service Areas', href: '/#areas' },
+  { label: 'Services', href: '/services' },
+  { label: 'Service Areas', href: '/cleaning' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'About Us', href: '/about' },
   { label: 'Host Guides', href: '/guides' },
@@ -25,7 +25,7 @@ const serviceAreas = [
   { name: "New Smyrna Beach", href: "/cleaning/new-smyrna-beach" },
   { name: "Port Orange", href: "/cleaning/port-orange" },
   { name: "Ponce Inlet", href: "/cleaning/ponce-inlet" },
-  { name: "All Volusia County", href: null },
+  { name: "All Volusia County", href: "/cleaning" },
 ];
 
 const serviceLinks = [
@@ -35,6 +35,7 @@ const serviceLinks = [
   { label: 'Residential house cleaning', href: '/services/residential-house-cleaning' },
   { label: 'Deep cleaning', href: '/services/deep-cleaning' },
   { label: 'Eco-friendly cleaning', href: '/services/eco-friendly-cleaning' },
+  { label: 'Move-in & move-out', href: '/services/move-in-move-out-cleaning' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'FAQ & info', href: '/faq' },
 ];

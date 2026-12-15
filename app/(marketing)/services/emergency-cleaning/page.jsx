@@ -302,10 +302,10 @@ export default function EmergencyCleaningPage() {
           <>
             Emergency cleaning isn&apos;t one job. It&apos;s four very different ones, and
             here&apos;s how we approach each. Two guides help you plan for the busiest ones:{' '}
-            <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">hurricane prep and post-storm cleanup</Link>{' '}
+            <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">hurricane prep and post-storm cleanup</Link>{' '}
             and{' '}
-            <Link href="/guides/daytona-race-week-bike-week-rental-prep" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">race week and Bike Week prep</Link> for{' '}
-            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Daytona Beach</Link> rentals.
+            <Link href="/guides/daytona-race-week-bike-week-rental-prep" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">race week and Bike Week prep</Link> for{' '}
+            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Daytona Beach</Link> rentals.
           </>
         }
         categories={categories}
@@ -318,7 +318,7 @@ export default function EmergencyCleaningPage() {
         footnote={
           <>
             Pricing reflects standard turnover rates by property size. See our{' '}
-            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">turnover prices</Link> for detail; emergency tier adds the response-time
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">turnover prices</Link> for detail; emergency tier adds the response-time
             guarantee.
           </>
         }

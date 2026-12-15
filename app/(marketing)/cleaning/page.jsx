@@ -25,7 +25,7 @@ export const metadata = {
 const breadcrumbs = [{ name: 'Home', href: '/' }, { name: 'Service Areas' }];
 
 const LINK_CLASS =
-  'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
+  'font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2';
 
 // North to south. Each line restates the town's own page.
 const towns = [
@@ -145,7 +145,7 @@ function TownCard({ town }) {
         </h3>
         <p className="mt-3 leading-relaxed text-slate-700">{town.line}</p>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">{town.note}</p>
-        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-diva-pink-600 transition-all group-hover:gap-2">
+        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-diva-pink-700 transition-all group-hover:gap-2">
           Cleaning in {town.name}
           <ArrowRight size={14} aria-hidden />
         </span>

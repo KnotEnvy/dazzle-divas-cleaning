@@ -189,7 +189,7 @@ const audiences = [
       <>
         Open the house in the fall with a thorough clean, keep a monthly routine through the
         season, and close it out in spring before summer humidity sets in. Our{' '}
-        <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">snowbird season guide</Link> covers the details.
+        <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">snowbird season guide</Link> covers the details.
       </>
     ),
   },
@@ -198,7 +198,7 @@ const audiences = [
     description: (
       <>
         Empty-home cleans timed around your lease end or closing date. See{' '}
-        <Link href="/services/move-in-move-out-cleaning" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">move-in and move-out cleaning</Link>.
+        <Link href="/services/move-in-move-out-cleaning" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">move-in and move-out cleaning</Link>.
       </>
     ),
   },
@@ -353,7 +353,7 @@ function PricingFactors({ factors }) {
               Vacation-rental turnovers{' '}
               <Link
                 href="/services/vacation-rental-turnover"
-                className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2"
+                className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2"
               >
                 start at $100
               </Link>{' '}
@@ -407,9 +407,9 @@ function WhoItsFor({ items }) {
                 Residential service fits anyone who owns a home in Volusia County,
                 and the schedule is shaped around how often you are actually in
                 it. We clean homes in{' '}
-                <Link href="/cleaning/ormond-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Ormond Beach</Link>,{' '}
-                <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Port Orange</Link>,{' '}
-                <Link href="/cleaning/new-smyrna-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">New Smyrna Beach</Link>, and across the county.
+                <Link href="/cleaning/ormond-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Ormond Beach</Link>,{' '}
+                <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Port Orange</Link>,{' '}
+                <Link href="/cleaning/new-smyrna-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">New Smyrna Beach</Link>, and across the county.
               </p>
             </Reveal>
             <StaggerGroup stagger={0.08} className="mt-8 space-y-6">

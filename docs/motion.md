@@ -18,7 +18,7 @@ check-in. Scrolling moves the clock. The butterfly leads the visitor through it.
 | `components/motion/Scene.js` | `Scene` (pinned or in flow) and `Piece` (keyframed element) |
 | `components/motion/FrameScrub.js` | Image sequence on a canvas, driven by scroll |
 | `components/motion/LoopVideo.js` | Silent ambient film with a pause button, loaded near the viewport |
-| `components/motion/MotionToggle.js` | Site-level "Turn motion off" switch, remembered per browser |
+| `components/motion/MotionToggle.js` | Site-level "Turn motion off" switch, remembered per browser . Automated browsers (`navigator.webdriver`) get motion off too, so agents read every chapter at once; set `localStorage["dazzle-motion"]="on"` to test motion with Playwright |
 | `components/butterfly/Butterfly.js` | The mascot, ported from the checklist app. Wings hinge in CSS 3D |
 | `components/butterfly/ButterflyCompanion.js` | The one butterfly that follows the visitor |
 | `components/butterfly/Perch.js` | A landing spot for it |

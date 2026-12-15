@@ -319,13 +319,13 @@ export default function VacationRentalTurnoverPage() {
           <>
             Every booking ends with a guest who feels they walked into a hotel, not a rented house.
             Here&apos;s how we get there, every time. Hosts book it for{' '}
-            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Airbnb cleaning in Daytona Beach</Link>, condo towers in{' '}
-            <Link href="/cleaning/daytona-beach-shores" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Daytona Beach Shores</Link>, beach houses in{' '}
-            <Link href="/cleaning/ormond-by-the-sea" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Ormond-by-the-Sea</Link> and{' '}
-            <Link href="/cleaning/ponce-inlet" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Ponce Inlet</Link>, and rentals in{' '}
-            <Link href="/cleaning/ormond-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Ormond Beach</Link>,{' '}
-            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Port Orange</Link>, and{' '}
-            <Link href="/cleaning/new-smyrna-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">New Smyrna Beach</Link>.
+            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Airbnb cleaning in Daytona Beach</Link>, condo towers in{' '}
+            <Link href="/cleaning/daytona-beach-shores" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Daytona Beach Shores</Link>, beach houses in{' '}
+            <Link href="/cleaning/ormond-by-the-sea" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Ormond-by-the-Sea</Link> and{' '}
+            <Link href="/cleaning/ponce-inlet" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Ponce Inlet</Link>, and rentals in{' '}
+            <Link href="/cleaning/ormond-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Ormond Beach</Link>,{' '}
+            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Port Orange</Link>, and{' '}
+            <Link href="/cleaning/new-smyrna-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">New Smyrna Beach</Link>.
           </>
         }
         steps={steps}
@@ -339,7 +339,7 @@ export default function VacationRentalTurnoverPage() {
             No upsells, no surprise add-ons. Every turnover includes the full scope below, adjusted
             for your property&apos;s size and condition. Want to run it yourself or check a
             cleaner&apos;s work? Use our{' '}
-            <Link href="/guides/vacation-rental-turnover-checklist" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">room-by-room turnover checklist</Link>.
+            <Link href="/guides/vacation-rental-turnover-checklist" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">room-by-room turnover checklist</Link>.
           </>
         }
         categories={categories}
@@ -352,8 +352,8 @@ export default function VacationRentalTurnoverPage() {
         footnote={
           <>
             4+ bedroom and luxury properties receive a custom quote. Every tier, discount, and fee
-            policy is on our <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">pricing page</Link>. Volusia County hosts managing multiple
-            rentals: see our <Link href="/services/property-management" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">property management</Link> tier for
+            policy is on our <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">pricing page</Link>. Volusia County hosts managing multiple
+            rentals: see our <Link href="/services/property-management" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">property management</Link> tier for
             volume pricing.
           </>
         }

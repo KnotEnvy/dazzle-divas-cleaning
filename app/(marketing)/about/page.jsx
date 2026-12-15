@@ -61,7 +61,7 @@ const stats = [
 ];
 
 const linkClass =
-  'font-semibold text-diva-pink-600 underline decoration-diva-pink-300 underline-offset-4 hover:text-diva-pink-700';
+  'font-semibold text-diva-pink-700 underline decoration-diva-pink-300 underline-offset-4 hover:text-diva-pink-800';
 
 const storyBody = [
   <>

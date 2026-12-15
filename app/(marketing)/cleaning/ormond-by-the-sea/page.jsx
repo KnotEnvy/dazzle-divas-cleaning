@@ -23,7 +23,7 @@ const SITE_URL =
 const PATH = '/cleaning/ormond-by-the-sea';
 const CITY = 'Ormond-by-the-Sea';
 const LINK_CLASS =
-  'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
+  'font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2';
 
 export const metadata = {
   title: 'Airbnb & VRBO Cleaning in Ormond-by-the-Sea',
@@ -183,6 +183,7 @@ export default function OrmondByTheSeaPage() {
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
+        town="ormond-by-the-sea"
         eyebrow="Local context"
         title="Cleaning the North Peninsula"
         body={[
@@ -197,15 +198,15 @@ export default function OrmondByTheSeaPage() {
           'The beach sets the pace. North of Granada the county beach is a traffic-free zone, with no cars on the sand, and guests come for quiet stretches near Al Weeks Sr. North Shore Park, Bicentennial Park, and North Peninsula State Park. Quiet stays still leave sand and salt behind, and a month-long visit wears a house harder than a weekend, so turnovers cover slider glass, patios, appliance interiors, and a full linen change.',
           <Fragment key="planning-links">
             {'For October to April long stays, our '}
-            <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               snowbird season guide
             </Link>
             {' covers deep cleans between long-stay guests and why Ormond-by-the-Sea follows different rental rules from Ormond Beach. The '}
-            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Volusia County short-term rental rules
             </Link>
             {' guide covers the state license and tourist tax. Turnover prices are on our '}
-            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               pricing page
             </Link>
             {'.'}
@@ -214,6 +215,7 @@ export default function OrmondByTheSeaPage() {
         highlights={highlights}
       />
       <ServiceAreaMap
+        town="ormond-by-the-sea"
         title="Ormond-by-the-Sea service map"
         subtitle="Coverage runs the full length of the community, from the Ormond Beach line up A1A and John Anderson Drive to the Flagler County line."
         cityLabel="Ormond-by-the-Sea"
@@ -222,6 +224,7 @@ export default function OrmondByTheSeaPage() {
         riverLabel="Halifax River"
       />
       <NeighborhoodGrid
+        town="ormond-by-the-sea"
         eyebrow="Neighborhoods served"
         title="North Peninsula streets and parks we cover"
         subtitle="Every address in Ormond-by-the-Sea is covered. These are the roads and landmarks our crews work around most."

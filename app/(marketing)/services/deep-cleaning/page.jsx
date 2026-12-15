@@ -182,7 +182,7 @@ const triggers = [
       <>
         A monthly guest or snowbird season leaves oven residue, shower scale, and overhead dust
         that a turnover is not built to reverse. Our{' '}
-        <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">snowbird season guide</Link> covers long-stay
+        <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">snowbird season guide</Link> covers long-stay
         cleans.
       </>,
   },
@@ -356,7 +356,7 @@ function TurnoverComparison({ rows }) {
                   <th scope="col" className="px-4 md:px-6 py-4 font-semibold">
                     Turnover
                   </th>
-                  <th scope="col" className="px-4 md:px-6 py-4 font-semibold text-diva-pink-600">
+                  <th scope="col" className="px-4 md:px-6 py-4 font-semibold text-diva-pink-700">
                     Deep clean
                   </th>
                 </tr>
@@ -386,7 +386,7 @@ function TurnoverComparison({ rows }) {
             turnover fast.{' '}
             <Link
               href="/services/vacation-rental-turnover"
-              className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2"
+              className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2"
             >
               See what a turnover includes
             </Link>
@@ -418,9 +418,9 @@ function WhenToBook({ items }) {
               Book a deep clean when the property has sat empty, been worked on,
               been lived in hard, or is about to be photographed. After a storm,
               start with our{' '}
-              <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">post-storm cleanup guide</Link>.
+              <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">post-storm cleanup guide</Link>.
               We deep clean homes and rentals in{' '}
-              <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Daytona Beach</Link>{' '}
+              <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Daytona Beach</Link>{' '}
               and across Volusia County.
             </p>
           </Reveal>
@@ -510,7 +510,7 @@ function PricingFactors({ factors }) {
               <strong className="text-slate-900">For reference:</strong>{' '}
               turnovers start at $100, so deep cleans start at $200. A deep clean
               is always twice the standard clean for the same home. Every rate is
-              on our <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">pricing page</Link>.
+              on our <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">pricing page</Link>.
             </p>
             <Link
               href="/#contact"

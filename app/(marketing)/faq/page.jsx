@@ -41,13 +41,13 @@ export default function FAQPage() {
           <>
             Everything Volusia County hosts ask about vacation rental cleaning: booking, scope,
             pricing, local quirks, and 24/7 dispatch. Search or filter by category below. Prices
-            are on our <Link href="/pricing" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">pricing page</Link>, the{' '}
-            <Link href="/services/vacation-rental-turnover" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">turnover service</Link>{' '}
-            and <Link href="/services/emergency-cleaning" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">same-day cleaning</Link>{' '}
+            are on our <Link href="/pricing" className="font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800">pricing page</Link>, the{' '}
+            <Link href="/services/vacation-rental-turnover" className="font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800">turnover service</Link>{' '}
+            and <Link href="/services/emergency-cleaning" className="font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800">same-day cleaning</Link>{' '}
             pages cover each service in full, and the towns we serve are on our{' '}
-            <Link href="/cleaning" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">service areas</Link> page. Hiring a cleaner for the
+            <Link href="/cleaning" className="font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800">service areas</Link> page. Hiring a cleaner for the
             first time? Start with{' '}
-            <Link href="/guides/how-to-hire-vacation-rental-cleaner-volusia" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">
+            <Link href="/guides/how-to-hire-vacation-rental-cleaner-volusia" className="font-semibold text-diva-pink-700 underline underline-offset-2 hover:text-diva-pink-800">
               how to hire a vacation rental cleaner
             </Link>
             .

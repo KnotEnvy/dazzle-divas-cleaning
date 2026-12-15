@@ -179,6 +179,7 @@ export default function NewSmyrnaBeachPage() {
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
+        town="new-smyrna-beach"
         eyebrow="Local context"
         title="Cleaning New Smyrna Beach's vacation rentals"
         body={[
@@ -187,23 +188,23 @@ export default function NewSmyrnaBeachPage() {
           "We've built our NSB protocol around what makes these rentals different: sand and salt come standard, outdoor spaces matter as much as interiors, and many guests are repeat visitors who notice the small details. Our standard turnover scope reflects that — patio rinse, dock-area sweep, screened-porch detail — without surcharging for any of it.",
           <Fragment key="planning-links">
             {'Before you list a new unit, check the city section of our '}
-            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Volusia County short-term rental rules
             </Link>
             {' guide, which links the official sources. Canal-front and beachside homes also need a storm plan, and the '}
-            <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               hurricane prep guide
             </Link>
             {' covers the pre-storm checklist and what post-storm cleanup involves. Turnover prices are on our '}
-            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               pricing page
             </Link>
             {'. North of the inlet we also clean in '}
-            <Link href="/cleaning/ponce-inlet" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/cleaning/ponce-inlet" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Ponce Inlet
             </Link>
             {' and '}
-            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Port Orange
             </Link>
             {'.'}
@@ -212,6 +213,7 @@ export default function NewSmyrnaBeachPage() {
         highlights={highlights}
       />
       <ServiceAreaMap
+        town="new-smyrna-beach"
         title="Where we clean in New Smyrna Beach"
         subtitle="Coverage from North Beach south through Bethune Beach, plus the Canal District and Coronado Island."
         cityLabel="New Smyrna Beach"
@@ -220,6 +222,7 @@ export default function NewSmyrnaBeachPage() {
         riverLabel="Indian River"
       />
       <NeighborhoodGrid
+        town="new-smyrna-beach"
         eyebrow="Neighborhoods served"
         title="Across New Smyrna Beach"
         subtitle="If your neighborhood isn't listed, ask — these are our most-served areas, not our coverage limit."

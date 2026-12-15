@@ -11,8 +11,7 @@ export default function MotionToggle({ className = '' }) {
   const off = useSyncExternalStore(subscribe, isOff, () => false);
   const toggle = () => {
     try {
-      if (off) localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, 'off');
+      localStorage.setItem(KEY, off ? 'on' : 'off');
     } catch {
       document.documentElement.dataset.motion = off ? '' : 'off';
       return;

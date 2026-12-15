@@ -179,6 +179,7 @@ export default function DaytonaBeachPage() {
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
+        town="daytona-beach"
         eyebrow="Local context"
         title="Cleaning Daytona Beach's vacation rentals"
         body={[
@@ -186,7 +187,7 @@ export default function DaytonaBeachPage() {
             {"Daytona Beach has the highest turnover volume on Volusia's vacation rental coast — a different rhythm than Ormond or New Smyrna. Short-stay guests, race-event spikes, and a much wider mix of property types: high-rise condos along North Atlantic Avenue, single-family rentals on the South Peninsula, oceanfront homes in "}
             <Link
               href="/cleaning/daytona-beach-shores"
-              className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2"
+              className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2"
             >
               Daytona Beach Shores
             </Link>
@@ -196,23 +197,23 @@ export default function DaytonaBeachPage() {
           "Daytona properties run on tight check-in/out windows — typical 11am checkout / 4pm check-in with back-to-back guests. Our standard scope is built around that constraint: photo-verified turnover, restock, and a 30-point checklist sent to your phone before we leave. We don't ask for extra time when the booking calendar is full.",
           <Fragment key="planning-links">
             {'Hosting during Speedweeks or Bike Week? Our '}
-            <Link href="/guides/daytona-race-week-bike-week-rental-prep" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/guides/daytona-race-week-bike-week-rental-prep" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               race week and Bike Week prep guide
             </Link>
             {' covers booking cleaners early, minimum stays, and event wear. The '}
-            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Volusia County short-term rental rules
             </Link>
             {' guide covers the state license, tourist tax, and city zoning. Turnover prices by bedroom count are on our '}
-            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               pricing page
             </Link>
             {'. We also clean in '}
-            <Link href="/cleaning/ormond-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/cleaning/ormond-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Ormond Beach
             </Link>
             {' to the north and '}
-            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Port Orange
             </Link>
             {' to the south.'}
@@ -221,6 +222,7 @@ export default function DaytonaBeachPage() {
         highlights={highlights}
       />
       <ServiceAreaMap
+        town="daytona-beach"
         title="Where we clean in Daytona Beach"
         subtitle="Coverage from North Atlantic Avenue south through Daytona Beach Shores and the Peninsula."
         cityLabel="Daytona Beach"
@@ -229,6 +231,7 @@ export default function DaytonaBeachPage() {
         riverLabel="Halifax River"
       />
       <NeighborhoodGrid
+        town="daytona-beach"
         eyebrow="Neighborhoods served"
         title="Across Daytona Beach"
         subtitle="If your neighborhood isn't listed, ask — these are our most-served areas, not our coverage limit."

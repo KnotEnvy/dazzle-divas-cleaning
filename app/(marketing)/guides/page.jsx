@@ -70,7 +70,7 @@ function GuideCard({ guide }) {
           Reviewed <time dateTime={guide.lastReviewed}>{formatMonthYear(guide.lastReviewed)}</time>
         </span>
       </div>
-      <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-diva-pink-600 transition-all group-hover:gap-2">
+      <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-diva-pink-700 transition-all group-hover:gap-2">
         Read the guide
         <ArrowRight size={14} aria-hidden />
       </span>

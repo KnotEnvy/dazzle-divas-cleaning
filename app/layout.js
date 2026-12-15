@@ -133,7 +133,10 @@ export default function RootLayout({ children }) {
     <html lang="en" data-version={process.env.NEXT_PUBLIC_SITE_VERSION} suppressHydrationWarning>
       <head>
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json" />
-        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('dazzle-motion')==='off')document.documentElement.dataset.motion='off'}catch(e){}" }} />
+        {/* Motion off by choice, or for automated browsers: agents then get every
+            chapter laid out and readable at once. Set dazzle-motion to "on" in
+            localStorage to test motion with Playwright. */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var m=null;try{m=localStorage.getItem('dazzle-motion')}catch(e){}if(m==='off'||(navigator.webdriver&&m!=='on'))document.documentElement.dataset.motion='off'})()" }} />
         {GA_ID && (
           // Queue config before any events, even while React is still downloading.
           // Analytics takes over delegated link tracking after hydration.

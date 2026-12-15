@@ -23,7 +23,7 @@ const SITE_URL =
 const PATH = '/cleaning/port-orange';
 const CITY = 'Port Orange';
 const LINK_CLASS =
-  'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
+  'font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2';
 
 export const metadata = {
   title: 'Airbnb & VRBO Cleaning in Port Orange, FL',
@@ -183,6 +183,7 @@ export default function PortOrangePage() {
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
+        town="port-orange"
         eyebrow="Local context"
         title="How we clean Port Orange homes and rentals"
         body={[
@@ -203,19 +204,19 @@ export default function PortOrangePage() {
           </Fragment>,
           <Fragment key="planning-links">
             {'Owners who live in Port Orange year-round book '}
-            <Link href="/services/residential-house-cleaning" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/services/residential-house-cleaning" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               house cleaning
             </Link>
             {' weekly, bi-weekly, or monthly. Rental turnovers are priced by bedroom count on our '}
-            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               pricing page
             </Link>
             {'. Our crews also work '}
-            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               Daytona Beach
             </Link>
             {' to the north and '}
-            <Link href="/cleaning/new-smyrna-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+            <Link href="/cleaning/new-smyrna-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
               New Smyrna Beach
             </Link>
             {' to the south.'}
@@ -224,6 +225,7 @@ export default function PortOrangePage() {
         highlights={highlights}
       />
       <ServiceAreaMap
+        town="port-orange"
         title="Our Port Orange service area"
         subtitle="We cover all of Port Orange, from the Spruce Creek Fly-In and Cypress Head in the west to Rose Bay and the causeway."
         cityLabel="Port Orange"
@@ -232,6 +234,7 @@ export default function PortOrangePage() {
         riverLabel="Spruce Creek"
       />
       <NeighborhoodGrid
+        town="port-orange"
         eyebrow="Neighborhoods served"
         title="Port Orange neighborhoods we clean"
         subtitle="Every Port Orange neighborhood is in range; these are the ones our crews visit most, not the edge of our coverage."
