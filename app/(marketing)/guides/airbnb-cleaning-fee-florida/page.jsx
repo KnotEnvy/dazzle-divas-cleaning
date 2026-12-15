@@ -219,6 +219,13 @@ const sections = [
           </Link>
           .
         </p>
+        <p>
+          To build your fee from a real number, start with what our{' '}
+          <Link href="/services/vacation-rental-turnover">vacation rental turnover</Link> service
+          includes. Hosting on the beachside? Our page on{' '}
+          <Link href="/cleaning/daytona-beach">Airbnb cleaning in Daytona Beach</Link> covers race
+          weeks and tight check-in windows.
+        </p>
       </>
     ),
   },

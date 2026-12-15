@@ -26,6 +26,7 @@ import IncludedChecklist from '../../../components/service/IncludedChecklist';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CrossSell from '../../../components/service/CrossSell';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, AREA_SERVED, webPageNode, graph } from '../../../lib/seo';
 import Reveal, { StaggerGroup, StaggerItem } from '../../../components/motion/Reveal';
 
 const SITE_URL =
@@ -33,12 +34,12 @@ const SITE_URL =
 const PATH = '/services/eco-friendly-cleaning';
 
 export const metadata = {
-  title: 'Eco-Friendly, Non-Toxic Cleaning Service',
+  title: 'Eco-Friendly Cleaning in Volusia County, FL',
   description:
-    'Non-toxic, fragrance-conscious cleaning on request for vacation rentals and homes in Volusia County. Chosen with kids and pets in mind. Quote in 24 hours.',
-  alternates: { canonical: PATH },
+    'Non-toxic, fragrance-conscious products on request for vacation rentals and homes in Volusia County. Same checklist and photo verification. Quote in 24 hours.',
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
-    title: 'Eco-Friendly, Non-Toxic Cleaning Service',
+    title: 'Eco-Friendly Cleaning in Volusia County, FL',
     description:
       'Green products on any service we offer, from turnovers to deep cleans. Same checklist, same finish, gentler chemistry.',
     url: `${SITE_URL}${PATH}`,
@@ -47,7 +48,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Services', href: PATH },
+  { name: 'Services', href: '/services' },
   { name: 'Eco-Friendly Cleaning' },
 ];
 
@@ -236,27 +237,15 @@ const crossSell = [
   },
 ];
 
-const serviceLd = {
-  '@context': 'https://schema.org',
+const serviceNode = {
   '@type': 'Service',
   '@id': `${SITE_URL}${PATH}#service`,
   name: 'Eco-Friendly Cleaning',
   serviceType: 'Eco-Friendly Cleaning',
   description:
     'Green cleaning using eco-friendly, non-toxic products safe for guests, families, and pets.',
-  provider: {
-    '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/#business`,
-    name: 'Dazzle Divas Cleaning LLC',
-    telephone: '+13863015775',
-    url: SITE_URL,
-  },
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Volusia County' },
-    { '@type': 'City', name: 'Daytona Beach' },
-    { '@type': 'City', name: 'Ormond Beach' },
-    { '@type': 'City', name: 'New Smyrna Beach' },
-  ],
+  provider: BUSINESS_REF,
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Eco-Friendly Cleaning Options',
@@ -414,7 +403,7 @@ function PricingFactors({ factors }) {
               If your product choice changes the price, the quote tells you, and
               the published{' '}
               <Link
-                href="/services/vacation-rental-turnover"
+                href="/pricing"
                 className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2"
               >
                 turnover rates
@@ -435,29 +424,44 @@ function PricingFactors({ factors }) {
   );
 }
 
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/gallery/turnover-20-living-room.jpg',
+    imageAlt: 'Living room after a Dazzle Divas turnover: freshly vacuumed rug facing wide-open windows',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
+
 export default function EcoFriendlyCleaningPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        subject="eco"
         eyebrow="Green cleaning on request"
         title="Eco-friendly cleaning"
         subtitle="Non-toxic, fragrance-conscious products on any service we offer, from a same-day turnover to a deep clean. Chosen with guests, kids, and pets in mind."
-        image="/images/twinBed_divas.jpg"
-        imageAlt="Bright bedroom with two made twin beds in seashell quilts and a ceiling fan"
+        image="/images/gallery/turnover-20-living-room.jpg"
+        imageAlt="Living room after a Dazzle Divas turnover: freshly vacuumed rug facing wide-open windows"
         breadcrumbs={breadcrumbs}
       />
       <AtAGlance items={stats} />
       <ProcessSteps
+        subject="eco"
         eyebrow="Booking it"
         title="Going green takes one sentence"
         subtitle="Ask for eco-friendly products when you request a quote, and we switch kits for that visit or for every visit after."
         steps={steps}
       />
       <IncludedChecklist
+        subject="eco"
         eyebrow="Available on every service"
         title="Book any service the green way"
         subtitle="Eco-friendly products are an option on everything we do, not a separate, stripped-down clean."

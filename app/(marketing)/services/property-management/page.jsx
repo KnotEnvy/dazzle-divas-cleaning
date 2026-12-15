@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {
   Building,
   User,
@@ -22,18 +23,19 @@ import PricingGrid from '../../../components/service/PricingGrid';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CrossSell from '../../../components/service/CrossSell';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, AREA_SERVED, webPageNode, graph } from '../../../lib/seo';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
 const PATH = '/services/property-management';
 
 export const metadata = {
-  title: 'Property Management Cleaning Service',
+  title: 'Property Management Cleaning in Volusia County',
   description:
-    'Multi-property cleaning for Volusia County hosts. Volume pricing, dedicated manager, calendar sync, and monthly reporting for 3 to 50+ rentals.',
-  alternates: { canonical: PATH },
+    'Turnover cleaning for property managers with 3 to 50+ rentals in Volusia County: volume pricing up to 15% off, calendar sync, monthly reporting.',
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
-    title: 'Property Management Cleaning Service',
+    title: 'Property Management Cleaning in Volusia County',
     description:
       'Built for hosts running 3 to 50+ vacation rentals. Single point of contact, calendar sync, up to 15% volume pricing.',
     url: `${SITE_URL}${PATH}`,
@@ -42,7 +44,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Services', href: '/services/property-management' },
+  { name: 'Services', href: '/services' },
   { name: 'Property Management' },
 ];
 
@@ -232,24 +234,15 @@ const crossSell = [
   },
 ];
 
-const serviceLd = {
-  '@context': 'https://schema.org',
+const serviceNode = {
   '@type': 'Service',
+  '@id': `${SITE_URL}${PATH}#service`,
   name: 'Property Management Cleaning Service',
   serviceType: 'Vacation Rental Property Management Cleaning',
   description:
     'Multi-property vacation rental cleaning service for hosts and managers. Volume pricing, dedicated manager, calendar sync, monthly reporting.',
-  provider: {
-    '@type': 'LocalBusiness',
-    name: 'Dazzle Divas Cleaning LLC',
-    telephone: '+13863015775',
-    url: SITE_URL,
-  },
-  areaServed: [
-    { '@type': 'City', name: 'Daytona Beach' },
-    { '@type': 'City', name: 'Ormond Beach' },
-    { '@type': 'City', name: 'New Smyrna Beach' },
-  ],
+  provider: BUSINESS_REF,
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Property Management Tiers',
@@ -276,14 +269,27 @@ const serviceLd = {
   url: `${SITE_URL}${PATH}`,
 };
 
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/livingroom2_divas.jpg',
+    imageAlt: 'Spacious living area in a managed Volusia County vacation rental',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
+
 export default function PropertyManagementPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        subject="property"
         eyebrow="For Multi-Property Hosts"
         title="Property management cleaning"
         subtitle="Single point of contact. Volume pricing. Reserved peak-season capacity. Built for hosts and managers running 3 to 50+ vacation rentals across Volusia County."
@@ -293,12 +299,23 @@ export default function PropertyManagementPage() {
       />
       <AtAGlance items={stats} />
       <ProcessSteps
+        subject="property"
         eyebrow="How it works"
         title="Onboarded in a week, hands-off after"
-        subtitle="Multi-property cleaning is operations, not just cleaning. We treat your account like a partnership: documented, predictable, reportable."
+        subtitle={
+          <>
+            Multi-property cleaning is operations, not just cleaning. We treat your account like a
+            partnership: documented, predictable, reportable. Adding units? Our{' '}
+            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Volusia County short-term rental rules</Link>{' '}
+            guide covers the license and tax accounts each one needs, and{' '}
+            <Link href="/guides/how-to-hire-vacation-rental-cleaner-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">how to hire a vacation rental cleaner</Link>{' '}
+            lists the questions to ask any cleaner, us included.
+          </>
+        }
         steps={steps}
       />
       <IncludedChecklist
+        subject="property"
         eyebrow="What we manage"
         title="Beyond the broom and the mop"
         subtitle="A property management plan covers the coordination, scheduling, and reporting work that eats hours of your week — not just the cleaning itself."
@@ -309,7 +326,14 @@ export default function PropertyManagementPage() {
         title="Pricing that scales with your portfolio"
         subtitle="All tiers apply our volume discount to standard turnover rates by property size. Pro and Enterprise add coordination, reporting, and reserved capacity."
         tiers={tiers}
-        footnote="Property management plans are priced monthly with month-to-month commitment. Custom Enterprise plans are quoted after a portfolio review."
+        footnote={
+          <>
+            Property management plans are priced monthly with month-to-month commitment. Custom
+            Enterprise plans are quoted after a portfolio review. The discounts apply to the
+            turnover rates on our <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">pricing page</Link>, including condo units in{' '}
+            <Link href="/cleaning/daytona-beach-shores" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Daytona Beach Shores</Link>.
+          </>
+        }
       />
       <ServiceFAQ
         eyebrow="Common questions"

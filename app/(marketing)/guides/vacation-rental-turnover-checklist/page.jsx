@@ -246,6 +246,13 @@ const sections = [
           <Link href="/services/property-management">Property management cleaning</Link> takes 10%
           off at three to five properties, and 15% off plus a dedicated manager at six to fifteen.
         </p>
+        <p>
+          If the checklist turns up more than a turnover can fix, such as dull grout, dusty fan
+          blades, or a dirty oven, book a{' '}
+          <Link href="/services/deep-cleaning">deep clean</Link> first. Storm season adds its own
+          steps; see our{' '}
+          <Link href={guidePath('hurricane-prep-vacation-rental-volusia')}>hurricane prep guide</Link>.
+        </p>
       </>
     ),
   },

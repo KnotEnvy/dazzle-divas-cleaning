@@ -204,6 +204,13 @@ const sections = [
           <Link href={guidePath('vacation-rental-turnover-checklist')}>turnover checklist</Link>{' '}
           gives you the standard to judge against.
         </p>
+        <p>
+          When you are ready to compare, here is what our{' '}
+          <Link href="/services/vacation-rental-turnover">vacation rental turnover</Link> service
+          includes, how our{' '}
+          <Link href="/services/emergency-cleaning">same-day and emergency cleaning</Link> works,
+          and <Link href="/cleaning">the towns we serve</Link>.
+        </p>
       </>
     ),
   },

@@ -37,7 +37,7 @@ const collectionLd = {
   url: `${SITE_URL}${GUIDES_PATH}`,
   inLanguage: 'en-US',
   isPartOf: { '@id': `${SITE_URL}/#website` },
-  publisher: { '@id': `${SITE_URL}/#organization` },
+  publisher: { '@id': `${SITE_URL}/#business` },
   mainEntity: {
     '@type': 'ItemList',
     numberOfItems: GUIDES.length,
@@ -99,6 +99,10 @@ export default function GuidesIndexPage() {
             by the <Link href="/about" className="font-medium text-diva-pink-700 underline decoration-diva-pink-300 underline-offset-2 hover:text-diva-pink-800">Dazzle Divas Cleaning</Link>{' '}
             team from the turnovers we run across Volusia County, and the guides on rules, events,
             and storms link to the official sources we checked, with the date we last reviewed them.
+            If you would rather hand the work off, see our{' '}
+            <Link href="/services/vacation-rental-turnover" className="font-medium text-diva-pink-700 underline decoration-diva-pink-300 underline-offset-2 hover:text-diva-pink-800">vacation rental turnover</Link>{' '}
+            service and the rates on our{' '}
+            <Link href="/pricing" className="font-medium text-diva-pink-700 underline decoration-diva-pink-300 underline-offset-2 hover:text-diva-pink-800">pricing page</Link>.
           </p>
         </div>
 

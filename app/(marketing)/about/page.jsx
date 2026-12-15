@@ -39,7 +39,7 @@ const DESCRIPTION =
 export const metadata = {
   title: 'About Us: Vacation Rental Specialists',
   description: DESCRIPTION,
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'About Dazzle Divas Cleaning',
     description:
@@ -200,7 +200,12 @@ const featuredCities = [
   },
 ];
 
-const otherCities = ['Daytona Beach Shores', 'Ormond-by-the-Sea', 'Port Orange', 'Ponce Inlet'];
+const otherCities = [
+  { name: 'Daytona Beach Shores', href: '/cleaning/daytona-beach-shores' },
+  { name: 'Ormond-by-the-Sea', href: '/cleaning/ormond-by-the-sea' },
+  { name: 'Port Orange', href: '/cleaning/port-orange' },
+  { name: 'Ponce Inlet', href: '/cleaning/ponce-inlet' },
+];
 
 // Verbatim Google reviews (owner-approved), trimmed only with an ellipsis.
 const reviews = [
@@ -246,6 +251,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutLd) }}
       />
       <ServiceHero
+        subject="about"
         eyebrow="About us"
         title="Volusia County vacation rental specialists since 2018"
         subtitle="Dazzle Divas Cleaning LLC is a locally owned, licensed, and insured cleaning company that turns over vacation rentals for Airbnb and VRBO hosts and property managers. We clean 550+ properties a year."
@@ -291,6 +297,7 @@ export default function AboutPage() {
       */}
 
       <ProcessSteps
+        subject="about"
         eyebrow="How we work"
         title="Scheduled from your calendar, closed out with photos"
         subtitle="Every turnover runs the same four steps, whether you own one condo or manage a whole portfolio of rentals."
@@ -307,7 +314,7 @@ export default function AboutPage() {
         id="where-we-work"
         eyebrow="Where we work"
         title="Coastal Volusia County, from Ormond-by-the-Sea to New Smyrna Beach"
-        lead="We clean vacation rentals across Volusia County, including these seven communities. Three have dedicated pages with neighborhood-level detail."
+        lead="We clean vacation rentals across Volusia County, including these seven communities. Each has its own page with local detail."
         featured={featuredCities}
         others={otherCities}
         othersLabel="Also serving"

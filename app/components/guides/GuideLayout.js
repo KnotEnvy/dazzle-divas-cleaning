@@ -138,18 +138,18 @@ export default function GuideLayout({
     description: guide.description,
     image: [`${SITE_URL}${guide.image}`],
     datePublished: guide.published,
-    dateModified: guide.lastReviewed,
+    dateModified: guide.lastModified || guide.lastReviewed,
     inLanguage: 'en-US',
     articleSection: 'Host guides',
     author: {
       '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
+      '@id': `${SITE_URL}/#business`,
       name: 'Dazzle Divas Cleaning',
       url: `${SITE_URL}/about`,
     },
     publisher: {
       '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
+      '@id': `${SITE_URL}/#business`,
       name: 'Dazzle Divas Cleaning LLC',
       logo: {
         '@type': 'ImageObject',

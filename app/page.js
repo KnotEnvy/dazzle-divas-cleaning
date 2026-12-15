@@ -7,6 +7,11 @@ import Home from '#version/Home';
 // without a redeploy, and without a client/server hydration mismatch.
 export const revalidate = 86400;
 
+// Same canonical as the root layout, plus the Markdown version for agents.
+export const metadata = {
+  alternates: { canonical: '/', types: { 'text/markdown': '/index.md' } },
+};
+
 export default function Page() {
   const lastYear = new Date().getFullYear() - 1;
   return <Home lastYear={lastYear} />;

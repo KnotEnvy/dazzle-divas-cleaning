@@ -253,6 +253,13 @@ const sections = [
           Our <Link href="/services/deep-cleaning">deep cleaning service</Link> is priced at twice
           a standard clean, with a $200 minimum.
         </p>
+        <p>
+          See what a{' '}
+          <Link href="/services/vacation-rental-turnover">vacation rental turnover</Link> includes
+          and the published rates on our <Link href="/pricing">pricing page</Link>. High-rise owners
+          in <Link href="/cleaning/daytona-beach-shores">Daytona Beach Shores</Link> should also plan
+          for front-desk keys and elevators on event weekends.
+        </p>
       </>
     ),
   },

@@ -16,6 +16,7 @@ import NeighborhoodGrid from '../../../components/city/NeighborhoodGrid';
 import CrossSell from '../../../components/service/CrossSell';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, townArea, webPageNode, graph } from '../../../lib/seo';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
@@ -25,10 +26,10 @@ const LINK_CLASS =
   'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
 
 export const metadata = {
-  title: 'Vacation Rental Cleaning in Ormond-by-the-Sea',
+  title: 'Airbnb & VRBO Cleaning in Ormond-by-the-Sea',
   description:
     'Turnover cleaning for Ormond-by-the-Sea beach houses and small condos along A1A to the Flagler County line, on the same crew grid as Ormond Beach.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Vacation Rental Cleaning in Ormond-by-the-Sea, FL',
     description:
@@ -39,7 +40,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Service Areas' },
+  { name: 'Service Areas', href: '/cleaning' },
   { name: CITY },
 ];
 
@@ -141,50 +142,37 @@ const faqs = [
   },
 ];
 
-const localBusinessLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${SITE_URL}${PATH}#localbusiness`,
-  name: 'Dazzle Divas Cleaning LLC — Ormond-by-the-Sea',
-  parentOrganization: { '@id': `${SITE_URL}/#business` },
-  image: `${SITE_URL}/images/Divas_logo-pink.jpg`,
-  telephone: '+13863015775',
+// One business entity lives in app/layout.js (/#business). This page
+// describes the service in this town and points at that node; it never declares
+// a second business, address or map pin.
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${SITE_URL}${PATH}#service`,
+  name: `Vacation rental cleaning in ${CITY}`,
+  serviceType: 'Vacation Rental Cleaning',
+  provider: BUSINESS_REF,
+  areaServed: townArea(CITY),
   url: `${SITE_URL}${PATH}`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Ormond-by-the-Sea',
-    addressRegion: 'FL',
-    addressCountry: 'US',
-  },
-  areaServed: {
-    '@type': 'City',
-    name: 'Ormond-by-the-Sea',
-    containedInPlace: { '@type': 'AdministrativeArea', name: 'Volusia County' },
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 29.3491,
-    longitude: -81.0664,
-  },
-  serviceArea: {
-    '@type': 'GeoCircle',
-    geoMidpoint: {
-      '@type': 'GeoCoordinates',
-      latitude: 29.3491,
-      longitude: -81.0664,
-    },
-    geoRadius: '10000',
-  },
-  openingHours: 'Mo-Su 08:00-18:00',
-  priceRange: '$$',
 };
+
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/backtard_divas.jpg',
+    imageAlt: 'Ground-floor patio with outdoor seating at a Volusia County beach rental',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
 
 export default function OrmondByTheSeaPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
         eyebrow="Service Area"
@@ -207,6 +195,21 @@ export default function OrmondByTheSeaPage() {
           </Fragment>,
           'The rental stock looks different from the towers farther south. The area grew as a retirement community from the 1950s on, so owners here tend to have older single-family beach houses and small low-rise condos, and many run one or two rentals themselves rather than through a management company. Guests often stay a week, a month, or a whole winter.',
           'The beach sets the pace. North of Granada the county beach is a traffic-free zone, with no cars on the sand, and guests come for quiet stretches near Al Weeks Sr. North Shore Park, Bicentennial Park, and North Peninsula State Park. Quiet stays still leave sand and salt behind, and a month-long visit wears a house harder than a weekend, so turnovers cover slider glass, patios, appliance interiors, and a full linen change.',
+          <Fragment key="planning-links">
+            {'For October to April long stays, our '}
+            <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              snowbird season guide
+            </Link>
+            {' covers deep cleans between long-stay guests and why Ormond-by-the-Sea follows different rental rules from Ormond Beach. The '}
+            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              Volusia County short-term rental rules
+            </Link>
+            {' guide covers the state license and tourist tax. Turnover prices are on our '}
+            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              pricing page
+            </Link>
+            {'.'}
+          </Fragment>,
         ]}
         highlights={highlights}
       />
