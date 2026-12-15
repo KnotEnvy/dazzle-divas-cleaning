@@ -9,9 +9,15 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:seo": "node scripts/seo-check.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "test": "node --test app/lib/*.test.mjs",
+    "check:prices": "node scripts/check-build-prices.mjs",
+    "smoke:agents": "node scripts/agent-smoke.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "framer-motion": "^11.18.2",

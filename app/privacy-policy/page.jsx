@@ -1,5 +1,5 @@
 // app/privacy-policy/page.jsx
-import Layout from '../components/Layout';
+import PageShell from '../components/shell/PageShell';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 
 export const metadata = {
@@ -30,8 +30,8 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <Layout>
+    <PageShell>
       <PrivacyPolicy />
-    </Layout>
+    </PageShell>
   );
 }

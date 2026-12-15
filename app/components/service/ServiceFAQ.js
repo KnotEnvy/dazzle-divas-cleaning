@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus, Minus } from 'lucide-react';
-import Reveal from '../motion/Reveal';
+import { Plus } from 'lucide-react';
+import Perch from '../butterfly/Perch';
+import SectionIntro from '../inner/SectionIntro';
 
 export default function ServiceFAQ({ eyebrow, title, items }) {
   const [openIndex, setOpenIndex] = useState(0);
@@ -21,61 +22,46 @@ export default function ServiceFAQ({ eyebrow, title, items }) {
   };
 
   return (
-    <section className="py-20 md:py-28 bg-white">
+    <section className="bg-white py-20 md:py-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ldJson) }}
       />
-      <div className="container mx-auto px-6 max-w-4xl">
-        <div className="mb-12">
-          {eyebrow && (
-            <Reveal>
-              <span className="eyebrow">
-                {eyebrow}
-              </span>
-            </Reveal>
-          )}
-          <Reveal delay={0.1}>
-            <h2 className="section-title mt-3 text-slate-900">
-              {title}
-            </h2>
-          </Reveal>
+      <div className="container mx-auto px-6 lg:grid lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <div className="relative lg:sticky lg:top-32">
+            <SectionIntro eyebrow={eyebrow} title={title} className="mb-10 pr-14 lg:pr-0" />
+            <Perch size={1.2} className="right-6 top-4 lg:-bottom-16 lg:left-10 lg:right-auto lg:top-auto" />
+          </div>
         </div>
 
-        <div className="space-y-3">
+        <div className="border-b border-slate-300 lg:col-span-8">
           {items.map((item, i) => {
             const isOpen = openIndex === i;
             return (
-              <div
-                key={item.question}
-                className={`rounded-2xl border transition-colors ${
-                  isOpen
-                    ? 'border-diva-pink-300 bg-diva-pink-50/30'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
-              >
-                <button
-                  type="button"
-                  id={`service-faq-trigger-${i}`}
-                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
-                  onClick={() => setOpenIndex(isOpen ? -1 : i)}
-                  aria-expanded={isOpen}
-                  aria-controls={`service-faq-panel-${i}`}
-                >
-                  <span className="text-base md:text-lg font-semibold text-slate-900">
-                    {item.question}
-                  </span>
-                  <span
-                    className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
-                      isOpen
-                        ? 'bg-diva-pink-500 text-white'
-                        : 'bg-slate-100 text-slate-600'
-                    }`}
-                    aria-hidden
+              <div key={item.question} className="relative border-t border-slate-300">
+                {/* On phones the heading scrolls away, so the mascot hops down the rules. */}
+                <Perch size={0.75} className="right-20 top-0 lg:hidden" />
+                <h3>
+                  <button
+                    type="button"
+                    id={`service-faq-trigger-${i}`}
+                    className="group flex w-full items-start justify-between gap-6 py-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-diva-pink-700"
+                    onClick={() => setOpenIndex(isOpen ? -1 : i)}
+                    aria-expanded={isOpen}
+                    aria-controls={`service-faq-panel-${i}`}
                   >
-                    {isOpen ? <Minus size={16} /> : <Plus size={16} />}
-                  </span>
-                </button>
+                    <span className="font-display text-xl leading-snug text-slate-900 group-hover:text-diva-pink-700 md:text-2xl">
+                      {item.question}
+                    </span>
+                    <Plus
+                      size={24}
+                      strokeWidth={1.5}
+                      aria-hidden
+                      className={`mt-0.5 shrink-0 text-diva-pink-700 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
+                    />
+                  </button>
+                </h3>
                 {/* Answer stays mounted so crawlers and AI assistants can
                     read it without a click. CSS-only open/close. */}
                 <div
@@ -87,9 +73,7 @@ export default function ServiceFAQ({ eyebrow, title, items }) {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-6 pb-5 text-slate-700 leading-relaxed">
-                      {item.answer}
-                    </div>
+                    <p className="max-w-2xl pb-7 pr-10 text-lg leading-relaxed text-slate-700">{item.answer}</p>
                   </div>
                 </div>
               </div>

@@ -1,0 +1,107 @@
+/* The stage is one screen tall. Short windows get a fixed, unpinned stage so the
+   heading never runs into the flags. */
+@media (max-height: 619px) {
+  .scene.scene { height: auto; }
+  .scene.scene > .stage { position: relative; height: 700px; }
+}
+
+.sky, .water, .dune, .clouds, .oats, .palm, .lighthouse, .room {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Skies are brightest along their lower edge, which belongs on the horizon. */
+.sky { inset: 0 0 41%; }
+
+/* The top edge of the ocean picture is the horizon, so the box starts there. */
+.water { top: 52%; bottom: -2%; left: -4%; right: -4%; }
+.dune { bottom: -1px; left: 50%; width: max(100%, 150svh); translate: -50% 0; }
+.clouds { top: 8%; left: 20%; width: 80%; }
+/* At rest only the tips of the near grass stay in view. */
+.oats { bottom: -27svh; transform-origin: 50% 100%; left: 50%; width: max(112%, 170svh); translate: -50% 0; }
+.palm { top: -6%; right: -5%; width: min(34vw, 62svh); }
+
+/* The tower stands behind the dune grass, never in the sea. */
+.lighthouse { right: 12%; bottom: 27%; height: 56%; aspect-ratio: 188 / 700; }
+/* Centred on the lantern room, a tenth of the way down the tower. */
+.lamp {
+  position: absolute;
+  top: 10.5%;
+  left: 50%;
+  width: 560%;
+  aspect-ratio: 3.4;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgb(255 244 214), rgb(255 222 160 / 0.5) 9%, rgb(255 206 128 / 0.16) 36%, transparent 78%);
+}
+
+.mirror { transform: scaleX(-1); }
+
+.dusk .water img, .dusk .dune img, .dusk .oats img, .dusk .lighthouse img { filter: brightness(0.5) saturate(0.8); }
+.gold .wash { background: linear-gradient(180deg, rgb(255 237 213 / 0.55), rgb(253 186 116 / 0.28) 52%, rgb(251 146 60 / 0.08)); }
+.mist .wash { background: linear-gradient(180deg, rgb(241 245 249 / 0.66), rgb(252 250 246 / 0.5) 55%, transparent 80%); }
+.dawn .wash { background: linear-gradient(105deg, rgb(255 255 255 / 0.42), transparent 55%); }
+.wash { position: absolute; inset: 0; pointer-events: none; }
+
+/* Flags: the pole's foot is the origin, so each one springs up out of the sand. */
+.flag {
+  position: absolute;
+  left: var(--x);
+  top: var(--top);
+  bottom: calc(100% - var(--foot));
+  width: 0;
+  transform-origin: 50% 100%;
+}
+.pole {
+  position: absolute;
+  inset: 0 auto 0 -1.5px;
+  width: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #f8f4ec, #b9a98d);
+}
+.pole::after {
+  content: '';
+  position: absolute;
+  left: -16px;
+  bottom: -5px;
+  width: 46px;
+  height: 10px;
+  background: radial-gradient(closest-side, rgb(51 38 20 / 0.5), transparent);
+}
+.cloth {
+  position: absolute;
+  top: 4px;
+  left: 1.5px;
+  display: block;
+  width: max-content;
+  padding: 5px 20px 5px 10px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+}
+.left .cloth {
+  left: auto;
+  right: 1.5px;
+  padding: 5px 10px 5px 20px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 9px 50%);
+}
+.cloth:nth-child(n) { background: var(--cloth); color: var(--ink); }
+
+@media (min-width: 768px) {
+  .cloth { font-size: 15px; line-height: 24px; padding-left: 14px; padding-right: 26px; }
+  .left .cloth { padding-left: 26px; padding-right: 14px; }
+}
+
+@media (max-width: 767px) {
+  .clouds { left: -10%; width: 150%; top: 24%; }
+  /* Below the heading: palm fronds are too dark to read over. */
+  .palm { top: 38%; right: -16%; width: 48vw; }
+  .lighthouse { right: 8%; bottom: 25%; height: 46%; }
+}
+
+/* The room only exists to be walked out of, so the finished layout has no room. */
+.room { inset: 0; }
+@media (prefers-reduced-motion: reduce) { .room { display: none; } }
+@media (scripting: none) { .room { display: none; } }
+:global(html[data-motion='off']) .room { display: none; }

@@ -1,10 +1,11 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useRef } from 'react';
+import { prefersReducedMotion } from './engine';
 
 const OFFSETS = {
-  up: ['0px', '20px'],
-  down: ['0px', '-20px'],
+  up: ['0px', '34px'],
+  down: ['0px', '-34px'],
   left: ['20px', '0px'],
   right: ['-20px', '0px'],
   none: ['0px', '0px'],
@@ -88,7 +89,7 @@ function useRevealRef(ref, staggerConfig = null) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
 
     pendingQueue.set(el, staggerConfig);
     if (!batchRafId) {
@@ -152,7 +153,8 @@ export function StaggerGroup({
   );
 }
 
-export function StaggerItem({ children, direction = 'up', className = '', style }) {
+// Grouped items slide in from the side, one after another, as if dealt.
+export function StaggerItem({ children, direction = 'left', className = '', style }) {
   const ctx = useContext(StaggerContext);
   const ref = useRef(null);
   useRevealRef(ref, ctx);

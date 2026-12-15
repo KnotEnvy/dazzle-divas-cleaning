@@ -16,6 +16,7 @@ import NeighborhoodGrid from '../../../components/city/NeighborhoodGrid';
 import CrossSell from '../../../components/service/CrossSell';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, townArea, webPageNode, graph } from '../../../lib/seo';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
@@ -23,12 +24,12 @@ const PATH = '/cleaning/daytona-beach';
 const CITY = 'Daytona Beach';
 
 export const metadata = {
-  title: 'Vacation Rental Cleaning in Daytona Beach, FL',
+  title: 'Airbnb & VRBO Cleaning in Daytona Beach, FL',
   description:
-    'Vacation rental cleaning across Daytona Beach — beachside condos, Daytona Beach Shores, the South Peninsula. Race-week capacity reserved.',
-  alternates: { canonical: PATH },
+    'Airbnb and vacation rental cleaning across Daytona Beach, from beachside condos to mainland homes. Race-week capacity reserved. Quotes within 24 hours.',
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
-    title: 'Vacation Rental Cleaning in Daytona Beach, FL',
+    title: 'Airbnb & VRBO Cleaning in Daytona Beach, FL',
     description:
       'High-volume vacation rental turnovers across Daytona Beach with race-week capacity reserved.',
     url: `${SITE_URL}${PATH}`,
@@ -37,7 +38,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Service Areas' },
+  { name: 'Service Areas', href: '/cleaning' },
   { name: CITY },
 ];
 
@@ -137,50 +138,40 @@ const faqs = [
   },
 ];
 
-const localBusinessLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Dazzle Divas Cleaning LLC — Daytona Beach',
-  image: `${SITE_URL}/images/Divas_logo-pink.jpg`,
-  telephone: '+13863015775',
+// One business entity lives in app/layout.js (/#business). This page
+// describes the service in this town and points at that node; it never declares
+// a second business, address or map pin.
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${SITE_URL}${PATH}#service`,
+  name: `Vacation rental cleaning in ${CITY}`,
+  serviceType: 'Vacation Rental Cleaning',
+  provider: BUSINESS_REF,
+  areaServed: townArea(CITY),
   url: `${SITE_URL}${PATH}`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Daytona Beach',
-    addressRegion: 'FL',
-    addressCountry: 'US',
-  },
-  areaServed: {
-    '@type': 'City',
-    name: 'Daytona Beach',
-    containedInPlace: { '@type': 'AdministrativeArea', name: 'Volusia County' },
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 29.2108,
-    longitude: -81.0228,
-  },
-  serviceArea: {
-    '@type': 'GeoCircle',
-    geoMidpoint: {
-      '@type': 'GeoCoordinates',
-      latitude: 29.2108,
-      longitude: -81.0228,
-    },
-    geoRadius: '12000',
-  },
-  openingHours: 'Mo-Su 08:00-18:00',
-  priceRange: '$$',
 };
+
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/livingroom_divas.jpg',
+    imageAlt: 'Living area in a Daytona Beach vacation rental',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
 
 export default function DaytonaBeachPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref="/?service=vacationTurnover&city=daytona-beach#contact"
         eyebrow="Service Area"
         title="Vacation rental cleaning in Daytona Beach"
         subtitle="From beachside condos along North Atlantic Avenue to oceanfront homes on the South Peninsula. Race-week capacity reserved, hospitality-grade turnovers, photo-verified."
@@ -189,6 +180,7 @@ export default function DaytonaBeachPage() {
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
+        town="daytona-beach"
         eyebrow="Local context"
         title="Cleaning Daytona Beach's vacation rentals"
         body={[
@@ -196,7 +188,7 @@ export default function DaytonaBeachPage() {
             {"Daytona Beach has the highest turnover volume on Volusia's vacation rental coast — a different rhythm than Ormond or New Smyrna. Short-stay guests, race-event spikes, and a much wider mix of property types: high-rise condos along North Atlantic Avenue, single-family rentals on the South Peninsula, oceanfront homes in "}
             <Link
               href="/cleaning/daytona-beach-shores"
-              className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2"
+              className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2"
             >
               Daytona Beach Shores
             </Link>
@@ -204,10 +196,34 @@ export default function DaytonaBeachPage() {
           </Fragment>,
           'Race weeks (Speedweeks, Bike Week, Biketoberfest) compress 30 days of bookings into 4-day windows. We reserve crew capacity in advance for those weeks for clients on annual schedules, and we plan dispatch routes around known event traffic on International Speedway Boulevard and A1A.',
           "Daytona properties run on tight check-in/out windows — typical 11am checkout / 4pm check-in with back-to-back guests. Our standard scope is built around that constraint: photo-verified turnover, restock, and a 30-point checklist sent to your phone before we leave. We don't ask for extra time when the booking calendar is full.",
+          <Fragment key="planning-links">
+            {'Hosting during Speedweeks or Bike Week? Our '}
+            <Link href="/guides/daytona-race-week-bike-week-rental-prep" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              race week and Bike Week prep guide
+            </Link>
+            {' covers booking cleaners early, minimum stays, and event wear. The '}
+            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              Volusia County short-term rental rules
+            </Link>
+            {' guide covers the state license, tourist tax, and city zoning. Turnover prices by bedroom count are on our '}
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              pricing page
+            </Link>
+            {'. We also clean in '}
+            <Link href="/cleaning/ormond-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              Ormond Beach
+            </Link>
+            {' to the north and '}
+            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              Port Orange
+            </Link>
+            {' to the south.'}
+          </Fragment>,
         ]}
         highlights={highlights}
       />
       <ServiceAreaMap
+        town="daytona-beach"
         title="Where we clean in Daytona Beach"
         subtitle="Coverage from North Atlantic Avenue south through Daytona Beach Shores and the Peninsula."
         cityLabel="Daytona Beach"
@@ -216,18 +232,20 @@ export default function DaytonaBeachPage() {
         riverLabel="Halifax River"
       />
       <NeighborhoodGrid
+        town="daytona-beach"
         eyebrow="Neighborhoods served"
         title="Across Daytona Beach"
         subtitle="If your neighborhood isn't listed, ask — these are our most-served areas, not our coverage limit."
         neighborhoods={neighborhoods}
       />
-      <CrossSell title="Services in Daytona Beach" items={services} />
+      <CrossSell title="Airbnb and vacation rental cleaning services in Daytona Beach" items={services} />
       <ServiceFAQ
         eyebrow="Common questions"
         title="What Daytona hosts ask before booking"
         items={faqs}
       />
       <CTABand
+        quoteHref="/?service=vacationTurnover&city=daytona-beach#contact"
         title="Cleaning your Daytona Beach rental?"
         subtitle="Free quote, no commitment. Race-week capacity confirmed at booking."
       />

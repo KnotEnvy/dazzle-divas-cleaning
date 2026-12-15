@@ -11,7 +11,10 @@
 // - description: meta description, <= 160 chars.
 // - published / lastReviewed: ISO dates. lastReviewed renders as
 //   "Last reviewed <Month Year>" and feeds Article.dateModified. Bump it
-//   whenever a guide is re-checked, especially the regulatory one.
+//   whenever a guide's facts are re-checked, especially the regulatory one.
+// - lastModified: ISO date of the last change to the guide's copy or links.
+//   app/sitemap.js reports it as <lastmod>. Change it only when the page
+//   content changes; never set it to the build date.
 // - readingMinutes: visible text (takeaways + body + FAQ) at ~230 wpm.
 // - image: a real job photo in /public/images, used for Article.image.
 
@@ -36,16 +39,17 @@ export const GUIDE_CATEGORIES = [
 export const GUIDES = [
   {
     slug: 'vacation-rental-turnover-checklist',
-    title: 'Vacation Rental Turnover Cleaning Checklist',
+    title: 'Airbnb & VRBO Turnover Cleaning Checklist',
     headline: 'Vacation rental turnover cleaning checklist, room by room',
     description:
-      'A room-by-room vacation rental turnover checklist for Airbnb and VRBO hosts: what to clean, what to restock, what to photograph, and what hosts forget.',
+      'A room-by-room Airbnb and VRBO turnover checklist: what to clean, what to restock, what to photograph, and what hosts forget. Built for Volusia County rentals.',
     dek: 'The order a hospitality-trained crew works a turnover, the restock list, and the photo checks that catch a miss before your guest does.',
     summary:
       'Room-by-room turnover steps, a par-level restock list, how 30-point photo verification works, and the small misses that cost reviews.',
     category: 'Turnovers and seasons',
     published: '2026-09-26',
     lastReviewed: '2026-09-26',
+    lastModified: '2026-12-15',
     readingMinutes: 6,
     image: '/images/twinBed_divas.jpg',
   },
@@ -61,36 +65,39 @@ export const GUIDES = [
     category: 'Pricing and hiring',
     published: '2026-09-26',
     lastReviewed: '2026-09-26',
+    lastModified: '2026-12-15',
     readingMinutes: 6,
     image: '/images/bed_divas.jpg',
   },
   {
     slug: 'volusia-county-short-term-rental-rules',
-    title: 'Volusia County Short-Term Rental Rules',
+    title: 'Volusia Short-Term Rental Rules & Zoning Maps',
     headline: 'Volusia County short-term rental rules: a city-by-city guide for hosts',
     description:
-      'Volusia County short-term rental rules for hosts: the DBPR license, tourist tax, and zoning in Daytona Beach, Ormond Beach, New Smyrna Beach, and Ponce Inlet.',
+      'Volusia County short-term rental rules by city, with links to the official zoning maps: DBPR license, tourist tax, and zoning in Daytona Beach, Ormond and NSB.',
     dek: 'The state license, the tax accounts, and what each coastal city allows, checked against official sources and linked so you can confirm them yourself.',
     summary:
       'The DBPR license, sales and tourist tax registration, the state grandfather rule, and what each Volusia coastal city allows, with official sources.',
     category: 'Rules and storms',
     published: '2026-09-26',
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-15',
+    lastModified: '2026-12-15',
     readingMinutes: 6,
     image: '/images/stairsOcean_divas.jpg',
   },
   {
     slug: 'daytona-race-week-bike-week-rental-prep',
-    title: 'Race Week & Bike Week Prep for Daytona Rentals',
+    title: 'Daytona Bike Week & Race Week Rental Prep',
     headline: 'Race week and Bike Week prep for Daytona vacation rentals',
     description:
-      'Prep your Daytona rental for Speedweeks, Bike Week, Jeep Beach, and Biketoberfest: when events typically run, booking cleaners early, minimum stays, and wear.',
+      'Prep your Daytona Airbnb for Speedweeks, Bike Week, Jeep Beach and Biketoberfest: when events typically run, booking cleaners early, minimum stays, and wear.',
     dek: 'When the big event weeks usually fall, how to lock in cleaning capacity, and what changes in a turnover when the whole county checks out at once.',
     summary:
       'Typical event windows, why to book cleaners the day you open event dates, minimum stays, heavier turnovers, and protecting the unit from event wear.',
     category: 'Turnovers and seasons',
     published: '2026-09-26',
     lastReviewed: '2026-09-26',
+    lastModified: '2026-12-15',
     readingMinutes: 5,
     image: '/images/livingroom2_divas.jpg',
   },
@@ -106,6 +113,7 @@ export const GUIDES = [
     category: 'Rules and storms',
     published: '2026-09-26',
     lastReviewed: '2026-09-26',
+    lastModified: '2026-12-15',
     readingMinutes: 5,
     image: '/images/backtard_divas.jpg',
   },
@@ -121,21 +129,23 @@ export const GUIDES = [
     category: 'Turnovers and seasons',
     published: '2026-09-26',
     lastReviewed: '2026-09-26',
+    lastModified: '2026-12-15',
     readingMinutes: 5,
     image: '/images/kitchen_divas.jpg',
   },
   {
     slug: 'how-to-hire-vacation-rental-cleaner-volusia',
-    title: 'How to Hire a Vacation Rental Cleaner',
+    title: 'How to Hire an Airbnb Cleaner in Volusia, FL',
     headline: 'How to hire a vacation rental cleaner in Volusia County',
     description:
-      'Questions to ask before you hire a vacation rental cleaner in Volusia County: photo proof, backup crews, insurance, calendar sync, and transparent pricing.',
+      'Questions to ask before you hire an Airbnb or vacation rental cleaner in Volusia County: photo proof, backup crews, insurance, calendar sync, and clear pricing.',
     dek: 'The questions that reveal how a cleaner performs on a bad day, the red flags, and the paperwork to collect before the first turnover.',
     summary:
       'Questions to ask, red flags, photo verification, backup capacity, insurance and workers’ comp, calendar sync, and pricing you can see up front.',
     category: 'Pricing and hiring',
     published: '2026-09-26',
     lastReviewed: '2026-09-26',
+    lastModified: '2026-12-15',
     readingMinutes: 5,
     image: '/images/cleanSink_divas.jpg',
   },
@@ -175,7 +185,7 @@ export function guideMetadata(slug) {
       siteName: 'Dazzle Divas Cleaning LLC',
       locale: 'en_US',
       publishedTime: guide.published,
-      modifiedTime: guide.lastReviewed,
+      modifiedTime: guide.lastModified || guide.lastReviewed,
     },
   };
 }

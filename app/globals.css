@@ -56,15 +56,15 @@
      Layered in components so utility transitions (e.g. hover transition-colors)
      work cleanly once revealed; elements stay visible when JS is off or
      reduced-motion is preferred. */
+  /* Movement only, never opacity: text stays readable to browsing agents,
+     full-page captures and print, even where no scroll has happened yet. */
   .reveal-pending {
-    opacity: 0;
     transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 20px), 0);
   }
 
   .reveal-entering {
-    opacity: 1;
     transform: translate3d(0, 0, 0);
-    transition-property: opacity, transform;
+    transition-property: transform;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     transition-duration: var(--reveal-duration, 550ms);
     transition-delay: var(--reveal-delay, 0ms);
@@ -91,9 +91,77 @@
   will-change: transform, opacity;
 }
 
+/* ---- Mascot ------------------------------------------------------------- */
+.bf {
+  position: relative;
+  display: inline-block;
+  width: var(--bf-size, 4rem);
+  aspect-ratio: 160 / 148;
+  perspective: calc(var(--bf-size, 4rem) * 5);
+}
+.bf-part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bf-wing { transform-origin: 50% 50%; animation: bf-flap-left 340ms ease-in-out infinite alternate; }
+.bf-wing-right { animation-name: bf-flap-right; }
+.bf[data-state='glide'] .bf-wing { animation-duration: 900ms; }
+/* Three slow breaths, then still: under five seconds, so no pause control is needed. */
+.bf[data-state='rest'] .bf-wing { animation-duration: 800ms; animation-iteration-count: 6; }
+.bf[data-state='still'] .bf-wing { animation: none; }
+@keyframes bf-flap-left { from { transform: rotateY(0deg); } to { transform: rotateY(66deg); } }
+@keyframes bf-flap-right { from { transform: rotateY(0deg); } to { transform: rotateY(-66deg); } }
+
+.bf-companion {
+  position: fixed;
+  top: -30px;
+  left: -32px;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms;
+  will-change: transform;
+  filter: drop-shadow(0 6px 10px rgb(15 23 42 / 0.22));
+}
+@media (max-width: 767px) {
+  .bf-companion > .bf { scale: 0.72; }
+}
+
+/* ---- Scroll scenes (components/motion/Scene.js) --------------------------- */
+.scene { position: relative; }
+.scene-stage { position: relative; }
+.scene-pin { height: calc((1 + var(--scene-length)) * 100svh); }
+.scene-pin > .scene-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.scene[data-near] .piece { will-change: transform, opacity; }
+
+/* Without scripting the CSS layout is the finished composition, unpinned. */
+@media (scripting: none) {
+  .scene-pin { height: auto; }
+  .scene-pin > .scene-stage { position: relative; height: auto; min-height: 100svh; }
+  .piece { transform: none !important; opacity: 1 !important; }
+}
+/* The same finished layout when the visitor turned motion off on the site. */
+html[data-motion='off'] .scene-pin { height: auto; }
+html[data-motion='off'] .scene-pin > .scene-stage { position: relative; height: auto; min-height: 100svh; }
+html[data-motion='off'] .piece { transform: none !important; opacity: 1 !important; }
+html[data-motion='off'] .bf-companion { display: none; }
+html[data-motion='off'] :is(*, *::before, *::after) {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 /* Respect the OS "reduce motion" setting everywhere, including CSS
    transitions Framer Motion does not manage. */
 @media (prefers-reduced-motion: reduce) {
+  .scene-pin { height: auto; }
+  .scene-pin > .scene-stage { position: relative; height: auto; min-height: 100svh; }
+  .piece { transform: none !important; opacity: 1 !important; }
+  .bf-companion { display: none; }
   .reveal-pending {
     opacity: 1 !important;
     transform: none !important;

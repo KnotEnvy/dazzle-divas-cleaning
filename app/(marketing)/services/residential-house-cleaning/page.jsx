@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   Repeat,
@@ -17,7 +16,6 @@ import {
   Refrigerator,
   Leaf,
   Camera,
-  ArrowRight,
 } from 'lucide-react';
 import ServiceHero from '../../../components/service/ServiceHero';
 import AtAGlance from '../../../components/service/AtAGlance';
@@ -26,19 +24,23 @@ import IncludedChecklist from '../../../components/service/IncludedChecklist';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CrossSell from '../../../components/service/CrossSell';
 import CTABand from '../../../components/service/CTABand';
-import Reveal, { StaggerGroup, StaggerItem } from '../../../components/motion/Reveal';
+import { BUSINESS_REF, AREA_SERVED, webPageNode, graph } from '../../../lib/seo';
+import { photo } from '../../../components/inner/subjects';
+import PriceFactors from '../_components/PriceFactors';
+import WhoItsFor from '../_components/WhoItsFor';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
 const PATH = '/services/residential-house-cleaning';
+const QUOTE_HREF = '/?service=residential#contact';
 
 export const metadata = {
-  title: 'Residential House Cleaning in Volusia County',
+  title: 'House Cleaning Service in Volusia County, FL',
   description:
-    'Weekly, bi-weekly, monthly, and one-time house cleaning in Volusia County, plus move-in/move-out. Hotel-level detail. Custom quote within 24 hours.',
-  alternates: { canonical: PATH },
+    'Weekly, bi-weekly, monthly and one-time house cleaning in Ormond Beach, Port Orange, New Smyrna Beach and across Volusia County. Quotes within 24 hours.',
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
-    title: 'Residential House Cleaning in Volusia County',
+    title: 'House Cleaning Service in Volusia County, FL',
     description:
       'Recurring and one-time house cleaning for homeowners, second-home owners, and snowbirds, held to a vacation-rental standard.',
     url: `${SITE_URL}${PATH}`,
@@ -47,7 +49,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Services', href: PATH },
+  { name: 'Services', href: '/services' },
   { name: 'Residential House Cleaning' },
 ];
 
@@ -184,13 +186,22 @@ const audiences = [
   },
   {
     title: 'Snowbirds',
-    description:
-      'Open the house in the fall with a thorough clean, keep a monthly routine through the season, and close it out in spring before summer humidity sets in.',
+    description: (
+      <>
+        Open the house in the fall with a thorough clean, keep a monthly routine through the
+        season, and close it out in spring before summer humidity sets in. Our{' '}
+        <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">snowbird season guide</Link> covers the details.
+      </>
+    ),
   },
   {
     title: 'Moving in or out',
-    description:
-      'Empty-home cleans reach inside cabinets, drawers, and closets, timed around your lease end or closing date.',
+    description: (
+      <>
+        Empty-home cleans timed around your lease end or closing date. See{' '}
+        <Link href="/services/move-in-move-out-cleaning" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">move-in and move-out cleaning</Link>.
+      </>
+    ),
   },
 ];
 
@@ -251,27 +262,15 @@ const crossSell = [
   },
 ];
 
-const serviceLd = {
-  '@context': 'https://schema.org',
+const serviceNode = {
   '@type': 'Service',
   '@id': `${SITE_URL}${PATH}#service`,
   name: 'Residential House Cleaning',
   serviceType: 'House Cleaning',
   description:
     'Recurring and one-time residential cleaning for homeowners throughout Volusia County.',
-  provider: {
-    '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/#business`,
-    name: 'Dazzle Divas Cleaning LLC',
-    telephone: '+13863015775',
-    url: SITE_URL,
-  },
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Volusia County' },
-    { '@type': 'City', name: 'Daytona Beach' },
-    { '@type': 'City', name: 'Ormond Beach' },
-    { '@type': 'City', name: 'New Smyrna Beach' },
-  ],
+  provider: BUSINESS_REF,
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Residential Cleaning Options',
@@ -299,165 +298,79 @@ const serviceLd = {
   url: `${SITE_URL}${PATH}`,
 };
 
-function PricingFactors({ factors }) {
-  return (
-    <section className="py-20 md:py-28 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="max-w-3xl mb-14">
-          <Reveal>
-            <span className="eyebrow">
-              How pricing works
-            </span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="section-title mt-3 text-slate-900">
-              A custom quote within 24 hours
-            </h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-5 text-lg text-slate-600 leading-relaxed">
-              House cleaning has no one-size price, so we quote each home on its
-              details and send the number within 24 hours. Six factors move it
-              most.
-            </p>
-          </Reveal>
-        </div>
-
-        <StaggerGroup
-          stagger={0.08}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          {factors.map((factor) => {
-            const Icon = factor.icon;
-            return (
-              <StaggerItem
-                key={factor.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6"
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-11 h-11 rounded-xl bg-diva-gold-50 text-diva-gold-600 flex items-center justify-center">
-                    <Icon size={22} aria-hidden />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900">{factor.title}</h3>
-                </div>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {factor.description}
-                </p>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
-
-        <Reveal delay={0.15}>
-          <div className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 rounded-2xl border border-diva-gold-200 bg-diva-gold-50 p-6 md:p-8">
-            <p className="text-slate-700 leading-relaxed max-w-2xl">
-              <strong className="text-slate-900">Why no price list?</strong>{' '}
-              Vacation-rental turnovers{' '}
-              <Link
-                href="/services/vacation-rental-turnover"
-                className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2"
-              >
-                start at $100
-              </Link>{' '}
-              because their scope is fixed and repeatable. A lived-in home varies
-              far more, so a quote built on your details is more honest than a
-              range.
-            </p>
-            <Link
-              href="/#contact"
-              className="inline-flex flex-shrink-0 items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-diva-pink-700 text-white hover:bg-diva-pink-800 transition-all"
-            >
-              Get a free quote
-              <ArrowRight size={16} aria-hidden />
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function WhoItsFor({ items }) {
-  return (
-    <section className="py-20 md:py-28 bg-diva-sand-100">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <Reveal>
-            <div className="relative aspect-[4/3] lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-slate-200">
-              <Image
-                src="/images/diningRoom_divas.jpg"
-                alt="Dining room with a spotless glass table, woven chairs, and white plantation shutters"
-                fill
-                sizes="(min-width: 1536px) 720px, (min-width: 1280px) 592px, (min-width: 1024px) 464px, (min-width: 768px) 720px, (min-width: 640px) 592px, calc(100vw - 48px)"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
-          <div>
-            <Reveal>
-              <span className="eyebrow">
-                Who it&apos;s for
-              </span>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 className="section-title mt-3 text-slate-900">
-                Residents, second-home owners, and snowbirds
-              </h2>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <p className="mt-5 text-lg text-slate-600 leading-relaxed">
-                Residential service fits anyone who owns a home in Volusia County,
-                and the schedule is shaped around how often you are actually in
-                it.
-              </p>
-            </Reveal>
-            <StaggerGroup stagger={0.08} className="mt-8 space-y-6">
-              {items.map((item) => (
-                <StaggerItem key={item.title}>
-                  <h3 className="text-lg font-bold text-slate-900">{item.title}</h3>
-                  <p className="mt-1 text-slate-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/diningRoom_divas.jpg',
+    imageAlt: 'Streak-free glass dining table with woven coastal chairs staged beneath a beaded chandelier',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
 
 export default function ResidentialHouseCleaningPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref={QUOTE_HREF}
+        subject="residential"
         eyebrow="Hospitality-grade home cleaning"
-        title="Residential house cleaning"
+        title="House cleaning in Volusia County"
         subtitle="Recurring and one-time cleaning for Volusia County homes, finished to the standard we hold for five-star vacation rentals. Weekly, bi-weekly, monthly, or just once."
-        image="/images/master2_divas.jpg"
-        imageAlt="Oceanfront bedroom with a freshly made king bed and a clear view of the beach"
+        image="/images/diningRoom_divas.jpg"
+        imageAlt="Streak-free glass dining table with woven coastal chairs staged beneath a beaded chandelier"
         breadcrumbs={breadcrumbs}
       />
       <AtAGlance items={stats} />
       <ProcessSteps
+        subject="residential"
         eyebrow="From first call to routine"
         title="Four steps to a home that stays clean"
         subtitle="Recurring cleaning works when the first visit sets a baseline and every visit after protects it. Here is how we set that up."
         steps={steps}
       />
       <IncludedChecklist
+        subject="residential"
         eyebrow="Every visit"
         title="What a residential clean covers"
         subtitle="Each visit covers kitchen, bathrooms, bedrooms, and living areas, finished with a hotel housekeeper's eye rather than a quick once-over."
         categories={categories}
       />
-      <PricingFactors factors={pricingFactors} />
-      <WhoItsFor items={audiences} />
+      <PriceFactors
+        quoteHref={QUOTE_HREF}
+        title="A custom quote within 24 hours"
+        lead="House cleaning has no one-size price, so we quote each home on its details and send the number within 24 hours. Six factors move it most."
+        factors={pricingFactors}
+        note={
+          <>
+            <strong className="text-slate-900">Why no price list?</strong> Vacation-rental turnovers{' '}
+            <Link href="/services/vacation-rental-turnover" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">start at $100</Link>{' '}
+            because their scope is fixed and repeatable. A lived-in home varies far more, so a quote
+            built on your details is more honest than a range.
+          </>
+        }
+      />
+      <WhoItsFor
+        tone="sand"
+        title="Residents, second-home owners, and snowbirds"
+        lead={
+          <>
+            Residential service fits anyone who owns a home in Volusia County, and the schedule is
+            shaped around how often you are actually in it. We clean homes in{' '}
+            <Link href="/cleaning/ormond-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Ormond Beach</Link>,{' '}
+            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">Port Orange</Link>,{' '}
+            <Link href="/cleaning/new-smyrna-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">New Smyrna Beach</Link>, and across the county.
+          </>
+        }
+        items={audiences}
+        photo={{ ...photo('turnover-21'), tool: 'clean-squeegee' }}
+      />
       <ServiceFAQ
         eyebrow="Common questions"
         title="What homeowners ask before booking"
@@ -465,6 +378,7 @@ export default function ResidentialHouseCleaningPage() {
       />
       <CrossSell title="Pair it with" items={crossSell} />
       <CTABand
+        quoteHref={QUOTE_HREF}
         title="Come home to a hotel-clean house"
         subtitle="Tell us about your home and how often you want us there. Your custom quote arrives within 24 hours."
       />

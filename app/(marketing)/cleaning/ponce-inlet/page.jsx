@@ -16,21 +16,22 @@ import NeighborhoodGrid from '../../../components/city/NeighborhoodGrid';
 import CrossSell from '../../../components/service/CrossSell';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, townArea, webPageNode, graph } from '../../../lib/seo';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
 const PATH = '/cleaning/ponce-inlet';
 const CITY = 'Ponce Inlet';
 const LINK_CLASS =
-  'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
+  'font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2';
 
 export const metadata = {
-  title: 'Vacation Rental Cleaning in Ponce Inlet, FL',
+  title: 'Airbnb & VRBO Cleaning in Ponce Inlet, FL',
   description:
     'Turnover cleaning for Ponce Inlet oceanfront condos and riverfront homes, from the North Turn to Lighthouse Point. Photo-verified, quotes in 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
-    title: 'Vacation Rental Cleaning in Ponce Inlet, FL',
+    title: 'Airbnb & VRBO Cleaning in Ponce Inlet, FL',
     description:
       "Detail-first turnovers for Ponce Inlet's oceanfront and riverfront vacation rentals.",
     url: `${SITE_URL}${PATH}`,
@@ -39,7 +40,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Service Areas' },
+  { name: 'Service Areas', href: '/cleaning' },
   { name: CITY },
 ];
 
@@ -139,52 +140,40 @@ const faqs = [
   },
 ];
 
-const localBusinessLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${SITE_URL}${PATH}#localbusiness`,
-  name: 'Dazzle Divas Cleaning LLC — Ponce Inlet',
-  parentOrganization: { '@id': `${SITE_URL}/#business` },
-  image: `${SITE_URL}/images/Divas_logo-pink.jpg`,
-  telephone: '+13863015775',
+// One business entity lives in app/layout.js (/#business). This page
+// describes the service in this town and points at that node; it never declares
+// a second business, address or map pin.
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${SITE_URL}${PATH}#service`,
+  name: `Vacation rental cleaning in ${CITY}`,
+  serviceType: 'Vacation Rental Cleaning',
+  provider: BUSINESS_REF,
+  areaServed: townArea(CITY),
   url: `${SITE_URL}${PATH}`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Ponce Inlet',
-    addressRegion: 'FL',
-    addressCountry: 'US',
-  },
-  areaServed: {
-    '@type': 'City',
-    name: 'Ponce Inlet',
-    containedInPlace: { '@type': 'AdministrativeArea', name: 'Volusia County' },
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 29.0964,
-    longitude: -80.937,
-  },
-  serviceArea: {
-    '@type': 'GeoCircle',
-    geoMidpoint: {
-      '@type': 'GeoCoordinates',
-      latitude: 29.0964,
-      longitude: -80.937,
-    },
-    geoRadius: '6000',
-  },
-  openingHours: 'Mo-Su 08:00-18:00',
-  priceRange: '$$',
 };
+
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/master_divas.jpg',
+    imageAlt: 'Bed made with fresh linens and staged towels in a Volusia County vacation rental',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
 
 export default function PonceInletPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref="/?service=vacationTurnover&city=ponce-inlet#contact"
         eyebrow="Service Area"
         title="Vacation rental cleaning in Ponce Inlet"
         subtitle="Oceanfront condos on South Atlantic Avenue and riverfront homes near Inlet Harbor, turned over with the care a small, high-end rental market expects."
@@ -193,6 +182,7 @@ export default function PonceInletPage() {
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
+        town="ponce-inlet"
         eyebrow="Local context"
         title="Turnovers at the southern tip of the peninsula"
         body={[
@@ -209,10 +199,26 @@ export default function PonceInletPage() {
             </Link>
             {' crews are a short drive away through Port Orange, so there is backup when a same-day problem comes up.'}
           </Fragment>,
+          <Fragment key="planning-links">
+            {'Oceanfront and riverfront homes at the inlet take the weather first, so our '}
+            <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              hurricane prep guide
+            </Link>
+            {' is worth reading before June. Turnover prices are on our '}
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              pricing page
+            </Link>
+            {', and we also clean on the mainland in '}
+            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              Port Orange
+            </Link>
+            {'.'}
+          </Fragment>,
         ]}
         highlights={highlights}
       />
       <ServiceAreaMap
+        town="ponce-inlet"
         title="Ponce Inlet coverage"
         subtitle="The whole town is covered, from the Wilbur-by-the-Sea line south to Lighthouse Point Park, ocean side and river side."
         cityLabel="Ponce Inlet"
@@ -221,6 +227,7 @@ export default function PonceInletPage() {
         riverLabel="Halifax River"
       />
       <NeighborhoodGrid
+        town="ponce-inlet"
         eyebrow="Neighborhoods served"
         title="Ponce Inlet streets and landmarks we serve"
         subtitle="Small town, full coverage. If your rental has a Ponce Inlet address, we clean there."
@@ -233,6 +240,7 @@ export default function PonceInletPage() {
         items={faqs}
       />
       <CTABand
+        quoteHref="/?service=vacationTurnover&city=ponce-inlet#contact"
         title="Have a Ponce Inlet rental to turn over?"
         subtitle="Free quote within 24 hours. Send us the unit details and your checklist."
       />

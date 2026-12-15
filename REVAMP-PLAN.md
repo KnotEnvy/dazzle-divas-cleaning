@@ -1,4 +1,10 @@
-# Dazzle Divas — Revamp Plan
+# Dazzle Divas — Revamp Plan (Historical)
+
+> **Historical document (superseded).** Phases 0–4 are complete; this file is kept as the
+> historical phase record, baseline tables, and resolved open-question log. For current
+> architecture, conventions, and active status, read [`AGENTS.md`](AGENTS.md),
+> [`handoff.json`](handoff.json), [`docs/motion.md`](docs/motion.md), and
+> [`docs/agents.md`](docs/agents.md).
 
 **Status reconciled 12 Dec 2026.** Phases 1, 2 engineering, and 3 content are live. PR #3 —
 server-side quote delivery and spam protection, Next.js 16 / React 19, mobile fixes — merged and

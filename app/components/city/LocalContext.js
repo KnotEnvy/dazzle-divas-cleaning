@@ -1,60 +1,101 @@
-import Reveal, { StaggerGroup, StaggerItem } from '../motion/Reveal';
+import Image from 'next/image';
+import { Scene, Piece } from '../motion/Scene';
+import Perch from '../butterfly/Perch';
+import Reveal from '../motion/Reveal';
+import { FLIGHT } from '../inner-local/intensity';
+import { findTown } from '../inner-local/towns';
+import keepNames from '../inner-local/keepNames';
+import { photo } from '../inner-local/photos';
 
-export default function LocalContext({ eyebrow, title, body, highlights }) {
+// Server component: pages pass lucide icons in `highlights`.
+// City pages get two of our own photos beside the text. Other pages (About)
+// have no town, so the text simply runs without them.
+
+function Highlights({ items }) {
   return (
-    <section className="py-20 md:py-28 bg-white">
-      <div className="container mx-auto px-6 max-w-5xl">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-          <div className="lg:col-span-2">
-            {eyebrow && (
-              <Reveal>
-                <span className="eyebrow">
-                  {eyebrow}
-                </span>
-              </Reveal>
-            )}
-            <Reveal delay={0.1}>
-              <h2 className="section-title mt-3 text-slate-900">
-                {title}
-              </h2>
-            </Reveal>
-            <div className="mt-6 space-y-5 text-lg text-slate-700 leading-relaxed">
-              {body.map((para, i) => (
-                <Reveal key={i} delay={0.15 + i * 0.05}>
-                  <p>{para}</p>
-                </Reveal>
-              ))}
-            </div>
+    <ul className="grid gap-x-10 border-t border-slate-300 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map(({ icon: Icon, label, detail }) => (
+        <li key={label} className="flex gap-4 border-b border-slate-200 py-5 lg:block lg:border-b-0 lg:py-7">
+          {Icon && <Icon size={24} strokeWidth={1.6} className="mt-0.5 flex-none text-diva-pink-700" aria-hidden />}
+          <div className="lg:mt-4">
+            <p className="font-semibold text-slate-900">{label}</p>
+            {detail && <p className="mt-1 text-sm leading-relaxed text-slate-600">{detail}</p>}
           </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-          {highlights && highlights.length > 0 && (
-            <StaggerGroup
-              stagger={0.08}
-              className="space-y-3 lg:sticky lg:top-28"
-            >
-              {highlights.map((h) => {
-                const Icon = h.icon;
-                return (
-                  <StaggerItem
-                    key={h.label}
-                    className="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:border-diva-pink-300 hover:bg-white transition-colors"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-diva-pink-100 text-diva-pink-600 flex items-center justify-center flex-shrink-0">
-                      {Icon && <Icon size={20} aria-hidden />}
-                    </div>
-                    <div>
-                      <div className="font-semibold text-slate-900">{h.label}</div>
-                      {h.detail && (
-                        <div className="text-sm text-slate-600 mt-0.5">{h.detail}</div>
-                      )}
-                    </div>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerGroup>
-          )}
+// Two of our own rooms behind a sliding glass door: the second photo glides over
+// the first as you scroll, and stops where the two sit side by side.
+function SlidingDoor({ town }) {
+  const [room, door] = town.rooms.map(photo);
+  return (
+    <div className="relative">
+      <div className="relative h-[92vw] max-h-[78svh] overflow-hidden bg-slate-200 md:h-[46vw]">
+        <Piece
+          keys={[[0.34, { x: 18 }], [0.64, { x: 0, e: 'io' }]]}
+          narrowKeys={[[0.42, { x: 18 }], [0.62, { x: 0, e: 'io' }]]}
+          className="absolute inset-y-0 -left-[18%] w-full"
+        >
+          <Image
+            src={room.src}
+            alt={room.alt}
+            fill
+            quality={65}
+            sizes="(max-width: 767px) 125vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: room.position }}
+          />
+        </Piece>
+        <Piece
+          keys={[[0.34, { x: 36 }], [0.64, { x: 0, e: 'io' }]]}
+          narrowKeys={[[0.42, { x: 38 }], [0.62, { x: 0, e: 'io' }]]}
+          className="absolute inset-y-0 right-0 w-[47%] overflow-hidden border-l-[6px] border-white md:w-[42%] md:border-l-[10px]"
+        >
+          <Piece
+            keys={[[0.34, { x: FLIGHT ? -16 : -8 }], [0.64, { x: 0, e: 'io' }]]}
+            narrowKeys={[[0.42, { x: -10 }], [0.62, { x: 0, e: 'io' }]]}
+            className="absolute -right-[38%] bottom-0 left-0 top-0"
+          >
+            <Image
+              src={door.src}
+              alt={door.alt}
+              fill
+              quality={65}
+              sizes="(max-width: 767px) 125vw, 62vw"
+              className="object-cover"
+              style={{ objectPosition: door.position }}
+            />
+          </Piece>
+        </Piece>
+      </div>
+      <Perch size={1.15} className="-top-5 left-[78%] md:left-[58%]" />
+      <p className="container mx-auto mt-3 px-6 text-sm text-slate-600">Two rooms from our own Volusia County turnovers.</p>
+    </div>
+  );
+}
+
+export default function LocalContext({ eyebrow, title, body, highlights, town: slug }) {
+  const town = findTown(slug, title);
+  return (
+    <Scene mode="view" className="overflow-hidden bg-white pb-12 pt-16 md:pt-24 lg:pb-16 lg:pt-28">
+      <div className="container mx-auto grid gap-x-16 px-6 lg:grid-cols-[5fr_7fr]">
+        <div>
+          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+          <h2 className="section-title mt-3 max-w-lg text-slate-900">{keepNames(title)}</h2>
+        </div>
+        <div className="mt-7 max-w-2xl space-y-5 text-lg leading-relaxed text-slate-700 lg:mt-8">
+          {body.map((para, i) => <p key={i}>{para}</p>)}
         </div>
       </div>
-    </section>
+      {town && <div className="mt-14 lg:mt-20"><SlidingDoor town={town} /></div>}
+      {highlights?.length > 0 && (
+        <Reveal direction="none" className="container mx-auto mt-12 px-6 lg:mt-14">
+          <Highlights items={highlights} />
+        </Reveal>
+      )}
+    </Scene>
   );
 }

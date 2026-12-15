@@ -209,6 +209,12 @@ const sections = [
             <strong>April and May:</strong> departure deep cleans, then summer turnovers.
           </li>
         </ul>
+        <p>
+          Owners who live in the home part of the year can keep a monthly{' '}
+          <Link href="/services/residential-house-cleaning">house cleaning</Link> routine between
+          stays. Turnover rates are on our <Link href="/pricing">pricing page</Link>, and deep cleans
+          are custom-quoted at twice a standard clean, with a $200 minimum.
+        </p>
       </>
     ),
   },

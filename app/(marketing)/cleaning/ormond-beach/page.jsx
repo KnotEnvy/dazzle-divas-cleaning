@@ -16,6 +16,7 @@ import NeighborhoodGrid from '../../../components/city/NeighborhoodGrid';
 import CrossSell from '../../../components/service/CrossSell';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, townArea, webPageNode, graph } from '../../../lib/seo';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
@@ -23,12 +24,12 @@ const PATH = '/cleaning/ormond-beach';
 const CITY = 'Ormond Beach';
 
 export const metadata = {
-  title: 'Vacation Rental Cleaning in Ormond Beach, FL',
+  title: 'Airbnb & VRBO Cleaning in Ormond Beach, FL',
   description:
-    'Vacation rental cleaning in Ormond Beach — oceanfront condos on Ocean Shore Blvd to mainland homes in Halifax Plantation. Same-day available.',
-  alternates: { canonical: PATH },
+    'Airbnb and vacation rental cleaning in Ormond Beach, from Ocean Shore Blvd condos to Halifax Plantation homes. Photo-verified turnovers, quotes in 24 hours.',
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
-    title: 'Vacation Rental Cleaning in Ormond Beach, FL',
+    title: 'Airbnb & VRBO Cleaning in Ormond Beach, FL',
     description:
       'Hospitality-grade vacation rental turnovers across Ormond Beach and Ormond-by-the-Sea.',
     url: `${SITE_URL}${PATH}`,
@@ -37,7 +38,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Service Areas' },
+  { name: 'Service Areas', href: '/cleaning' },
   { name: CITY },
 ];
 
@@ -137,58 +138,49 @@ const faqs = [
   },
 ];
 
-const localBusinessLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Dazzle Divas Cleaning LLC — Ormond Beach',
-  image: `${SITE_URL}/images/Divas_logo-pink.jpg`,
-  telephone: '+13863015775',
+// One business entity lives in app/layout.js (/#business). This page
+// describes the service in this town and points at that node; it never declares
+// a second business, address or map pin.
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${SITE_URL}${PATH}#service`,
+  name: `Vacation rental cleaning in ${CITY}`,
+  serviceType: 'Vacation Rental Cleaning',
+  provider: BUSINESS_REF,
+  areaServed: townArea(CITY),
   url: `${SITE_URL}${PATH}`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Ormond Beach',
-    addressRegion: 'FL',
-    addressCountry: 'US',
-  },
-  areaServed: {
-    '@type': 'City',
-    name: 'Ormond Beach',
-    containedInPlace: { '@type': 'AdministrativeArea', name: 'Volusia County' },
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 29.2858,
-    longitude: -81.0559,
-  },
-  serviceArea: {
-    '@type': 'GeoCircle',
-    geoMidpoint: {
-      '@type': 'GeoCoordinates',
-      latitude: 29.2858,
-      longitude: -81.0559,
-    },
-    geoRadius: '10000',
-  },
-  openingHours: 'Mo-Su 08:00-18:00',
-  priceRange: '$$',
 };
+
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/gallery/turnover-14-living-room.jpg',
+    imageAlt: 'Living room after a Dazzle Divas turnover: folded throws on the seating overlooking an ocean view',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
 
 export default function OrmondBeachPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        quoteHref="/?service=vacationTurnover&city=ormond-beach#contact"
         eyebrow="Service Area"
         title="Vacation rental cleaning in Ormond Beach"
         subtitle="From oceanfront condos along Ocean Shore Boulevard to mainland homes in Halifax Plantation. Hospitality-grade turnovers, photo-verified, same-day available."
-        image="/images/stairsOcean_divas.jpg"
-        imageAlt="Ocean view from a Volusia County coastal vacation rental"
+        image="/images/gallery/turnover-14-living-room.jpg"
+        imageAlt="Living room after a Dazzle Divas turnover: folded throws on the seating overlooking an ocean view"
         breadcrumbs={breadcrumbs}
       />
       <LocalContext
+        town="ormond-beach"
         eyebrow="Local context"
         title="Cleaning Ormond Beach's vacation rentals"
         body={[
@@ -197,17 +189,41 @@ export default function OrmondBeachPage() {
             {'Peak season runs October through April for snowbird inflows and overlaps with race weeks and Bike Week traffic on A1A. Summer brings family vacations and surf-tourism guests across the Granada corridor and '}
             <Link
               href="/cleaning/ormond-by-the-sea"
-              className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2"
+              className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2"
             >
               Ormond-by-the-Sea
             </Link>
             {'. Our dispatch routes Ormond as a single service area: barrier island and mainland properties get the same response times.'}
           </Fragment>,
           "Most of our Ormond clients are owner-managed rentals or small portfolios — and we've built protocols around that: HOA-aware crews, documented property briefs, photo verification per turnover, and snowbird-season deep cleans baked into our standard scope.",
+          <Fragment key="planning-links">
+            {'Not every Ormond client rents. Owners who live here year-round book '}
+            <Link href="/services/residential-house-cleaning" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              house cleaning
+            </Link>
+            {' on a weekly or monthly routine. Hosts should read two guides before the season: '}
+            <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              snowbird season cleaning
+            </Link>
+            {' for the October to April long stays, and the '}
+            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              Volusia County short-term rental rules
+            </Link>
+            {' for licensing and zoning. Turnover prices are on our '}
+            <Link href="/pricing" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              pricing page
+            </Link>
+            {', and we also clean just south in '}
+            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">
+              Daytona Beach
+            </Link>
+            {'.'}
+          </Fragment>,
         ]}
         highlights={highlights}
       />
       <ServiceAreaMap
+        town="ormond-beach"
         title="Where we clean in Ormond Beach"
         subtitle="Coverage across Ormond Beach and Ormond-by-the-Sea, both sides of the Granada Bridge."
         cityLabel="Ormond Beach"
@@ -216,18 +232,20 @@ export default function OrmondBeachPage() {
         riverLabel="Halifax River"
       />
       <NeighborhoodGrid
+        town="ormond-beach"
         eyebrow="Neighborhoods served"
         title="Across Ormond Beach"
         subtitle="If you don't see your neighborhood listed, ask — these are our most-served areas, not our coverage limit."
         neighborhoods={neighborhoods}
       />
-      <CrossSell title="Services in Ormond Beach" items={services} />
+      <CrossSell title="Airbnb and vacation rental cleaning services in Ormond Beach" items={services} />
       <ServiceFAQ
         eyebrow="Common questions"
         title="What Ormond hosts ask before booking"
         items={faqs}
       />
       <CTABand
+        quoteHref="/?service=vacationTurnover&city=ormond-beach#contact"
         title="Cleaning your Ormond Beach rental?"
         subtitle="Free quote, no commitment. Most Ormond quotes returned within 24 hours."
       />

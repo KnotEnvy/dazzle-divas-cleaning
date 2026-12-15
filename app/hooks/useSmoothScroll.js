@@ -1,9 +1,27 @@
 // hooks/useSmoothScroll.js
 
 import { useEffect } from 'react';
+import { prefersReducedMotion } from '../components/motion/engine';
 
 export function scrollBehavior() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  return prefersReducedMotion() ? 'instant' : 'smooth';
+}
+
+// Keyboard focus follows the jump, as it would without preventDefault. Otherwise
+// the next Tab starts from the link and throws the page back to it. At the quote
+// form it lands on the card heading, so the next Tab is the first field.
+function moveFocus(target) {
+  const card = target.querySelector('[data-quote-card] h3[tabindex]');
+  const el = card || target;
+  el.focus({ preventScroll: true });
+  if (document.activeElement === el) return;
+  el.tabIndex = -1;
+  el.style.outline = 'none';
+  el.addEventListener('blur', () => {
+    el.removeAttribute('tabindex');
+    el.style.outline = '';
+  }, { once: true });
+  el.focus({ preventScroll: true });
 }
 
 export function useSmoothScroll() {
@@ -20,6 +38,7 @@ export function useSmoothScroll() {
 
       event.preventDefault();
       target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      moveFocus(target);
     }
 
     document.addEventListener('click', smoothScroll);

@@ -1,0 +1,12 @@
+.dusk { background: #0b1530; }
+.land { position: absolute; inset-inline: 0; bottom: 0; height: max(30rem, 44vw); overflow: hidden; pointer-events: none; }
+.sea { position: absolute; inset-inline: 0; bottom: 0; height: max(17rem, 25vw); filter: brightness(0.46) saturate(0.85); }
+.dune { position: absolute; left: 50%; bottom: -3.5vw; width: 104vw; aspect-ratio: 2560 / 960; translate: -50% 0; }
+.dune img { filter: brightness(0.46) saturate(0.8); }
+.content { padding-bottom: max(24rem, 35vw); }
+@media (max-width: 1023px) {
+  .land { height: max(26rem, 47vw); }
+  .sea { height: 14rem; }
+  .dune { left: 0; bottom: -1rem; width: max(122vw, 52rem); translate: -14% 0; }
+  .content { padding-bottom: max(22rem, 40vw); }
+}

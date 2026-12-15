@@ -1,0 +1,8 @@
+/* Finished layout: six bubbles at rest, each with its figure inside. */
+.field { background: linear-gradient(#f6f0e6, #e3f3f5 30%, #cdeaf0 72%, #e9f5f4); }
+.figure { position: relative; display: grid; place-items: center; width: 100%; max-width: 21rem; aspect-ratio: 1; margin-inline: auto; }
+@media (max-width: 639px) {
+  .figure { max-width: 15.5rem; }
+}
+.number { position: relative; font-size: clamp(3.1rem, 13.5vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+@media (min-width: 640px) { .number { font-size: clamp(4rem, 6.6vw, 6.2rem); } }

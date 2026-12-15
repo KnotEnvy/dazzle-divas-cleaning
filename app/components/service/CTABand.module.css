@@ -1,0 +1,13 @@
+/* The layers were painted at dawn. One still grade puts them under a dusk sky. */
+.night img { filter: brightness(0.42) saturate(0.8) hue-rotate(-12deg); }
+/* The lighthouse lamp, lit. It sits on the glass of the lantern room. */
+.lamp {
+  position: absolute;
+  left: 50%;
+  top: 9.5%;
+  width: 460%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d6 0 2.2%, rgb(255 224 150 / 0.55) 5%, rgb(255 200 120 / 0.16) 20%, transparent 62%);
+}

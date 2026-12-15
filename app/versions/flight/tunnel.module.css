@@ -1,0 +1,52 @@
+/* Finished layout first: the headline over the prints, on the colour of the gallery below. */
+.tunnel { z-index: 0; background: #fcfaf6; }
+.stage { color: #082f49; }
+.flight, .dark, .daylight, .rest { display: none; }
+
+.copy { position: relative; margin: 0 auto; max-width: 46rem; padding: 7.5rem 1.5rem 0; text-align: center; }
+.prints { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; max-width: 72rem; margin: 0 auto; padding: 3.5rem 1.5rem 2rem; }
+.landed { width: min(26vw, 17rem); padding: 0.7rem 0.7rem 2.6rem; background: #fdfcf9; box-shadow: 0 18px 38px -12px rgb(15 23 42 / 0.32), 0 3px 10px -3px rgb(15 23 42 / 0.16); }
+.a { rotate: -5deg; } .b { rotate: 4deg; } .c { rotate: -2deg; } .d { rotate: 6deg; } .e { rotate: -4deg; } .f { rotate: 3deg; }
+
+@media (max-width: 767px) {
+  .copy { padding-top: 6.5rem; }
+  .prints { gap: 0.9rem; }
+  .landed { width: 40vw; padding: 0.5rem 0.5rem 2rem; }
+  .e, .f { display: none; }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Two screens early: the parade's photograph shrinks away in front of this. */
+  :global(html:not([data-motion='off'])) .tunnel { margin-top: -200svh; }
+  :global(html:not([data-motion='off'])) .stage { background: #07131f; color: #fff; }
+  :global(html:not([data-motion='off'])) .flight { display: block; position: absolute; inset: 0; perspective: 900px; }
+  :global(html:not([data-motion='off'])) .frame { position: absolute; left: 50%; top: 50%; width: 36vw; aspect-ratio: 4 / 3; margin: -13.5vw 0 0 -18vw; opacity: 0; backface-visibility: hidden; overflow: hidden; border-radius: 3px; }
+  :global(html:not([data-motion='off'])) .dark { display: block; position: absolute; inset: 0; background: radial-gradient(ellipse 38% 40% at 50% 50%, rgb(7 19 31 / 0.94) 0%, rgb(7 19 31 / 0.88) 52%, rgb(7 19 31 / 0) 100%); }
+  :global(html:not([data-motion='off'])) .daylight { display: block; position: absolute; inset: 0; background: #fcfaf6; box-shadow: 0 0 16vw 5vw rgb(252 250 246 / 0.5); }
+  :global(html:not([data-motion='off'])) .copy { position: absolute; left: 50%; top: 50%; width: min(44vw, 46rem); max-width: none; margin: 0; padding: 0; translate: -50% -50%; }
+  :global(html:not([data-motion='off'])) .prints { position: absolute; inset: 0; display: block; max-width: none; padding: 0; pointer-events: none; }
+  :global(html:not([data-motion='off'])) .landed { position: absolute; width: min(21vw, 36svh); }
+  :global(html:not([data-motion='off'])) .rest { display: block; position: absolute; left: 50%; top: 46%; }
+  :global(html:not([data-motion='off'])) .a { left: 8%; top: 16%; }
+  :global(html:not([data-motion='off'])) .b { left: 25%; top: 46%; }
+  :global(html:not([data-motion='off'])) .c { right: 27%; top: 49%; }
+  :global(html:not([data-motion='off'])) .d { right: 7%; top: 18%; }
+  :global(html:not([data-motion='off'])) .e { left: -4%; top: 58%; }
+  :global(html:not([data-motion='off'])) .f { right: -5%; top: 62%; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  :global(html:not([data-motion='off'])) .wide { display: none; }
+  :global(html:not([data-motion='off'])) .frame { width: 74vw; margin: -27.75vw 0 0 -37vw; }
+  :global(html:not([data-motion='off'])) .dark { background: radial-gradient(ellipse 84% 24% at 50% 51%, rgb(7 19 31 / 0.92) 0%, rgb(7 19 31 / 0.86) 55%, rgb(7 19 31 / 0) 100%); }
+  :global(html:not([data-motion='off'])) .copy { width: 84vw; }
+  :global(html:not([data-motion='off'])) .landed { width: 46vw; }
+  :global(html:not([data-motion='off'])) .a { left: 3%; top: 12%; }
+  :global(html:not([data-motion='off'])) .b { left: auto; right: 2%; top: 23%; }
+  :global(html:not([data-motion='off'])) .c { right: auto; left: 6%; top: 52%; }
+  :global(html:not([data-motion='off'])) .d { right: -3%; top: 62%; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 768px) and (max-aspect-ratio: 1 / 1) {
+  :global(html:not([data-motion='off'])) .frame { width: 54vw; margin: -20.25vw 0 0 -27vw; }
+  :global(html:not([data-motion='off'])) .copy { width: 62vw; }
+  :global(html:not([data-motion='off'])) .landed { width: 30vw; }
+}

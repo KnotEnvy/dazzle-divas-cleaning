@@ -218,6 +218,13 @@ const sections = [
           <Link href={guidePath('snowbird-season-cleaning-volusia')}>snowbird season guide</Link>{' '}
           and our <Link href="/services/deep-cleaning">deep cleaning service</Link>.
         </p>
+        <p>
+          We clean rentals along the whole coast, including{' '}
+          <Link href="/cleaning/new-smyrna-beach">New Smyrna Beach</Link> and{' '}
+          <Link href="/cleaning/ponce-inlet">Ponce Inlet</Link>. Owners with several units can put
+          all of them on one{' '}
+          <Link href="/services/property-management">property management</Link> plan.
+        </p>
       </>
     ),
   },

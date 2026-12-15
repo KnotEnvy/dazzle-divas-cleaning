@@ -1,0 +1,158 @@
+/* Chapters 0 to 2 of Full Flight.
+   Everything outside the motion block is the finished, unpinned layout that
+   reduced motion, the motion switch and no-JavaScript visitors get. The block at
+   the end turns those same elements into layers of a pinned stage. */
+
+/* ---- 0. Dawn --------------------------------------------------------------- */
+.dawn { background: #0f2b47; }
+.world { position: relative; min-height: 100svh; overflow: hidden; background: #0f2b47; color: #fff; }
+
+/* Every scenery layer shares one 16:9-ish box that always covers the stage, so
+   the beach keeps its proportions on a phone and simply crops. */
+.box {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: max(100vw, 165svh);
+  transform: translateX(-50%);
+}
+.far { transform-origin: 50% 52%; }
+
+.headline {
+  font-size: min(8.1vw, 15.2svh);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 30px rgb(6 16 31 / 0.35);
+}
+@media (max-width: 767px) {
+  .headline { font-size: min(11.2vw, 6.6svh); line-height: 1.02; }
+  .box { left: 38%; }
+}
+
+/* A few beats on arrival, then still: under five seconds. */
+.hover { animation: hover 1150ms ease-in-out 4 alternate; }
+@keyframes hover { to { transform: translate3d(0, -14px, 0) rotate(2deg); } }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :global(html:not([data-motion='off'])) .dawn { background: none; z-index: 10; pointer-events: none; }
+  :global(html:not([data-motion='off'])) .world { position: absolute; inset: 0; min-height: 0; pointer-events: auto; }
+}
+
+/* ---- 1. Checkout ----------------------------------------------------------- */
+.checkout { color: #0f2b47; }
+.messStage { background: linear-gradient(#5fcbdf, #a9edf6); position: relative; display: grid; min-height: 100svh; align-content: center; gap: 2.5rem; padding: 6rem 1.5rem; }
+.shoutTime { font-weight: 600; font-size: 1rem; }
+.shoutType { font-size: clamp(3.5rem, 8.6vw, 10rem); line-height: 0.95; letter-spacing: -0.04em; }
+.mess { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; }
+.object { width: clamp(6rem, 11vw, 12rem); }
+.front, .leader { display: none; }
+.due { color: #0f2b47; }
+.due p { color: inherit; }
+.dueType { font-size: clamp(2.75rem, 8vw, 7rem); line-height: 0.95; letter-spacing: -0.03em; }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* Starts underneath the end of dawn, so the iris opens onto it. */
+  :global(html:not([data-motion='off'])) .checkout { margin-top: -185svh; }
+  :global(html:not([data-motion='off'])) .messStage { background: linear-gradient(#0a3f58, #15667f 90px, #5fcbdf 160px, #86e1ef 60%, #a9edf6); display: block; height: 100svh; padding: 0; }
+  :global(html:not([data-motion='off'])) .shout { position: absolute; left: 4vw; top: 50%; transform: translateY(-48%); }
+  :global(html:not([data-motion='off'])) .shoutTime { margin-bottom: 1.2svh; font-size: clamp(1rem, 1.5vw, 1.375rem); }
+  :global(html:not([data-motion='off'])) .shoutType { font-size: min(18.4vw, 28svh); line-height: 0.85; }
+  :global(html:not([data-motion='off'])) .shoutType > span { display: block; }
+  :global(html:not([data-motion='off'])) .mess { position: absolute; inset: 0; display: block; perspective: 1100px; }
+  :global(html:not([data-motion='off'])) .object { position: absolute; left: var(--x); top: var(--y); width: var(--w); translate: -50% -50%; }
+  :global(html:not([data-motion='off'])) .front { display: block; position: absolute; inset: 0; background: #0f2b47; }
+  :global(html:not([data-motion='off'])) .frontEdge { position: absolute; left: calc(100% - 1px); top: 0; width: 34vw; height: 100%; }
+  :global(html:not([data-motion='off'])) .leader { display: block; position: absolute; left: 50%; top: 44%; translate: -50% -50%; z-index: 5; }
+  :global(html:not([data-motion='off'])) .due { position: absolute; left: 4vw; right: 4vw; top: 50%; translate: 0 -50%; z-index: 6; color: #fff; }
+  :global(html:not([data-motion='off'])) .dueType { margin-top: 1.5svh; font-size: min(10.4vw, 22svh); }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-aspect-ratio: 1/1) {
+  :global(html:not([data-motion='off'])) .shout { left: 5vw; }
+  :global(html:not([data-motion='off'])) .shoutType { font-size: min(22.5vw, 15svh); line-height: 0.9; }
+  :global(html:not([data-motion='off'])) .object { left: var(--nx, var(--x)); top: var(--ny, var(--y)); width: var(--nw, var(--w)); }
+  :global(html:not([data-motion='off'])) .frontEdge { width: 44vw; }
+  :global(html:not([data-motion='off'])) .dueType { font-size: 18.5vw; }
+}
+
+/* ---- 2. The crew ------------------------------------------------------------ */
+.crew { background: #0f2b47; color: #fff; }
+.crewStage { background: radial-gradient(ellipse 50% 50% at 50% 50%, #1f5584, #0f2b47); position: relative; display: grid; gap: 3rem; padding: 6rem 1.5rem; text-align: center; }
+.crewType { margin-top: 0.4rem; font-size: clamp(2.75rem, 7vw, 6.5rem); line-height: 0.95; letter-spacing: -0.03em; }
+.ring { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 2.5rem 1.25rem; }
+.tool { display: grid; grid-template-rows: 100%; height: clamp(9rem, 18vw, 14rem); place-items: center; }
+.ringLine { margin-top: 1rem; }
+.ringType { display: block; font-size: clamp(1.3rem, 2.4vw, 2rem); line-height: 1.15; text-wrap: balance; }
+.sink { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; max-width: 56rem; margin-inline: auto; }
+.sinkPhoto { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #8b8780; }
+.sinkPhoto img { object-fit: cover; }
+.sinkLabel { position: absolute; left: 0; bottom: 0; width: 100%; padding: 4rem 1rem 0.75rem; text-align: left; font-size: 2.5rem; line-height: 1; background: linear-gradient(transparent, rgb(7 20 38 / 0.82)); }
+.blade, .bubble { display: none; }
+.sinkNote { font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* Rises over the empty end of checkout, so the two lines are read together. */
+  :global(html:not([data-motion='off'])) .crew { margin-top: -30svh; }
+  :global(html:not([data-motion='off'])) .crewStage { display: block; height: 100svh; padding: 0; }
+  :global(html:not([data-motion='off'])) .crewTitle { position: absolute; inset-inline: 0; top: max(5.75rem, 11svh); z-index: 4; }
+  :global(html:not([data-motion='off'])) .crewType { font-size: min(8vw, 14svh); }
+  :global(html:not([data-motion='off'])) .ring,
+  :global(html:not([data-motion='off'])) .ringItem { display: contents; }
+  :global(html:not([data-motion='off'])) .tool { position: absolute; left: 50%; top: 50%; height: 46svh; width: 40vw; margin: -23svh 0 0 -20vw; }
+  :global(html:not([data-motion='off'])) .ringLine { position: absolute; inset-inline: 1.25rem; bottom: max(6rem, 11svh); z-index: 5; margin: 0; opacity: 0; }
+  :global(html:not([data-motion='off'])) .ringType { font-size: min(5vw, 9svh); line-height: 1.02; letter-spacing: -0.02em; }
+  :global(html:not([data-motion='off'])) .sink { position: absolute; inset: 0; z-index: 2; display: block; max-width: none; overflow: hidden; }
+  :global(html:not([data-motion='off'])) .sinkPhoto { position: absolute; inset: 0; aspect-ratio: auto; }
+  :global(html:not([data-motion='off'])) .dirty { object-position: 50% 62%; }
+  :global(html:not([data-motion='off'])) .clean { object-position: 50% 62%; }
+  :global(html:not([data-motion='off'])) .sinkLabel { padding: 16svh 0 max(5rem, 10svh) 5vw; font-size: min(19vw, 34svh); line-height: 0.8; letter-spacing: -0.04em; }
+  :global(html:not([data-motion='off'])) .sink::after { content: ''; position: absolute; inset: 0 0 auto; height: 8.5rem; background: linear-gradient(rgb(7 20 38 / 0.92) 45%, transparent); }
+  :global(html:not([data-motion='off'])) .bubble { display: block; position: absolute; }
+  /* A window twice the stage wide whose right edge is the wipe line. */
+  :global(html:not([data-motion='off'])) .clip { position: absolute; left: -150%; right: 50%; top: -60%; bottom: -60%; overflow: hidden; transform-origin: 100% 50%; transform: translateX(-100vw); }
+  :global(html:not([data-motion='off'])) .unclip { position: absolute; left: 75%; width: 50%; top: 27.2727%; height: 45.4545%; }
+  /* The rubber runs through this point of the cutout, 22.6 degrees off level. */
+  :global(html:not([data-motion='off'])) .blade { --blade: 112svh; display: block; position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 6; opacity: 0; }
+  :global(html:not([data-motion='off'])) .bladeArt { position: absolute; max-width: none; width: var(--blade); height: auto; left: calc(var(--blade) * -0.491); top: calc(var(--blade) * -0.214); transform-origin: 49.1% 20%; rotate: -67.4deg; }
+  :global(html:not([data-motion='off'])) .sinkNote { position: absolute; right: 5.5rem; bottom: 2.1rem; z-index: 5; opacity: 0; text-align: right; }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-width: 767px) {
+  :global(html:not([data-motion='off'])) .crewType { font-size: min(13vw, 9svh); }
+  :global(html:not([data-motion='off'])) .tool { height: 40svh; width: 80vw; margin: -20svh 0 0 -40vw; }
+  :global(html:not([data-motion='off'])) .ringLine { bottom: calc(8.5rem + env(safe-area-inset-bottom)); }
+  :global(html:not([data-motion='off'])) .ringType { font-size: min(9.4vw, 6svh); text-wrap: balance; }
+  :global(html:not([data-motion='off'])) .sinkLabel { padding: 10rem 0 11rem 5vw; font-size: 27vw; }
+  :global(html:not([data-motion='off'])) .clip { left: -60%; right: -60%; top: -150%; bottom: 50%; transform-origin: 50% 100%; transform: translateY(-100svh); }
+  :global(html:not([data-motion='off'])) .unclip { top: 75%; height: 50%; left: 27.2727%; width: 45.4545%; }
+  :global(html:not([data-motion='off'])) .blade { --blade: 118vw; }
+  :global(html:not([data-motion='off'])) .bladeArt { rotate: 22.6deg; }
+  :global(html:not([data-motion='off'])) .sinkNote { left: 5vw; right: auto; bottom: 8.6rem; text-align: left; font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-aspect-ratio: 1/1) and (min-width: 768px) {
+  :global(html:not([data-motion='off'])) .object { width: calc(var(--nw, var(--w)) * 0.68); }
+  :global(html:not([data-motion='off'])) .frontEdge { width: 32vw; }
+  :global(html:not([data-motion='off'])) .sinkNote { max-width: 13rem; bottom: 1.6rem; }
+}
+
+/* ---- Phones held sideways ----------------------------------------------------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .copy { flex-direction: row; align-items: center; gap: 2rem; padding: 5rem 2.5rem 1rem; }
+  .copy > * { flex: 1; z-index: 10; }
+  .copy :global(#hero-actions) { flex-direction: column; align-items: stretch; gap: 0.5rem; max-width: 20rem; margin-top: 0.5rem; }
+  .headline { font-size: 4.7vw; }
+  .palm { display: none; }
+  .star { left: 50% !important; top: 30% !important; }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-height: 520px) and (orientation: landscape) {
+  :global(html:not([data-motion='off'])) .shout { top: 51%; }
+  :global(html:not([data-motion='off'])) .shoutTime { display: none; }
+  :global(html:not([data-motion='off'])) .shoutType { font-size: 21svh; }
+  :global(html:not([data-motion='off'])) .crewTitle { inset-inline: 2.5rem auto; top: 6rem; width: 22vw; text-align: left; }
+  :global(html:not([data-motion='off'])) .crewType { font-size: 11svh; }
+  :global(html:not([data-motion='off'])) .ringLine { bottom: 1.25rem; left: 22rem; right: 5rem; }
+  :global(html:not([data-motion='off'])) .ringType { font-size: 3.3vw; }
+}
+/* Below md the action bar covers the bottom of the stage. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-width: 767px) and (max-height: 520px) and (orientation: landscape) {
+  :global(html:not([data-motion='off'])) .ringLine { bottom: 5.5rem; left: 62vw; right: 2vw; }
+}

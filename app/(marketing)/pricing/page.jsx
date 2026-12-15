@@ -48,12 +48,12 @@ const PATH = '/pricing';
 // owner-confirmed source.
 
 export const metadata = {
-  title: 'Vacation Rental Cleaning Prices from $100',
+  title: 'Airbnb Turnover Cleaning Prices from $100',
   description:
-    'Published turnover prices for Volusia County: $100–$140 studio/1BR, $140–$200 2BR, $200–$280 3BR+. Deep cleans from $200. Free quotes in 24 hours.',
-  alternates: { canonical: PATH },
+    'Volusia County turnover prices: $100–$140 studio/1BR, $140–$200 2BR, $200–$280 3BR+. Priced per job, never hourly. Deep cleans from $200. Quotes in 24 hours.',
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
-    title: 'Vacation Rental Cleaning Prices from $100',
+    title: 'Airbnb Turnover Cleaning Prices from $100',
     description:
       'Turnover prices by bedroom count, deep cleaning from $200, and volume discounts for 3+ rentals. Priced per job, never hourly. Volusia County, FL.',
     url: `${SITE_URL}${PATH}`,
@@ -382,7 +382,7 @@ const pricingLd = {
 };
 
 const linkClass =
-  'font-semibold text-diva-pink-600 underline decoration-diva-pink-300 underline-offset-4 hover:text-diva-pink-700';
+  'font-semibold text-diva-pink-700 underline decoration-diva-pink-300 underline-offset-4 hover:text-diva-pink-800';
 const darkLinkClass =
   'font-semibold text-diva-pink-300 underline decoration-diva-pink-400/60 underline-offset-4 hover:text-white';
 
@@ -395,9 +395,17 @@ export default function PricingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingLd) }}
       />
       <ServiceHero
+        subject="pricing"
         eyebrow="Transparent pricing"
         title="Vacation rental turnovers in Volusia County start at $100"
-        subtitle="$100–$140 for a studio or 1 bedroom, $140–$200 for 2 bedrooms, and $200–$280 for 3 bedrooms and up. Laundry, restocking, and 30-point photo verification come with every tier."
+        subtitle={
+          <>
+            <span className="whitespace-nowrap">$100–$140</span> for a studio or 1 bedroom,{' '}
+            <span className="whitespace-nowrap">$140–$200</span> for 2, and{' '}
+            <span className="whitespace-nowrap">$200–$280</span> for 3 and up. Laundry, restocking, and{' '}
+            <span className="whitespace-nowrap">30-point</span> photo verification included.
+          </>
+        }
         image="/images/swans_divas.jpg"
         imageAlt="Towel swans and a welcome treat staged on a freshly made bed in a beach rental"
         breadcrumbs={breadcrumbs}
@@ -406,7 +414,7 @@ export default function PricingPage() {
       <TurnoverRateTable
         id="turnover-rates"
         eyebrow="Turnover rates"
-        title="What a vacation rental turnover costs"
+        title="How much does Airbnb cleaning cost in Volusia County?"
         lead="A standard guest-ready turnover costs $100 to $280, set by bedroom count and adjusted for square footage and condition."
         caption="Vacation rental turnover prices in Volusia County, FL, per turnover, in US dollars."
         rows={rateRows}
@@ -420,11 +428,20 @@ export default function PricingPage() {
             <Link href="/services/property-management" className={linkClass}>
               property management
             </Link>{' '}
-            page.
+            page. These rates apply in{' '}
+            <Link href="/cleaning" className={linkClass}>
+              every town we serve
+            </Link>
+            . Setting the cleaning fee guests see? Our{' '}
+            <Link href="/guides/airbnb-cleaning-fee-florida" className={linkClass}>
+              Airbnb cleaning fee guide
+            </Link>{' '}
+            shows how to build it from this cost.
           </>
         }
       />
       <IncludedChecklist
+        subject="pricing"
         eyebrow="Included at every tier"
         title="What every turnover price covers"
         subtitle="Every tier includes the scope below and ends with a 30-point photo checklist sent to your phone before we leave."
@@ -472,6 +489,7 @@ export default function PricingPage() {
         services={customServices}
       />
       <ProcessSteps
+        subject="pricing"
         eyebrow="How quoting works"
         title="Free, itemized quotes within 24 hours"
         subtitle="Quotes are free and carry no obligation."

@@ -1,7 +1,10 @@
 // app/not-found.js
 
+import Image from 'next/image';
 import Link from 'next/link';
-import { Home, Phone, MapPin, Sparkles, HelpCircle } from 'lucide-react';
+import SiteHeader from './components/shell/SiteHeader';
+import LostButterfly from './components/inner-local/LostButterfly';
+import s from './components/inner-local/lost.module.css';
 
 export const metadata = {
   title: 'Page Not Found',
@@ -11,73 +14,80 @@ export const metadata = {
 };
 
 const destinations = [
-  { href: '/', icon: Home, label: 'Home', detail: 'Start over from the top' },
+  { href: '/', label: 'Home', detail: 'Start over from the top' },
   {
     href: '/services/vacation-rental-turnover',
-    icon: Sparkles,
     label: 'Vacation rental turnover',
     detail: '2-4 hour guest-ready turnovers',
   },
-  {
-    href: '/cleaning/daytona-beach',
-    icon: MapPin,
-    label: 'Service areas',
-    detail: 'Daytona, Ormond, New Smyrna',
-  },
-  { href: '/faq', icon: HelpCircle, label: 'FAQ', detail: 'Booking, pricing, and scope' },
+  { href: '/cleaning/daytona-beach', label: 'Service areas', detail: 'Daytona, Ormond, New Smyrna' },
+  { href: '/faq', label: 'FAQ', detail: 'Booking, pricing, and scope' },
 ];
 
+// Next.js sends this page's markup inside every other page's payload, so it stays
+// small: the header and these links are enough to get home, without the footer.
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-diva-sand-100">
-      <div className="container mx-auto px-6 py-20 md:py-28 max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-wider text-diva-pink-600">
-          Error 404
-        </p>
-        <h1 className="display-title mt-6">
-          We couldn&apos;t find that page
-        </h1>
-        <p className="mt-5 text-lg text-slate-600 max-w-xl">
-          The link may be out of date, or the page may have moved. Here are the
-          places most people are looking for.
-        </p>
+    <>
+      <SiteHeader />
+      <main className="bg-white pt-20">
+        <section className="relative min-h-[max(38rem,calc(100svh-5rem))] overflow-hidden bg-slate-200">
+          <div aria-hidden="true" className="absolute inset-0">
+            <div className={s.sky}>
+              <Image src="/images/story/scene/dawn-sky.webp" alt="" fill sizes="100vw" loading="eager" fetchPriority="low" className="object-cover object-bottom" />
+            </div>
+            <div className={s.water}>
+              <Image src="/images/story/scene/ocean.webp" alt="" fill sizes="(max-width: 767px) 250vw, 100vw" loading="eager" fetchPriority="low" className="object-cover object-bottom" />
+            </div>
+            <div className={s.wash} />
+            <div className={s.dune}>
+              <Image
+                src="/images/story/scene/dune.webp"
+                alt=""
+                width={2560}
+                height={960}
+                sizes="(max-width: 767px) 330vw, 100vw"
+                loading="eager" fetchPriority="low"
+                className="h-auto w-full"
+              />
+            </div>
+            <p className={`font-display ${s.numerals}`}><span>4</span><span>4</span></p>
+          </div>
+          <LostButterfly>
+            <p className="eyebrow text-diva-pink-900">Error 404</p>
+            <h1 className="display-title mt-3 max-w-3xl text-slate-950">We couldn&apos;t find that page</h1>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-900">
+              The link may be out of date, or the page may have moved. Here are the places most people are looking for.
+            </p>
+          </LostButterfly>
+        </section>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {destinations.map(({ href, icon: Icon, label, detail }) => (
-            <Link
-              key={href}
-              href={href}
-              className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-diva-pink-300 hover:shadow-lg"
+        <div className="container mx-auto px-6 py-14 md:py-20">
+          <ul className="grid border-t border-slate-300 md:grid-cols-2 md:gap-x-16">
+            {destinations.map(({ href, label, detail }) => (
+              <li key={href} className="border-b border-slate-300">
+                <Link href={href} className="group flex items-center justify-between gap-6 py-5">
+                  <span>
+                    <span className="block font-display text-2xl text-slate-900 group-hover:text-diva-pink-700">{label}</span>
+                    <span className="mt-1 block text-slate-600">{detail}</span>
+                  </span>
+                  <span aria-hidden="true" className="text-2xl text-diva-pink-700 transition-transform group-hover:translate-x-1.5">&rarr;</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/#contact" className="quote-link">Get a free quote</Link>
+            <a
+              href="tel:+13863015775"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-400 px-6 py-3 font-semibold text-slate-900 hover:border-slate-900"
             >
-              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-pink-600 text-white">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block font-bold text-slate-900 group-hover:text-diva-pink-700">
-                  {label}
-                </span>
-                <span className="block text-sm text-slate-600">{detail}</span>
-              </span>
-            </Link>
-          ))}
+              Call (386) 301-5775
+            </a>
+          </div>
         </div>
-
-        <div className="mt-10 flex flex-col sm:flex-row gap-3">
-          <a
-            href="tel:+13863015775"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-pink-700 px-6 font-bold text-white transition-shadow hover:shadow-lg"
-          >
-            <Phone className="h-5 w-5" aria-hidden="true" />
-            Call (386) 301-5775
-          </a>
-          <Link
-            href="/#contact"
-            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-slate-300 px-6 font-bold text-slate-700 transition-colors hover:border-slate-400 hover:bg-white"
-          >
-            Get a free quote
-          </Link>
-        </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
