@@ -5,7 +5,7 @@ import { REVIEW_GUARANTEE } from './guarantee';
 import SecondaryService from './SecondaryService';
 import CompareServices from './CompareServices';
 
-const services = [
+export const services = [
   {
     title: "Vacation rental turnover",
     description: "2–4 hour guest-ready guarantee with hospitality standards",
