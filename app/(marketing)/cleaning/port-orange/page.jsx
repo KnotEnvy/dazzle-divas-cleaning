@@ -28,7 +28,7 @@ export const metadata = {
   title: 'Vacation Rental Cleaning in Port Orange, FL',
   description:
     'Turnover and home cleaning in Port Orange, from Spruce Creek and Cypress Head to the Halifax riverfront, by crews that also work the beachside.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Vacation Rental Cleaning in Port Orange, FL',
     description:

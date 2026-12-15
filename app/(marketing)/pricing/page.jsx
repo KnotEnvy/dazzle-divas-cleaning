@@ -51,7 +51,7 @@ export const metadata = {
   title: 'Vacation Rental Cleaning Prices from $100',
   description:
     'Published turnover prices for Volusia County: $100–$140 studio/1BR, $140–$200 2BR, $200–$280 3BR+. Deep cleans from $200. Free quotes in 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Vacation Rental Cleaning Prices from $100',
     description:

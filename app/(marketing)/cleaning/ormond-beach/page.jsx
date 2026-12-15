@@ -26,7 +26,7 @@ export const metadata = {
   title: 'Vacation Rental Cleaning in Ormond Beach, FL',
   description:
     'Vacation rental cleaning in Ormond Beach — oceanfront condos on Ocean Shore Blvd to mainland homes in Halifax Plantation. Same-day available.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Vacation Rental Cleaning in Ormond Beach, FL',
     description:

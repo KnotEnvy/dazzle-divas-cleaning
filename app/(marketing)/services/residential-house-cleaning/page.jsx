@@ -36,7 +36,7 @@ export const metadata = {
   title: 'Residential House Cleaning in Volusia County',
   description:
     'Weekly, bi-weekly, monthly, and one-time house cleaning in Volusia County, plus move-in/move-out. Hotel-level detail. Custom quote within 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Residential House Cleaning in Volusia County',
     description:

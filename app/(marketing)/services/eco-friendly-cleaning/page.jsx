@@ -36,7 +36,7 @@ export const metadata = {
   title: 'Eco-Friendly, Non-Toxic Cleaning Service',
   description:
     'Non-toxic, fragrance-conscious cleaning on request for vacation rentals and homes in Volusia County. Chosen with kids and pets in mind. Quote in 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Eco-Friendly, Non-Toxic Cleaning Service',
     description:

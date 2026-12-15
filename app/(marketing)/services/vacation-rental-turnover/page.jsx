@@ -31,7 +31,7 @@ export const metadata = {
   title: 'Vacation Rental Turnover Cleaning',
   description:
     'Guest-ready vacation rental turnovers in Volusia County. 2-4 hour turnaround, 30-point photo verification, hospitality-trained crews.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Vacation Rental Turnover Cleaning',
     description:

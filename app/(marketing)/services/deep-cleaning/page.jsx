@@ -37,7 +37,7 @@ export const metadata = {
   title: 'Deep Cleaning for Homes & Vacation Rentals',
   description:
     'Top-to-bottom deep cleaning in Volusia County: baseboards, ceiling fans, grout, cabinet and appliance interiors. From $200, quoted within 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Deep Cleaning for Homes & Vacation Rentals',
     description:

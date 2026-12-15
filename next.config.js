@@ -29,8 +29,47 @@ const nextConfig = {
     qualities: [60, 65, 70, 75],
     minimumCacheTTL: 60 * 60 * 24 * 365, // 1 year
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        // Markdown versions of pages (app/md, built from the facts module).
+        { source: "/index.md", destination: "/md" },
+        { source: "/:slug.md", destination: "/md/:slug" },
+        { source: "/:section/:slug.md", destination: "/md/:section/:slug" },
+        // Agent discovery files, served by route handlers.
+        { source: "/.well-known/ai-catalog.json", destination: "/api/agent/ai-catalog" },
+        // Old draft path still checked by some scanners; same card, no old fields.
+        { source: "/.well-known/mcp/server-card.json", destination: "/mcp/server-card" },
+      ],
+    };
+  },
   async headers() {
+    const { MARKDOWN_PATHS, markdownUrl } = await import("./app/lib/markdown-negotiation.mjs");
+    const { SITE_URL } = await import("./app/lib/business-facts-core.mjs");
+    // The Chrome WebMCP origin trial token, when one is registered.
+    const originTrial = process.env.WEBMCP_OT_TOKEN
+      ? [{ source: "/:path*", headers: [{ key: "Origin-Trial", value: process.env.WEBMCP_OT_TOKEN }] }]
+      : [];
+    const home = '</llms.txt>; rel="describedby"; type="text/plain", ' +
+      '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", ';
     return [
+      ...originTrial,
+      // Pages with a Markdown version: advertise it, and vary on Accept,
+      // because proxy.js serves Markdown at the same URL when asked for it.
+      // The Link header also reaches negotiated Markdown responses, so it
+      // carries the canonical HTML URL too.
+      ...MARKDOWN_PATHS.map((path) => ({
+        source: path,
+        headers: [
+          { key: "Vary", value: "Accept" },
+          {
+            key: "Link",
+            value:
+              `<${SITE_URL}${path === "/" ? "/" : path}>; rel="canonical", ${path === "/" ? home : ""}` +
+              `<${markdownUrl(path)}>; rel="alternate"; type="text/markdown"`,
+          },
+        ],
+      })),
       {
         source: "/images/:path*",
         headers: [

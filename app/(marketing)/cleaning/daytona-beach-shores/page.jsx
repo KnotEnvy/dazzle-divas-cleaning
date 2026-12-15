@@ -28,7 +28,7 @@ export const metadata = {
   title: 'Daytona Beach Shores Vacation Rental Cleaning',
   description:
     'Condo tower turnovers in Daytona Beach Shores, with front-desk keys, elevators, and loading zones planned ahead, from Frank Rendon Park to Sunglow Pier.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Daytona Beach Shores Vacation Rental Cleaning',
     description:

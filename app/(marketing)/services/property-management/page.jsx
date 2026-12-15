@@ -31,7 +31,7 @@ export const metadata = {
   title: 'Property Management Cleaning Service',
   description:
     'Multi-property cleaning for Volusia County hosts. Volume pricing, dedicated manager, calendar sync, and monthly reporting for 3 to 50+ rentals.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Property Management Cleaning Service',
     description:

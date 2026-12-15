@@ -28,7 +28,7 @@ export const metadata = {
   title: 'Vacation Rental Cleaning in Ormond-by-the-Sea',
   description:
     'Turnover cleaning for Ormond-by-the-Sea beach houses and small condos along A1A to the Flagler County line, on the same crew grid as Ormond Beach.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Vacation Rental Cleaning in Ormond-by-the-Sea, FL',
     description:

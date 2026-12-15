@@ -26,7 +26,7 @@ export const metadata = {
   title: 'Vacation Rental Cleaning in Daytona Beach, FL',
   description:
     'Vacation rental cleaning across Daytona Beach — beachside condos, Daytona Beach Shores, the South Peninsula. Race-week capacity reserved.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Vacation Rental Cleaning in Daytona Beach, FL',
     description:
