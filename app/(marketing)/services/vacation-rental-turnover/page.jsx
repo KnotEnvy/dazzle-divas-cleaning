@@ -302,6 +302,7 @@ export default function VacationRentalTurnoverPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        subject="turnover"
         eyebrow="Vacation Rental Specialists"
         title="Airbnb & vacation rental turnover cleaning"
         subtitle="Guest-ready in 2–4 hours. Photo-verified. Hospitality-trained crews who think like hotel housekeepers, not house cleaners."
@@ -311,6 +312,7 @@ export default function VacationRentalTurnoverPage() {
       />
       <AtAGlance items={stats} />
       <ProcessSteps
+        subject="turnover"
         eyebrow="How it works"
         title="A turnover, end to end"
         subtitle={
@@ -329,6 +331,7 @@ export default function VacationRentalTurnoverPage() {
         steps={steps}
       />
       <IncludedChecklist
+        subject="turnover"
         eyebrow="Standard inclusions"
         title="What every Airbnb and VRBO turnover covers"
         subtitle={

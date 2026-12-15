@@ -395,6 +395,7 @@ export default function PricingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingLd) }}
       />
       <ServiceHero
+        subject="pricing"
         eyebrow="Transparent pricing"
         title="Vacation rental turnovers in Volusia County start at $100"
         subtitle="$100–$140 for a studio or 1 bedroom, $140–$200 for 2 bedrooms, and $200–$280 for 3 bedrooms and up. Laundry, restocking, and 30-point photo verification come with every tier."
@@ -433,6 +434,7 @@ export default function PricingPage() {
         }
       />
       <IncludedChecklist
+        subject="pricing"
         eyebrow="Included at every tier"
         title="What every turnover price covers"
         subtitle="Every tier includes the scope below and ends with a 30-point photo checklist sent to your phone before we leave."
@@ -480,6 +482,7 @@ export default function PricingPage() {
         services={customServices}
       />
       <ProcessSteps
+        subject="pricing"
         eyebrow="How quoting works"
         title="Free, itemized quotes within 24 hours"
         subtitle="Quotes are free and carry no obligation."

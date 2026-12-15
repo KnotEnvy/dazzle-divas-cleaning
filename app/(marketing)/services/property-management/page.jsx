@@ -289,6 +289,7 @@ export default function PropertyManagementPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        subject="property"
         eyebrow="For Multi-Property Hosts"
         title="Property management cleaning"
         subtitle="Single point of contact. Volume pricing. Reserved peak-season capacity. Built for hosts and managers running 3 to 50+ vacation rentals across Volusia County."
@@ -298,6 +299,7 @@ export default function PropertyManagementPage() {
       />
       <AtAGlance items={stats} />
       <ProcessSteps
+        subject="property"
         eyebrow="How it works"
         title="Onboarded in a week, hands-off after"
         subtitle={
@@ -313,6 +315,7 @@ export default function PropertyManagementPage() {
         steps={steps}
       />
       <IncludedChecklist
+        subject="property"
         eyebrow="What we manage"
         title="Beyond the broom and the mop"
         subtitle="A property management plan covers the coordination, scheduling, and reporting work that eats hours of your week — not just the cleaning itself."

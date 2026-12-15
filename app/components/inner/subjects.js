@@ -75,6 +75,11 @@ export const SUBJECTS = {
     room: 'turnover-17',
     tool: 'clean-plant',
   },
+  move: {
+    print: photo('turnover-13'),
+    lead: { name: 'clean-keys', width: 'clamp(9rem, 20vw, 19rem)', rotate: -8 },
+    accent: { name: 'bubble-2', width: 'clamp(3.5rem, 8vw, 7.5rem)' },
+  },
   pricing: {
     photo: legacy('swans', 'Towel swans and a welcome treat staged on a freshly made bed in a beach rental', '50% 60%', true),
     print: photo('turnover-07'),
@@ -141,6 +146,7 @@ const HERO_RULES = [
   [/resident/i, 'residential'],
   [/deep/i, 'deep'],
   [/eco|green/i, 'eco'],
+  [/move/i, 'move'],
   [/turnover/i, 'turnover'],
   [/pric/i, 'pricing'],
   [/about/i, 'about'],
@@ -190,6 +196,7 @@ const LINKS = {
   '/services/residential-house-cleaning': photo('glass-dining-room', { objectPosition: '50% 60%' }),
   '/services/deep-cleaning': photo('turnover-06'),
   '/services/eco-friendly-cleaning': photo('turnover-20'),
+  '/services/move-in-move-out-cleaning': photo('turnover-32'),
   '/cleaning/ormond-beach': photo('oceanfront-stairs'),
   '/cleaning/daytona-beach': photo('turnover-03'),
   '/cleaning/new-smyrna-beach': photo('turnover-19'),

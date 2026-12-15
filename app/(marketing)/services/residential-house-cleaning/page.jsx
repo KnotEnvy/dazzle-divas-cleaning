@@ -435,8 +435,8 @@ const pageLd = graph(
     path: PATH,
     name: metadata.title,
     description: metadata.description,
-    image: '/images/master2_divas.jpg',
-    imageAlt: 'Oceanfront bedroom with a freshly made king bed and a clear view of the beach',
+    image: '/images/diningRoom_divas.jpg',
+    imageAlt: 'Streak-free glass dining table with woven coastal chairs staged beneath a beaded chandelier',
     about: { '@id': serviceNode['@id'] },
   }),
 );
@@ -449,21 +449,24 @@ export default function ResidentialHouseCleaningPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        subject="residential"
         eyebrow="Hospitality-grade home cleaning"
         title="House cleaning in Volusia County"
         subtitle="Recurring and one-time cleaning for Volusia County homes, finished to the standard we hold for five-star vacation rentals. Weekly, bi-weekly, monthly, or just once."
-        image="/images/master2_divas.jpg"
-        imageAlt="Oceanfront bedroom with a freshly made king bed and a clear view of the beach"
+        image="/images/diningRoom_divas.jpg"
+        imageAlt="Streak-free glass dining table with woven coastal chairs staged beneath a beaded chandelier"
         breadcrumbs={breadcrumbs}
       />
       <AtAGlance items={stats} />
       <ProcessSteps
+        subject="residential"
         eyebrow="From first call to routine"
         title="Four steps to a home that stays clean"
         subtitle="Recurring cleaning works when the first visit sets a baseline and every visit after protects it. Here is how we set that up."
         steps={steps}
       />
       <IncludedChecklist
+        subject="residential"
         eyebrow="Every visit"
         title="What a residential clean covers"
         subtitle="Each visit covers kitchen, bathrooms, bedrooms, and living areas, finished with a hotel housekeeper's eye rather than a quick once-over."

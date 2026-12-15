@@ -430,8 +430,8 @@ const pageLd = graph(
     path: PATH,
     name: metadata.title,
     description: metadata.description,
-    image: '/images/twinBed_divas.jpg',
-    imageAlt: 'Bright bedroom with two made twin beds in seashell quilts and a ceiling fan',
+    image: '/images/gallery/turnover-20-living-room.jpg',
+    imageAlt: 'Living room after a Dazzle Divas turnover: freshly vacuumed rug facing wide-open windows',
     about: { '@id': serviceNode['@id'] },
   }),
 );
@@ -444,21 +444,24 @@ export default function EcoFriendlyCleaningPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        subject="eco"
         eyebrow="Green cleaning on request"
         title="Eco-friendly cleaning"
         subtitle="Non-toxic, fragrance-conscious products on any service we offer, from a same-day turnover to a deep clean. Chosen with guests, kids, and pets in mind."
-        image="/images/twinBed_divas.jpg"
-        imageAlt="Bright bedroom with two made twin beds in seashell quilts and a ceiling fan"
+        image="/images/gallery/turnover-20-living-room.jpg"
+        imageAlt="Living room after a Dazzle Divas turnover: freshly vacuumed rug facing wide-open windows"
         breadcrumbs={breadcrumbs}
       />
       <AtAGlance items={stats} />
       <ProcessSteps
+        subject="eco"
         eyebrow="Booking it"
         title="Going green takes one sentence"
         subtitle="Ask for eco-friendly products when you request a quote, and we switch kits for that visit or for every visit after."
         steps={steps}
       />
       <IncludedChecklist
+        subject="eco"
         eyebrow="Available on every service"
         title="Book any service the green way"
         subtitle="Eco-friendly products are an option on everything we do, not a separate, stripped-down clean."

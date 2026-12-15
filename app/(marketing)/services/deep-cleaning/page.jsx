@@ -532,8 +532,8 @@ const pageLd = graph(
     path: PATH,
     name: metadata.title,
     description: metadata.description,
-    image: '/images/kitchen_divas.jpg',
-    imageAlt: 'Bright kitchen with a white range, dishwasher, and wiped-down cabinets in a Volusia County rental',
+    image: '/images/gallery/turnover-06-kitchen.jpg',
+    imageAlt: 'Kitchen after a Dazzle Divas turnover: cleared counters, navy cabinetry, and polished stainless appliances',
     about: { '@id': serviceNode['@id'] },
   }),
 );
@@ -546,23 +546,26 @@ export default function DeepCleaningPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        subject="deep"
         eyebrow="Top-to-bottom detail"
         title="Deep cleaning service"
         subtitle="The clean that reaches what turnovers and weekly visits skip: ceiling fans, baseboards, grout, and the inside of every cabinet and appliance."
-        image="/images/kitchen_divas.jpg"
-        imageAlt="Bright kitchen with a white range, dishwasher, and wiped-down cabinets in a Volusia County rental"
+        image="/images/gallery/turnover-06-kitchen.jpg"
+        imageAlt="Kitchen after a Dazzle Divas turnover: cleared counters, navy cabinetry, and polished stainless appliances"
         breadcrumbs={breadcrumbs}
       />
       <AtAGlance items={stats} />
       <TurnoverComparison rows={comparison} />
       <WhenToBook items={triggers} />
       <ProcessSteps
+        subject="deep"
         eyebrow="Our method"
         title="Top to bottom, inside to out"
         subtitle="Deep cleaning follows gravity: we start at the ceiling so dust falls onto surfaces not yet cleaned, and finish at the floor."
         steps={steps}
       />
       <IncludedChecklist
+        subject="deep"
         eyebrow="The deep-clean checklist"
         title="The detail work a regular clean skips"
         subtitle="On top of a standard clean, every deep clean adds the work below, room by room."

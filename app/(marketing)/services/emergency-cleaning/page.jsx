@@ -264,8 +264,8 @@ const pageLd = graph(
     path: PATH,
     name: metadata.title,
     description: metadata.description,
-    image: '/images/livingroom_divas.jpg',
-    imageAlt: 'Clean, staged living room ready for vacation rental guests',
+    image: '/images/gallery/turnover-14-living-room.jpg',
+    imageAlt: 'Living room after a Dazzle Divas turnover: folded throws on the seating overlooking an ocean view',
     about: { '@id': serviceNode['@id'] },
   }),
 );
@@ -278,21 +278,24 @@ export default function EmergencyCleaningPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
+        subject="emergency"
         eyebrow="24/7 Response"
         title="Emergency & same-day cleaning"
         subtitle="Last-minute booking? Cleaner fell through? Hurricane just rolled through? We answer the phone — including weekends, holidays, and 2 a.m."
-        image="/images/livingroom_divas.jpg"
-        imageAlt="Clean, staged living room ready for vacation rental guests"
+        image="/images/gallery/turnover-14-living-room.jpg"
+        imageAlt="Living room after a Dazzle Divas turnover: folded throws on the seating overlooking an ocean view"
         breadcrumbs={breadcrumbs}
       />
       <AtAGlance items={stats} />
       <ProcessSteps
+        subject="emergency"
         eyebrow="How dispatch works"
         title="Phone to photo verification, fast"
         subtitle="Emergency response is a coordination problem, not a cleaning problem. We've built our dispatch flow around tight booking windows and unpredictable weeks."
         steps={steps}
       />
       <IncludedChecklist
+        subject="emergency"
         eyebrow="Common scenarios"
         title="What we handle, hour-of"
         subtitle={
