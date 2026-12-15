@@ -1,98 +1,56 @@
 // app/sitemap.js
-// Declares known routes with priorities and change frequencies
-// so search engines crawl the homepage most often.
+//
+// Every URL carries a constant lastModified date: the day its content last
+// changed. Google uses <lastmod> only when it is consistently accurate, so
+// never use new Date() or the build date here. Change a route's date only in
+// the commit that changes that page's copy, links, title or description.
+// Guides keep their date in app/components/guides/guides.js (lastModified).
+//
+// Google ignores priority and changeFrequency, so they are not emitted.
+// /review and /reviews are redirect route handlers, not pages, and stay out.
 
-import { GUIDES, GUIDES_PATH } from "./components/guides/guides";
+import { GUIDES, GUIDES_PATH } from './components/guides/guides';
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.dazzledivascleaning.com";
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
 
-const SERVICE_PATHS = [
-  "/services/vacation-rental-turnover",
-  "/services/emergency-cleaning",
-  "/services/property-management",
-  "/services/residential-house-cleaning",
-  "/services/deep-cleaning",
-  "/services/eco-friendly-cleaning",
+// [path, ISO date of the last content change]
+const ROUTES = [
+  ['', '2026-12-15'],
+  ['/services', '2026-12-15'],
+  ['/services/vacation-rental-turnover', '2026-12-15'],
+  ['/services/emergency-cleaning', '2026-12-15'],
+  ['/services/property-management', '2026-12-15'],
+  ['/services/residential-house-cleaning', '2026-12-15'],
+  ['/services/deep-cleaning', '2026-12-15'],
+  ['/services/eco-friendly-cleaning', '2026-12-15'],
+  ['/services/move-in-move-out-cleaning', '2026-12-15'],
+  ['/cleaning', '2026-12-15'],
+  ['/cleaning/ormond-beach', '2026-12-15'],
+  ['/cleaning/daytona-beach', '2026-12-15'],
+  ['/cleaning/new-smyrna-beach', '2026-12-15'],
+  ['/cleaning/port-orange', '2026-12-15'],
+  ['/cleaning/ponce-inlet', '2026-12-15'],
+  ['/cleaning/daytona-beach-shores', '2026-12-15'],
+  ['/cleaning/ormond-by-the-sea', '2026-12-15'],
+  ['/pricing', '2026-12-15'],
+  ['/about', '2026-12-12'],
+  ['/faq', '2026-12-15'],
+  [GUIDES_PATH, '2026-12-15'],
+  ['/privacy-policy', '2026-12-15'],
+  ['/terms-of-service', '2026-12-15'],
 ];
 
-const CITY_PATHS = [
-  "/cleaning/ormond-beach",
-  "/cleaning/daytona-beach",
-  "/cleaning/new-smyrna-beach",
-  "/cleaning/port-orange",
-  "/cleaning/ponce-inlet",
-  "/cleaning/daytona-beach-shores",
-  "/cleaning/ormond-by-the-sea",
-];
-
-// Standalone marketing pages. /review and /reviews are redirect route
-// handlers, not pages, so they are deliberately absent.
-const RESOURCE_PATHS = [
-  { path: "/pricing", priority: 0.8 },
-  { path: "/about", priority: 0.6 },
-];
-
-export default async function sitemap() {
-  const now = new Date();
-
+export default function sitemap() {
   return [
-    {
-      // No trailing slash — matches the canonical emitted by app/layout.js
-      url: SITE_URL,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    ...SERVICE_PATHS.map((path) => ({
+    ...ROUTES.map(([path, date]) => ({
+      // No trailing slash on the home URL: it matches the root canonical.
       url: `${SITE_URL}${path}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
+      lastModified: date,
     })),
-    ...CITY_PATHS.map((path) => ({
-      url: `${SITE_URL}${path}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    })),
-    ...RESOURCE_PATHS.map(({ path, priority }) => ({
-      url: `${SITE_URL}${path}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority,
-    })),
-    {
-      url: `${SITE_URL}/faq`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}${GUIDES_PATH}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    // Guides register themselves in app/components/guides/guides.js; the
-    // registry's lastReviewed date is the honest lastModified.
     ...GUIDES.map((guide) => ({
       url: `${SITE_URL}${GUIDES_PATH}/${guide.slug}`,
-      lastModified: new Date(guide.lastReviewed),
-      changeFrequency: "monthly",
-      priority: 0.6,
+      lastModified: guide.lastModified || guide.lastReviewed,
     })),
-    {
-      url: `${SITE_URL}/privacy-policy`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/terms-of-service`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
   ];
 }
