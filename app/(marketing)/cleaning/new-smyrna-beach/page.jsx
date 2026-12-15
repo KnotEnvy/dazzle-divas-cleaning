@@ -27,7 +27,7 @@ export const metadata = {
   title: 'Airbnb & VRBO Cleaning in New Smyrna Beach, FL',
   description:
     'Airbnb and vacation rental cleaning in New Smyrna Beach: Flagler Avenue condos, canal-front homes, Coronado Island, Bethune Beach. Photo-verified turnovers.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Vacation Rental Cleaning in New Smyrna Beach, FL',
     description:

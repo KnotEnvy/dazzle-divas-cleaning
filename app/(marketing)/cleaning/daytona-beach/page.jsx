@@ -27,7 +27,7 @@ export const metadata = {
   title: 'Airbnb & VRBO Cleaning in Daytona Beach, FL',
   description:
     'Airbnb and vacation rental cleaning across Daytona Beach, from beachside condos to mainland homes. Race-week capacity reserved. Quotes within 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Airbnb & VRBO Cleaning in Daytona Beach, FL',
     description:

@@ -29,7 +29,7 @@ export const metadata = {
   title: 'Airbnb & VRBO Cleaning in Ponce Inlet, FL',
   description:
     'Turnover cleaning for Ponce Inlet oceanfront condos and riverfront homes, from the North Turn to Lighthouse Point. Photo-verified, quotes in 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Airbnb & VRBO Cleaning in Ponce Inlet, FL',
     description:

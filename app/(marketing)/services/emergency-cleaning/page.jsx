@@ -33,7 +33,7 @@ export const metadata = {
   title: 'Same-Day & Emergency Cleaning, Volusia County',
   description:
     'Same-day and emergency turnovers for Volusia County rentals. 2-hour response goal, no same-day surcharge, any emergency fee quoted before dispatch.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Emergency & Same-Day Cleaning',
     description:

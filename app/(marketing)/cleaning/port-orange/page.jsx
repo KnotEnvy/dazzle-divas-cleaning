@@ -29,7 +29,7 @@ export const metadata = {
   title: 'Airbnb & VRBO Cleaning in Port Orange, FL',
   description:
     'Airbnb turnovers and house cleaning in Port Orange, from Spruce Creek and Cypress Head to the Halifax riverfront. Photo-verified. Quotes within 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Airbnb & VRBO Cleaning in Port Orange, FL',
     description:

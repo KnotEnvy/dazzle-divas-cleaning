@@ -39,7 +39,7 @@ const DESCRIPTION =
 export const metadata = {
   title: 'About Us: Vacation Rental Specialists',
   description: DESCRIPTION,
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'About Dazzle Divas Cleaning',
     description:

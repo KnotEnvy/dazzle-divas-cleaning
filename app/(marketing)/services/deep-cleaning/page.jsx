@@ -38,7 +38,7 @@ export const metadata = {
   title: 'Deep Cleaning Service in Volusia County, FL',
   description:
     'Deep cleaning in Daytona Beach and across Volusia County: baseboards, fans, grout, inside cabinets and appliances. Twice a standard clean, $200 minimum.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Deep Cleaning Service in Volusia County, FL',
     description:

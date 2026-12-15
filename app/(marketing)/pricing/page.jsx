@@ -51,7 +51,7 @@ export const metadata = {
   title: 'Airbnb Turnover Cleaning Prices from $100',
   description:
     'Volusia County turnover prices: $100–$140 studio/1BR, $140–$200 2BR, $200–$280 3BR+. Priced per job, never hourly. Deep cleans from $200. Quotes in 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Airbnb Turnover Cleaning Prices from $100',
     description:

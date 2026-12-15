@@ -27,7 +27,7 @@ export const metadata = {
   title: 'Airbnb & VRBO Cleaning in Ormond Beach, FL',
   description:
     'Airbnb and vacation rental cleaning in Ormond Beach, from Ocean Shore Blvd condos to Halifax Plantation homes. Photo-verified turnovers, quotes in 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Airbnb & VRBO Cleaning in Ormond Beach, FL',
     description:

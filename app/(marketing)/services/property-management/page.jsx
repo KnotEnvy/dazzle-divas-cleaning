@@ -33,7 +33,7 @@ export const metadata = {
   title: 'Property Management Cleaning in Volusia County',
   description:
     'Turnover cleaning for property managers with 3 to 50+ rentals in Volusia County: volume pricing up to 15% off, calendar sync, monthly reporting.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Property Management Cleaning in Volusia County',
     description:

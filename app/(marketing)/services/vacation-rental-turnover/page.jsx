@@ -33,7 +33,7 @@ export const metadata = {
   title: 'Airbnb Turnover Cleaning in Volusia County, FL',
   description:
     'Airbnb and VRBO turnover cleaning in Volusia County: 2–4 hour turnaround, 30-point photo verification, linens and restock. From $100. Quotes within 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Airbnb Turnover Cleaning in Volusia County, FL',
     description:

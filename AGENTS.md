@@ -17,7 +17,7 @@ Purpose: Give LLM agents enough context to safely modify and extend this Next.js
 - Home route: `app/page.js` → `app/components/Main.js` → composes server sections and interactive components inside `Layout`.
 - Layout (server): `app/components/Layout.js` wraps pages with `SmoothScroll` (client leaf) and server-rendered `Footer`. Slim by design — no header (each top-level page owns its own header).
 - Marketing pages route group: `app/(marketing)/layout.jsx` wraps Phase 1 pages in server-rendered `PageShell` (`SiteHeader` + `Footer` + `StickyQuotePill`). Home does NOT use this group — it keeps its own header in `home/HomeHeader.js`.
-- Global App metadata: `app/layout.js` (App Router metadata API). LocalBusiness + WebSite + Organization JSON-LD as plain `<script>` tags (never `next/script`), with `aggregateRating` and the live Google reviews, `hasMap` and the Google Maps URL in `sameAs`. Static weight-400 `Fraunces` (normal + italic) and `Inter` with `DisplayType` deferring display serif downloads until after first paint.
+- Global App metadata: `app/layout.js` (App Router metadata API). One linked JSON-LD graph (LocalBusiness `/#business` + WebSite) as a plain `<script>` tag (never `next/script`), built by `app/lib/structured-data.mjs` from `app/lib/business-facts.mjs`, with no `aggregateRating` or `review` markup (Google forbids ratings copied from another site; the visible reviews stay), plus `hasMap` and the Google Maps URL in `sameAs`. `/#business` is the one organisation node: there is no separate `/#organization`. Also mounts `agent/WebMcpTools.js`. Static weight-400 `Fraunces` (normal + italic) and `Inter` with `DisplayType` deferring display serif downloads until after first paint.
 - Dynamic OG cards: `app/opengraph-image.js` (1200×630) and `app/twitter-image.js` are file-based image conventions that auto-apply to all routes — do NOT set `openGraph.images` in per-page metadata or you'll override them.
 
 ## Key Components (active)
@@ -42,11 +42,11 @@ Routes:
 - `/cleaning/ormond-beach`, `/cleaning/daytona-beach`, `/cleaning/new-smyrna-beach`, `/cleaning/port-orange`, `/cleaning/ponce-inlet`, `/cleaning/daytona-beach-shores`, `/cleaning/ormond-by-the-sea` — city landing pages (LocalBusiness schema with `areaServed`/`geo`/`serviceArea`; the four added Sep 2026 also carry `@id: …#localbusiness` and `parentOrganization`)
 - `/pricing` — the only page that publishes prices; `priceSpecification` schema for the turnover tiers. Components in `app/components/pricing/`.
 - `/about` — AboutPage schema; a JSX comment reserves the "Meet the team" section until the owner supplies names and photos. Components in `app/components/about/`.
-- `/guides` + `/guides/<slug>` — seven host guides. **Single source of truth is `app/components/guides/guides.js`** (`GUIDES` array: slug, title, description, lastReviewed, readingMinutes…). `app/sitemap.js` imports it, so a new guide only needs a registry entry, a `page.jsx`, and an `llms.txt` line. Shared layout in `app/components/guides/GuideLayout.js` (server component: Article + BreadcrumbList schema, "Last reviewed" line).
+- `/guides` + `/guides/<slug>` — seven host guides. **Single source of truth is `app/components/guides/guides.js`** (`GUIDES` array: slug, title, description, lastReviewed, readingMinutes…). `app/sitemap.js` imports it, so a new guide only needs a registry entry and a `page.jsx` (`/llms.txt` is generated and reads the registry too). Shared layout in `app/components/guides/GuideLayout.js` (server component: Article + BreadcrumbList schema, "Last reviewed" line).
 - `/faq` — categorized FAQ w/ FAQPage schema
 - `/privacy-policy`, `/terms-of-service` — policy/terms pages
 - `/review` and `/reviews` — **route handlers, not pages**: `force-static` 302 redirects to the Google write-a-review link and the Maps profile. Link to them with a plain `<a>`, not `next/link` (prefetch would follow the cross-origin redirect and log a CORS error). Keep them out of the sitemap and `llms.txt`.
-- `app/robots.js`, `app/sitemap.js` present for SEO; sitemap enumerates all routes above.
+- `app/robots.txt/route.js` (generated, see Agent readiness), `app/sitemap.js` present for SEO; sitemap enumerates all routes above.
 
 ## RSC server/client boundary rules (Phase 1 lesson)
 - Page files in `app/(marketing)/**/page.jsx` are SERVER components so `export const metadata` works and JSON-LD `<script>` tags can be inlined without hydration cost.
@@ -78,7 +78,7 @@ Routes:
 - Security hygiene: client-side sanitization plus server-side validation, a honeypot field, and an IP rate limit in `app/api/quote/route.js` (see "Lead capture" below).
 
 ## SEO & Metadata
-- Root metadata in `app/layout.js` (title/description, LocalBusiness JSON-LD with `aggregateRating` + 3 Review objects, preconnect/dns-prefetch hints).
+- Root metadata in `app/layout.js` (title/description, LocalBusiness JSON-LD without rating or review markup, from `app/lib/business-facts.mjs`, preconnect/dns-prefetch hints).
 - **JSON-LD must be a plain `<script>` in a server component — never `next/script`.** `<Script strategy="beforeInteractive">` queues the tag through `self.__next_s` and injects it client-side, so the schema is absent from the served HTML. Google executes JS and usually still sees it; AI/LLM crawlers read raw HTML and saw nothing. Fixed Aug 2026.
 - **Per-page titles must NOT include the brand.** `app/layout.js` sets `template: "%s | Dazzle Divas Cleaning"`. Adding the brand in a page's own `metadata.title` produces a doubled suffix. Budget: title ≤ 70 chars, description ≤ 160 chars, both measured after the template is applied.
 - Per-route metadata via `export const metadata` in each `page.jsx` (title, description, canonical, OG title/description/url — DO NOT set `openGraph.images`; the dynamic generators handle that).
@@ -86,9 +86,9 @@ Routes:
   - Service pages: `Service` (with `provider`, `areaServed`, `hasOfferCatalog`) + `FAQPage` (via `ServiceFAQ` component) + `BreadcrumbList` (via `Breadcrumbs` component)
   - City pages: `LocalBusiness` (with `areaServed`, `geo` coordinates, `serviceArea` GeoCircle) + `BreadcrumbList`
   - `/faq`: `FAQPage` (via `FAQAccordion`) + `BreadcrumbList`
-- `app/robots.js` explicitly allows AI/LLM crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended, etc.) and points to sitemap.
+- `app/robots.txt/route.js` allows every crawler in one group (so rules and `Content-Signal` apply to each named AI bot) and points to the sitemap. The crawler list lives in `business-facts.mjs`.
 - `app/sitemap.js` enumerates all routes (home, 3 services, 3 cities, FAQ, privacy, terms) with priority/changeFrequency. Set `NEXT_PUBLIC_SITE_URL` for accurate URLs.
-- `public/llms.txt` is the AI-agent discoverability file. It cross-links to all service and city detail pages — keep URLs in sync when routes are added or removed.
+- `/llms.txt` and `/llms-full.txt` are generated route handlers (`app/lib/agent-markdown.mjs`). Do not recreate `public/llms.txt`: it would shadow the route.
 
 ## Deployment
 - Vercel auto-build on push to GitHub.
@@ -148,7 +148,8 @@ Routes:
 - FAQ page: `app/(marketing)/faq/page.jsx`
 - Layout shell: `app/layout.js`, `app/components/Layout.js`, `app/components/Footer.js`
 - Policies: `app/privacy-policy/page.jsx` → `app/components/PrivacyPolicy.js` | `app/terms-of-service/page.jsx` → `app/components/TermsOfService.js`
-- SEO/discoverability: `app/robots.js`, `app/sitemap.js`, `app/opengraph-image.js`, `app/twitter-image.js`, `public/llms.txt`
+- SEO/discoverability: `app/robots.txt/route.js`, `app/sitemap.js`, `app/opengraph-image.js`, `app/twitter-image.js`, `app/llms.txt/route.js`
+- Agent readiness: `app/lib/business-facts.mjs` (facts), `app/lib/agent-markdown.mjs`, `app/lib/agent-tools.mjs`, `proxy.js`, `app/md/`, `app/mcp/`; see `docs/agents.md`
 
 ## Navigation & Discovery (post-Phase-1)
 - Home page is the only ungated entry point — visitors arrive here and must be funneled to detail pages through:
@@ -157,7 +158,7 @@ Routes:
   - Services links to each detail page and has one shared comparison trigger.
   - Footer: service-area chips link to `/cleaning/*` (for cities with pages); Quick Links includes Service Areas + FAQ; "Our Services" rows link to detail pages
 - Phase 1 pages use `SiteHeader.js` with dropdowns linking among themselves and back to home (`/#contact`, `/#services`, etc.).
-- When adding a new service or city page: update sitemap, llms.txt Key Pages list, the relevant home-page array (`home/ServicesSection.js` or `home/AreasSection.js`), the dropdown lists in `SiteHeader.js` (`services`, `cities`, `resources`), and the Footer arrays (`navigationLinks`, `serviceAreas`, and the "Our Services" rows). A new guide only needs a `GUIDES` registry entry plus an `llms.txt` line — the sitemap reads the registry.
+- When adding a new service or city page: add it to `services` or `areas` in `app/lib/business-facts.mjs` (that updates llms.txt, Markdown, JSON-LD and the agent tools), then update sitemap, the relevant home-page array (`home/ServicesSection.js` or `home/AreasSection.js`), the dropdown lists in `SiteHeader.js` (`services`, `cities`, `resources`), and the Footer arrays (`navigationLinks`, `serviceAreas`, and the "Our Services" rows). A new guide only needs a `GUIDES` registry entry — the sitemap and llms.txt read the registry.
 - Home has seven city guides. Turnover leads the host services, followed by emergency and management. A separate band holds residential, deep and eco-friendly cleaning.
 
 ## Authoritative Copy Decisions
@@ -172,6 +173,14 @@ Routes:
 - **Pricing and billing policy (owner-confirmed 28 Sep 2026).** Turnovers $100–140 / $140–200 / $200–280 by bedroom count. Deep cleaning is 2× the standard clean for the home, $200 minimum. PM volume discount up to 15% (10% / 15% / custom). **No same-day surcharge**, but emergency requests may carry an emergency fee based on time of day and current workload, always quoted before dispatch — never write "no rush fees" and never state a fixed emergency fee. Priced per job, **never hourly**. **No cancellation fee** (48 hours' notice requested). Zelle is the preferred payment; also cash, check, Venmo, and credit cards with a 3% **convenience** fee. **PayPal is not accepted.** The full rule lives in `handoff.json` → invariants.
 
 
+## Agent readiness (added 15 Dec 2026)
+- **One facts module:** `app/lib/business-facts.mjs` feeds JSON-LD, robots.txt, llms.txt, llms-full.txt, the Markdown pages, the WebMCP tools, the MCP server and the `/faq` questions. `business-facts-core.mjs` holds the small part client code needs. Add nothing that is not owner-confirmed; `handoff.json` invariants win over page copy.
+- **Drift tests:** `npm test` (all `app/lib/*.test.mjs`). After a build, `npm run check:prices` fails on any dollar amount outside the pricing policy.
+- **Markdown:** `/index.md`, `/<path>.md`, and `Accept: text/markdown` on the same pages (`proxy.js`, which only runs when the Accept header mentions text/markdown). HTML stays static.
+- **No agent can send a quote.** The MCP tool `prepare_quote_request` returns a prefilled link; the WebMCP form tool fills the form and stops. A person presses the button. Never add a remote submit path, OpenAPI for `/api/quote`, or `toolautosubmit`.
+- Agents are never offered the `commercial` or `joinTeam` form options.
+- Details, endpoints and owner actions: `docs/agents.md`. Smoke test: `npm run smoke:agents -- http://localhost:4500` (Playwright resolved optionally).
+
 ## Measurement (added Aug 2026)
 - `app/components/Analytics.js` mounts Vercel Analytics + Speed Insights (zero config on Vercel) and GA4.
 - GA4 loads **only** when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set, so local and preview stay clean.
@@ -182,7 +191,7 @@ Routes:
 ## Lead capture (updated 31 Oct 2026)
 - `ContactForm.js` posts only to `/api/quote`; all notification dispatch is server-side in `app/lib/quote-handler.mjs`. Never reintroduce client EmailJS sending: it bypassed honeypot/rate-limit decisions.
 - A configured `LEAD_WEBHOOK_URL` is the sole destination; otherwise use the EmailJS REST API. Success means HTTP acceptance by that destination, not inbox delivery or durable storage. Logs are not a lead store. Failed/uncertain delivery keeps visitor input and provides a phone fallback.
-- Protections: hidden `company` honeypot, bounded JSON/body validation, narrow structural spam checks, per-instance IP limit (10 attempts/hour), 10-minute per-instance duplicate suppression, optional server-verified Cloudflare Turnstile. Do not block prose substrings such as `script` (which rejects “description”).
+- Protections: hidden `company` honeypot (no `name` attribute, so agents and FormData do not see it; read through a ref and still sent as `company`), bounded JSON/body validation, narrow structural spam checks, per-instance IP limit (10 attempts/hour), 10-minute per-instance duplicate suppression, optional server-verified Cloudflare Turnstile. Do not block prose substrings such as `script` (which rejects “description”).
 - Turnstile requires explicit enablement, keys, and allowed hostnames; verification fails closed when enabled. Use the compact widget so narrow forms do not overflow.
 - Rate limits/deduplication are process-local, not distributed. Production edge rate limiting and a durable CRM/queue remain deployment concerns.
 - Configure and validate services using `docs/contact-delivery.md`; test with `node --test app/lib/quote-handler.test.mjs`. No real inquiries during automated tests.
@@ -193,7 +202,7 @@ has zero `Disallow` rules. Kept here as history: if AI crawlers ever stop appear
 `https://www.dazzledivascleaning.com/robots.txt` for a re-enabled Cloudflare managed block first.
 
 ### What it was
-`app/robots.js` explicitly allows AI crawlers, but Cloudflare's **Managed robots.txt** feature prepends its own block to the live file that does the opposite:
+`app/robots.js` (now `app/robots.txt/route.js`) explicitly allows AI crawlers, but Cloudflare's **Managed robots.txt** feature prepends its own block to the live file that does the opposite:
 
 ```
 Content-Signal: search=yes,ai-train=no,use=reference

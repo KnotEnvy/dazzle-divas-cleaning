@@ -37,7 +37,7 @@ export const metadata = {
   title: 'House Cleaning Service in Volusia County, FL',
   description:
     'Weekly, bi-weekly, monthly and one-time house cleaning in Ormond Beach, Port Orange, New Smyrna Beach and across Volusia County. Quotes within 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'House Cleaning Service in Volusia County, FL',
     description:

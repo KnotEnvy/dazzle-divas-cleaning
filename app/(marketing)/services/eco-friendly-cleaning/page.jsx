@@ -37,7 +37,7 @@ export const metadata = {
   title: 'Eco-Friendly Cleaning in Volusia County, FL',
   description:
     'Non-toxic, fragrance-conscious products on request for vacation rentals and homes in Volusia County. Same checklist and photo verification. Quote in 24 hours.',
-  alternates: { canonical: PATH },
+  alternates: { canonical: PATH, types: { 'text/markdown': `${PATH}.md` } },
   openGraph: {
     title: 'Eco-Friendly Cleaning in Volusia County, FL',
     description:
