@@ -358,7 +358,7 @@
     },
     {
       "rule": "Every new route updates five places",
-      "detail": "app/sitemap.js, public/llms.txt, the relevant array in home/ServicesSection.js or home/AreasSection.js, the dropdown lists in shell/SiteHeader.js (services / cities / resources), and the Footer arrays. Exception: a new guide only needs an entry in app/components/guides/guides.js plus an llms.txt line — the sitemap imports the registry.",
+      "detail": "app/lib/business-facts.mjs (services or areas; this regenerates llms.txt, Markdown, JSON-LD and the agent tools), app/sitemap.js, the relevant array in home/ServicesSection.js or home/AreasSection.js, the dropdown lists in shell/SiteHeader.js (services / cities / resources), and the Footer arrays. Exception: a new guide only needs an entry in app/components/guides/guides.js — the sitemap and the generated llms.txt import the registry.",
       "severity": "consistency"
     },
     {
@@ -380,6 +380,11 @@
       "rule": "Stat claims are owner-confirmed as defensible",
       "detail": "550+ properties cleaned a year, 98% guest satisfaction, 78% industry average, '#1', 15+ cities, ~20% revenue lift. Confirmed 2026-08-21. Any NEW stat needs a source before it ships.",
       "severity": "do-not-undo"
+    },
+    {
+      "rule": "No agent can send a quote",
+      "detail": "Every quote request is sent by a person from the website form through POST /api/quote, so the origin check, honeypot, rate limit, duplicate suppression and Turnstile apply. The MCP tool prepare_quote_request only returns a prefilled link; the WebMCP form tool fills the form and stops. Never add a remote submit tool, an OpenAPI description of /api/quote, or toolautosubmit. Agents are never offered the commercial or joinTeam options. See docs/agents.md.",
+      "severity": "do-not-undo"
     }
   ],
   "architecture": {
@@ -397,11 +402,11 @@
       "app/components/ContactForm.js": "Posts exclusively to /api/quote; optional Turnstile widget; preserves input on failure. Server dispatch lives in app/lib/quote-handler.mjs.",
       "app/robots.js": "Explicitly allows AI/LLM crawlers",
       "app/sitemap.js": "Enumerates all page routes; imports the guides registry so guides self-register",
-      "app/components/guides/guides.js": "Single source of truth for /guides — slug, title, description, lastReviewed, readingMinutes. Add a guide here + a page.jsx + an llms.txt line.",
+      "app/components/guides/guides.js": "Single source of truth for /guides — slug, title, description, lastReviewed, readingMinutes. Add a guide here + a page.jsx; llms.txt is generated.",
       "app/review/route.js": "302 to the Google write-a-review link. Route handler, not a page — keep out of sitemap/llms.txt; link with plain <a>, not next/link",
       "app/reviews/route.js": "302 to the Google Maps profile by place ID",
       "docs/review-engine.md": "Owner playbook: short links, post-job ask flow, SMS/email templates, GBP completeness checklist",
-      "public/llms.txt": "AI-agent discoverability file — keep in sync with routes",
+      "app/lib/business-facts.mjs": "Single facts source for JSON-LD, robots.txt, llms.txt, Markdown, WebMCP and the MCP server. See docs/agents.md",
       "app/manifest.js": "Web app manifest",
       "AGENTS.md": "Conventions and decisions — read before editing anything",
       "app/components/home/": "Main.js composes server sections. HomeHeader, CompareServices, GallerySection, MobileActions and FAQAccordion handle interaction. Keep hero text visible without JavaScript. Pass lastYear to BenefitsSection and ServicesSection for the comparison dialog."
