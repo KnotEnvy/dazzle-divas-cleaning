@@ -1,6 +1,19 @@
 // next.config.js (at project root)
+const path = require("path");
+
+const SITE_VERSION = process.env.NEXT_PUBLIC_SITE_VERSION || require("./site.version.js");
+if (!["golden", "flight"].includes(SITE_VERSION)) {
+  throw new Error(`Unknown site version "${SITE_VERSION}". Use "golden" or "flight".`);
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { NEXT_PUBLIC_SITE_VERSION: SITE_VERSION },
+  // "#version/*" resolves to the active version, so the other never ships.
+  webpack(config) {
+    config.resolve.alias["#version"] = path.join(__dirname, "app/versions", SITE_VERSION);
+    return config;
+  },
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },

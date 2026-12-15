@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { prefersReducedMotion } from './engine';
 
 export default function ParallaxLayer({
   children,
@@ -14,7 +15,7 @@ export default function ParallaxLayer({
     const el = ref.current;
     const container = el?.parentElement;
     if (!el || !container) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
     // Skip scroll parallax on coarse-pointer mobile devices to keep scrolling silky smooth.
     if (window.matchMedia?.('(pointer: coarse)').matches) return;
 

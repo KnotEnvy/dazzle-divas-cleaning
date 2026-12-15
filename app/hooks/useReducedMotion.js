@@ -9,7 +9,7 @@ function subscribe(onChange) {
 }
 
 function getSnapshot() {
-  return window.matchMedia(query).matches;
+  return document.documentElement.dataset.motion === 'off' || window.matchMedia(query).matches;
 }
 
 // Keep decorative elements out of both server HTML and the first hydration

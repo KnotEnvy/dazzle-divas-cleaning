@@ -3,6 +3,8 @@
 import { Fraunces, Inter } from "next/font/google";
 import Analytics from "./components/Analytics";
 import DisplayType from "./components/home/DisplayType";
+import ButterflyCompanion from "./components/butterfly/ButterflyCompanion";
+import ButterflyDefs from "./components/butterfly/ButterflyDefs";
 import "./globals.css";
 
 const inter = Inter({
@@ -372,8 +374,10 @@ const organizationSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    // The inline script below may add data-motion before React hydrates.
+    <html lang="en" data-version={process.env.NEXT_PUBLIC_SITE_VERSION} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('dazzle-motion')==='off')document.documentElement.dataset.motion='off'}catch(e){}" }} />
         {GA_ID && (
           // Queue config before any events, even while React is still downloading.
           // Analytics takes over delegated link tracking after hydration.
@@ -420,7 +424,9 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+        <ButterflyDefs />
         {children}
+        <ButterflyCompanion />
         <DisplayType />
         <Analytics />
       </body>

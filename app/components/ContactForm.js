@@ -206,6 +206,8 @@ export default function ContactForm() {
     track(EVENTS.QUOTE_SUBMIT, { service_type: formData.serviceType });
 
     setStatus({ submitting: false, submitted: true, error: null });
+    // The mascot takes a victory loop (butterfly/ButterflyCompanion.js).
+    window.dispatchEvent(new Event('dazzle:celebrate'));
 
     setFormData({
       name: '',

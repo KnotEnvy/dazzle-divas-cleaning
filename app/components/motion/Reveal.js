@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useRef } from 'react';
+import { prefersReducedMotion } from './engine';
 
 const OFFSETS = {
   up: ['0px', '20px'],
@@ -88,7 +89,7 @@ function useRevealRef(ref, staggerConfig = null) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
 
     pendingQueue.set(el, staggerConfig);
     if (!batchRafId) {

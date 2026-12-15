@@ -1,9 +1,10 @@
 // hooks/useSmoothScroll.js
 
 import { useEffect } from 'react';
+import { prefersReducedMotion } from '../components/motion/engine';
 
 export function scrollBehavior() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  return prefersReducedMotion() ? 'instant' : 'smooth';
 }
 
 export function useSmoothScroll() {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import { prefersReducedMotion } from './engine';
 
 export default function MagneticButton({
   children,
@@ -17,7 +18,7 @@ export default function MagneticButton({
   const handleMove = (e) => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
     const rect = el.getBoundingClientRect();
     const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
     const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
