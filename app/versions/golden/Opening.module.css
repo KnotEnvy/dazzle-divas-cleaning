@@ -1,0 +1,128 @@
+/* Hero and proof. The base rules are the moving version. The .still rules at the
+   bottom lay out the same content unpinned for no JavaScript, reduced motion, the
+   site's motion switch, and screens too short to hold a full-height stage. */
+
+/* Below 1024px the window runs past the bottom of the screen, whatever its height.
+   --drop is how far the photo hangs below the window, which sets the crop. */
+.hero { --arch-w: min(80vw, 21.5rem); --arch-h: min(100% + 2.5rem, var(--arch-w) * 1.4); --drop: 0.45; }
+@media (min-width: 640px) { .hero { --arch-w: min(66vw, 50svh, 32rem); } }
+@media (min-width: 1024px) { .hero { --arch-w: min(34vw, 53svh, 33rem); --arch-h: calc(var(--arch-w) * 1.32); --drop: 0.23; } }
+
+.arch { position: relative; width: var(--arch-w); height: var(--arch-h); }
+.window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px 999px 1rem 1rem;
+  transform-origin: 0 0;
+  background: #7d909c;
+}
+.ring {
+  position: absolute;
+  inset: -0.65rem;
+  border: 1px solid rgb(231 218 199 / 0.55);
+  border-radius: 999px 999px 1.5rem 1.5rem;
+}
+/* The photo keeps its 3:4 shape and is wider than the window, so it can drift. */
+.photo {
+  position: absolute;
+  left: -19%;
+  bottom: calc(var(--arch-w) * var(--drop) * -1);
+  width: 138%;
+  aspect-ratio: 3 / 4;
+  transform-origin: 0 0;
+}
+.settle { position: absolute; inset: 0; animation: settle 2.8s cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: 55% 60%; }
+.arrive { animation: arrive 1.5s cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: 50% 100%; }
+@keyframes settle { from { transform: scale(1.14) translate3d(0, 2.5%, 0); } }
+@keyframes arrive { from { transform: translate3d(0, 2.75rem, 0) rotate(-2.5deg); } }
+
+.clock { position: absolute; opacity: 0; }
+/* Dark enough behind the clock for white text, clear over the bed and the window. */
+.shade { background: radial-gradient(86% 52% at 28% 22%, rgb(15 23 42 / 0.68), rgb(15 23 42 / 0.56) 50%, transparent), linear-gradient(rgb(15 23 42 / 0.5), transparent 32%); }
+@media (max-width: 767px) { .shade { background: linear-gradient(rgb(15 23 42 / 0.88), rgb(15 23 42 / 0.72) 30%, transparent 58%); } }
+/* Shade where the towels meet the bed, so the cutout sits in the picture. */
+.contact { position: absolute; inset: 52% 4% -7% 12%; background: radial-gradient(closest-side, rgb(15 23 42 / 0.7), transparent); }
+
+/* The proof sheet slides up over the pinned hero. */
+.rise { position: relative; z-index: 10; margin-top: -100svh; }
+.rise::before { content: ''; position: absolute; inset: -4rem 0 100%; background: linear-gradient(to top, rgb(15 23 42 / 0.3), transparent); pointer-events: none; }
+
+/* The wipe. Both layers hold the same 3:4 crop, so the two sinks line up. */
+.frame { position: relative; overflow: hidden; container-type: size; }
+.layer { position: absolute; inset: 0; overflow: hidden; }
+.cover {
+  position: absolute;
+  top: -25%;
+  left: -130%;
+  width: 130%;
+  height: 150%;
+  overflow: hidden;
+  transform-origin: 100% 50%;
+  transform: translate3d(0, 0, 0) rotate(8deg);
+}
+.cover > .layer {
+  inset: auto;
+  top: 16.6667%;
+  left: 100%;
+  width: 76.9231%;
+  height: 66.6667%;
+  transform-origin: 0 50%;
+  transform: rotate(-8deg);
+  overflow: visible;
+}
+.edge {
+  position: absolute;
+  top: -25%;
+  left: -1.5px;
+  width: 3px;
+  height: 150%;
+  background: #fff;
+  transform-origin: 50% 50%;
+  transform: rotate(8deg);
+}
+.gleam {
+  position: absolute;
+  inset: 0 100% 0 auto;
+  width: 9rem;
+  background: linear-gradient(to left, rgb(255 255 255 / 0.55), transparent);
+}
+.crop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 75cqh);
+  aspect-ratio: 3 / 4;
+  transform: translate(-50%, -50%);
+}
+.align { position: absolute; left: -22.75%; top: -50.8%; width: 165%; height: 165%; }
+
+/* ---- Still layouts ---- */
+@media (prefers-reduced-motion: reduce), (scripting: none), (max-height: 35rem) {
+  .hero.hero { height: auto; --arch-h: calc(var(--arch-w) * 1.32); }
+  .figure { margin-bottom: 4.5rem; }
+  .clock > div { padding-top: 0; padding-bottom: 3.5rem; }
+  .hero.hero > div { position: relative; height: auto; min-height: 100svh; }
+  .clock { position: relative; opacity: 1; }
+  .rise { margin-top: 0; }
+  .rise::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .frame { display: grid; grid-template: 100% / 1fr 1fr; gap: 0.75rem; }
+  .layer, .cover > .layer { position: relative; inset: auto; width: auto; height: auto; overflow: hidden; transform: none; container-type: size; border-radius: 1rem; }
+  .cover { display: contents; }
+  .edge { display: none; }
+  .align { inset: 0; width: 100%; height: 100%; }
+}
+html[data-motion='off'] .hero.hero { height: auto; --arch-h: calc(var(--arch-w) * 1.32); }
+html[data-motion='off'] .figure { margin-bottom: 4.5rem; }
+html[data-motion='off'] .clock > div { padding-top: 0; padding-bottom: 3.5rem; }
+html[data-motion='off'] .hero.hero > div { position: relative; height: auto; min-height: 100svh; }
+html[data-motion='off'] .clock { position: relative; opacity: 1; }
+html[data-motion='off'] .rise { margin-top: 0; }
+html[data-motion='off'] .rise::before { display: none; }
+html[data-motion='off'] .frame { display: grid; grid-template: 100% / 1fr 1fr; gap: 0.75rem; }
+html[data-motion='off'] .layer, html[data-motion='off'] .cover > .layer { position: relative; inset: auto; width: auto; height: auto; overflow: hidden; transform: none; container-type: size; border-radius: 1rem; }
+html[data-motion='off'] .cover { display: contents; }
+html[data-motion='off'] .edge { display: none; }
+html[data-motion='off'] .align { inset: 0; width: 100%; height: 100%; }

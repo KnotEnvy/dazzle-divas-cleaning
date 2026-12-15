@@ -1,0 +1,198 @@
+{
+  "generatedAt": "2026-12-15T12:25:54.674Z",
+  "generator": "Antigravity image-generator (Nano Banana)",
+  "files": {
+    "dawn-sky.webp": {
+      "width": 2560,
+      "height": 1440,
+      "alpha": false,
+      "bytes": 76320,
+      "anchor": "top",
+      "depth": 0
+    },
+    "dawn-sky-m.webp": {
+      "width": 1280,
+      "height": 720,
+      "alpha": false,
+      "bytes": 14036,
+      "anchor": "top",
+      "depth": 0
+    },
+    "dawn-clouds.webp": {
+      "width": 2560,
+      "height": 900,
+      "alpha": true,
+      "bytes": 135740,
+      "anchor": "top",
+      "depth": 0.12
+    },
+    "dawn-clouds-m.webp": {
+      "width": 1280,
+      "height": 450,
+      "alpha": true,
+      "bytes": 52510,
+      "anchor": "top",
+      "depth": 0.12
+    },
+    "ocean.webp": {
+      "width": 2560,
+      "height": 916,
+      "alpha": true,
+      "bytes": 209502,
+      "anchor": "bottom",
+      "depth": 0.32
+    },
+    "ocean-m.webp": {
+      "width": 1280,
+      "height": 458,
+      "alpha": true,
+      "bytes": 84840,
+      "anchor": "bottom",
+      "depth": 0.32
+    },
+    "dune.webp": {
+      "width": 2560,
+      "height": 960,
+      "alpha": true,
+      "bytes": 213016,
+      "anchor": "bottom",
+      "depth": 0.58
+    },
+    "dune-m.webp": {
+      "width": 1280,
+      "height": 480,
+      "alpha": true,
+      "bytes": 90490,
+      "anchor": "bottom",
+      "depth": 0.58
+    },
+    "lighthouse.webp": {
+      "width": 188,
+      "height": 700,
+      "alpha": true,
+      "bytes": 29280,
+      "anchor": "right",
+      "depth": 0.22
+    },
+    "lighthouse-m.webp": {
+      "width": 94,
+      "height": 350,
+      "alpha": true,
+      "bytes": 9766,
+      "anchor": "right",
+      "depth": 0.22
+    },
+    "palm-left.webp": {
+      "width": 1123,
+      "height": 1200,
+      "alpha": true,
+      "bytes": 224048,
+      "anchor": "left",
+      "depth": 0.85
+    },
+    "palm-left-m.webp": {
+      "width": 562,
+      "height": 600,
+      "alpha": true,
+      "bytes": 90750,
+      "anchor": "left",
+      "depth": 0.85
+    },
+    "palm-right.webp": {
+      "width": 1064,
+      "height": 1200,
+      "alpha": true,
+      "bytes": 223748,
+      "anchor": "right",
+      "depth": 0.85
+    },
+    "palm-right-m.webp": {
+      "width": 532,
+      "height": 600,
+      "alpha": true,
+      "bytes": 90800,
+      "anchor": "right",
+      "depth": 0.85
+    },
+    "seaoats-fore.webp": {
+      "width": 2560,
+      "height": 789,
+      "alpha": true,
+      "bytes": 193586,
+      "anchor": "bottom",
+      "depth": 0.95
+    },
+    "seaoats-fore-m.webp": {
+      "width": 1280,
+      "height": 395,
+      "alpha": true,
+      "bytes": 79804,
+      "anchor": "bottom",
+      "depth": 0.95
+    },
+    "dusk-sky.webp": {
+      "width": 2560,
+      "height": 1440,
+      "alpha": false,
+      "bytes": 71996,
+      "anchor": "top",
+      "depth": 0
+    },
+    "dusk-sky-m.webp": {
+      "width": 1280,
+      "height": 720,
+      "alpha": false,
+      "bytes": 12442,
+      "anchor": "top",
+      "depth": 0
+    },
+    "room-window.webp": {
+      "width": 2560,
+      "height": 1440,
+      "alpha": true,
+      "bytes": 104952,
+      "anchor": "bottom",
+      "depth": 0.9
+    },
+    "room-window-m.webp": {
+      "width": 1280,
+      "height": 720,
+      "alpha": true,
+      "bytes": 37170,
+      "anchor": "bottom",
+      "depth": 0.9
+    },
+    "curtain-left.webp": {
+      "width": 900,
+      "height": 1440,
+      "alpha": true,
+      "bytes": 199798,
+      "anchor": "left",
+      "depth": 0.96
+    },
+    "curtain-left-m.webp": {
+      "width": 450,
+      "height": 720,
+      "alpha": true,
+      "bytes": 82810,
+      "anchor": "left",
+      "depth": 0.96
+    },
+    "curtain-right.webp": {
+      "width": 900,
+      "height": 1440,
+      "alpha": true,
+      "bytes": 217800,
+      "anchor": "right",
+      "depth": 0.96
+    },
+    "curtain-right-m.webp": {
+      "width": 450,
+      "height": 720,
+      "alpha": true,
+      "bytes": 75254,
+      "anchor": "right",
+      "depth": 0.96
+    }
+  }
+}

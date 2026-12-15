@@ -1,0 +1,24 @@
+/* Static first: three figures side by side. [data-flock='on'] (set once WebGL runs)
+   stacks the captions under the figure that the butterflies spell. */
+.scene { background: linear-gradient(#cfe9f2, #eef6f3 46%, #f6f0e6); }
+.stage { display: grid; align-content: center; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.box { position: absolute; left: 50%; top: 28%; width: min(78vw, 1180px); height: 44%; translate: -50% 0; visibility: hidden; }
+.heading { position: relative; z-index: 3; margin-bottom: 3rem; padding-inline: 1.5rem; text-align: center; }
+.captions { position: relative; z-index: 3; display: grid; gap: 2.5rem; width: min(100% - 3rem, 72rem); margin-inline: auto; text-align: center; }
+.number { display: block; font-size: clamp(4.5rem, 7.6vw, 7.5rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+@media (min-width: 768px) { .captions { grid-template-columns: repeat(3, 1fr); } }
+
+.scene[data-flock='on'] .heading { position: absolute; inset-inline: 0; top: 14svh; margin: 0; }
+.scene[data-flock='on'] .captions { position: absolute; left: 50%; bottom: 9svh; translate: -50% 0; display: block; height: 8rem; }
+.scene[data-flock='on'] .caption { position: absolute; inset: 0; }
+.scene[data-flock='on'] .number { display: inline; font-size: inherit; letter-spacing: inherit; }
+/* No WebGL: nothing to scroll through, so let go of the pin and show the layout. */
+.scene[data-flock='off'] { height: auto; }
+.scene[data-flock='off'] .captions > * { transform: none !important; opacity: 1 !important; }
+.scene:not([data-flock='on']) .stage { padding-block: 7rem; }
+
+@media (max-width: 767px), (max-aspect-ratio: 1) {
+  .box { top: 23%; width: 92vw; height: 42%; }
+  .scene[data-flock='on'] .captions { bottom: 8.5rem; height: 8rem; }
+}

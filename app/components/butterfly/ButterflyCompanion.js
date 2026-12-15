@@ -11,7 +11,8 @@ const BASE = 64; // px, the size the artwork is drawn at before perch scaling
  *
  * It flies to whichever [data-perch] is closest to the reading line and settles
  * there. Perches live in normal markup (see Perch.js), so they also work inside
- * pinned scenes. With no perch in view it idles along the page edge.
+ * pinned scenes. Once landed it rides its perch as the page scrolls, so it
+ * never trails across text. With no perch in view it flies off the near side.
  * Decorative only: it ignores the pointer and is hidden from assistive tech.
  */
 export default function ButterflyCompanion() {
@@ -29,6 +30,7 @@ export default function ButterflyCompanion() {
     let spin = 0;
     let state = '';
     let shown = false;
+    let held = null; // the perch it is on or heading for, and where that was
 
     const setState = (next) => {
       if (next === state) return;
@@ -48,19 +50,25 @@ export default function ButterflyCompanion() {
         const distance = Math.abs(r.top - vh * 0.42);
         if (distance < bestDistance) {
           bestDistance = distance;
-          best = { x: r.left + r.width / 2, y: r.top + r.height / 2, size: Number(perch.dataset.perch) || 1 };
+          best = { el: perch, x: r.left + r.width / 2, y: r.top + r.height / 2, size: Number(perch.dataset.perch) || 1 };
         }
       }
       return best;
     };
 
-    const stop = addTicker((dt, scroll, vh) => {
+    const stop = addTicker((dt, _scroll, vh) => {
       clock += dt;
       const vw = window.innerWidth;
       const perch = findPerch(vh);
+      if (perch && held?.el === perch.el) {
+        // Move with the perch, so scrolling alone never opens a gap.
+        pos.x += perch.x - held.x;
+        pos.y += perch.y - held.y;
+      }
+      held = perch;
       const target = perch || {
-        x: scroll % (vh * 4) < vh * 2 ? vw - 44 : 36,
-        y: vh * 0.34,
+        x: pos.x > vw / 2 ? vw + BASE : -BASE,
+        y: vh * 0.3,
         size: 0.7,
       };
       const dx = target.x - pos.x;

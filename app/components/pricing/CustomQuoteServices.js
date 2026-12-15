@@ -1,8 +1,19 @@
 import { Check, Clock } from 'lucide-react';
-import Reveal from '../motion/Reveal';
+import { Scene, Piece } from '../motion/Scene';
+import Perch from '../butterfly/Perch';
+import SectionIntro from '../inner/SectionIntro';
+import Cutout from '../inner/Cutout';
+import { tune } from '../inner/intensity';
+
+const OBJECTS = [
+  [/deep/i, 'clean-brush'],
+  [/eco/i, 'clean-plant'],
+  [/move/i, 'clean-keys'],
+  [/./, 'clean-mug'],
+];
 
 // Server component: takes lucide icons as props, so it must NOT be 'use client'.
-// For services with no published price. Each card states the quote promise
+// For services with no published price. Each entry states the quote promise
 // and lists what drives the price, instead of inventing a number.
 export default function CustomQuoteServices({
   id,
@@ -16,68 +27,40 @@ export default function CustomQuoteServices({
   const headingId = id ? `${id}-heading` : undefined;
 
   return (
-    <section id={id} aria-labelledby={headingId} className="py-20 md:py-28 bg-diva-sand-100">
+    <section id={id} aria-labelledby={headingId} className="overflow-hidden bg-white py-20 md:py-28">
       <div className="container mx-auto px-6">
-        <div className="max-w-3xl mb-12">
-          {eyebrow && (
-            <Reveal>
-              <span className="eyebrow">
-                {eyebrow}
-              </span>
-            </Reveal>
-          )}
-          <Reveal delay={0.1}>
-            <h2
-              id={headingId}
-              className="section-title mt-3 text-slate-900"
-            >
-              {title}
-            </h2>
-          </Reveal>
-          {lead && (
-            <Reveal delay={0.2}>
-              <p className="mt-5 text-lg text-slate-600 leading-relaxed">{lead}</p>
-            </Reveal>
-          )}
-        </div>
-
-        <ul role="list" className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <SectionIntro id={headingId} eyebrow={eyebrow} title={title} lead={lead} />
+        <ul className="grid gap-x-16 lg:grid-cols-2">
           {services.map((service, i) => {
-            const Icon = service.icon;
+            const object = service.art || OBJECTS.find(([test]) => test.test(service.name))[1];
             return (
-              <li key={service.name}>
-                <Reveal delay={0.05 * i} className="h-full">
-                  <article className="h-full rounded-3xl border border-slate-200 bg-white p-7 hover:border-diva-pink-300 hover:shadow-colored-pink transition-all">
-                    <div className="flex items-center gap-3">
-                      {Icon && (
-                        <div className="w-11 h-11 rounded-xl bg-diva-pink-50 text-diva-pink-600 flex items-center justify-center flex-shrink-0">
-                          <Icon size={22} aria-hidden />
-                        </div>
-                      )}
-                      <h3 className="text-xl font-bold text-slate-900">{service.name}</h3>
-                    </div>
-                    <p className="mt-4 text-slate-600 leading-relaxed">{service.summary}</p>
-                    <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-diva-gold-200 bg-diva-gold-50 px-3 py-1 text-sm font-semibold text-diva-gold-800">
-                      <Clock size={14} aria-hidden />
+              <li key={service.name} className="border-t border-slate-300">
+                <Scene as="article" mode="view" stageClassName="grid grid-cols-[5.5rem_1fr] gap-x-6 py-10 sm:grid-cols-[10rem_1fr] sm:gap-x-8">
+                  <Piece
+                    keys={tune([[0.08, { x: i % 2 ? 14 : -14, r: i % 2 ? 22 : -22 }], [0.5, { x: 0, r: 0, e: 'out' }], [1, { r: i % 2 ? -7 : 7 }]])}
+                    className="self-start"
+                  >
+                    <Cutout name={object} sizes="(min-width: 640px) 10rem, 5.5rem" />
+                    <Perch size={0.9} className="left-1/2 top-0" />
+                  </Piece>
+                  <div>
+                    <h3 className="font-display text-2xl leading-tight text-slate-900 md:text-3xl">{service.name}</h3>
+                    <p className="mt-3 leading-relaxed text-slate-700">{service.summary}</p>
+                    <p className="mt-4 flex items-center gap-2 font-semibold text-diva-pink-700">
+                      <Clock size={17} aria-hidden className="shrink-0" />
                       {service.quoteLabel || quoteLabel}
                     </p>
-                    <p className="mt-5 eyebrow text-slate-600">
-                      {factorsLabel}
-                    </p>
-                    <ul className="mt-3 space-y-2">
+                    <p className="mt-6 text-sm font-semibold text-slate-900">{factorsLabel}</p>
+                    <ul className="mt-2 space-y-1.5">
                       {service.factors.map((factor) => (
-                        <li key={factor} className="flex items-start gap-2 text-sm text-slate-700">
-                          <Check
-                            size={16}
-                            className="mt-0.5 text-diva-pink-500 flex-shrink-0"
-                            aria-hidden
-                          />
-                          <span>{factor}</span>
+                        <li key={factor} className="flex items-start gap-2.5 leading-snug text-slate-700">
+                          <Check size={17} aria-hidden className="mt-0.5 shrink-0 text-diva-pink-600" />
+                          {factor}
                         </li>
                       ))}
                     </ul>
-                  </article>
-                </Reveal>
+                  </div>
+                </Scene>
               </li>
             );
           })}

@@ -4,10 +4,10 @@ import { createContext, useContext, useEffect, useMemo, useRef } from 'react';
 import { prefersReducedMotion } from './engine';
 
 const OFFSETS = {
-  up: ['0px', '20px'],
-  down: ['0px', '-20px'],
-  left: ['20px', '0px'],
-  right: ['-20px', '0px'],
+  up: ['0px', '34px'],
+  down: ['0px', '-34px'],
+  left: ['34px', '0px'],
+  right: ['-34px', '0px'],
   none: ['0px', '0px'],
 };
 
@@ -153,7 +153,8 @@ export function StaggerGroup({
   );
 }
 
-export function StaggerItem({ children, direction = 'up', className = '', style }) {
+// Grouped items slide in from the side, one after another, as if dealt.
+export function StaggerItem({ children, direction = 'left', className = '', style }) {
   const ctx = useContext(StaggerContext);
   const ref = useRef(null);
   useRevealRef(ref, ctx);

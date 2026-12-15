@@ -56,15 +56,15 @@
      Layered in components so utility transitions (e.g. hover transition-colors)
      work cleanly once revealed; elements stay visible when JS is off or
      reduced-motion is preferred. */
+  /* Movement only, never opacity: text stays readable to browsing agents,
+     full-page captures and print, even where no scroll has happened yet. */
   .reveal-pending {
-    opacity: 0;
     transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 20px), 0);
   }
 
   .reveal-entering {
-    opacity: 1;
     transform: translate3d(0, 0, 0);
-    transition-property: opacity, transform;
+    transition-property: transform;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     transition-duration: var(--reveal-duration, 550ms);
     transition-delay: var(--reveal-delay, 0ms);

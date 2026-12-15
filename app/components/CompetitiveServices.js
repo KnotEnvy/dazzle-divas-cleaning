@@ -181,7 +181,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
       title: "Property management packages",
       subtitle: "Multi-property specialists",
       shortDescription: "Bulk services and dedicated support for rental portfolios",
-      price: "Custom packages from $95/unit",
+      price: "Volume pricing, quoted within 24 hours",
       duration: "Varies by portfolio",
       guarantee: "Portfolio performance tracking",
       availability: "Priority scheduling",
@@ -202,7 +202,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
           category: "Operational efficiency",
           items: [
             "Priority scheduling across all properties",
-            "Bulk service discounts (15–25% savings)",
+            "Volume discounts: 10% off at 3–5 properties, 15% off at 6–15",
             "Centralized billing and reporting",
             "Property-specific checklists and requirements",
             "Staff continuity - same teams per property"
@@ -220,7 +220,7 @@ const CompetitiveServicesPage = ({ onClose, lastYear }) => {
         }
       ],
       competitiveAdvantages: [
-        "15–25% volume discounts not available elsewhere",
+        "Volume discounts of up to 15%, with custom pricing at 16+ properties",
         "Dedicated account management (competitors don't offer)",
         "Portfolio-wide performance tracking and reporting",
         "Priority scheduling guarantees",

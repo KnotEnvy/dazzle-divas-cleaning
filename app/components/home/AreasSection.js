@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
 
-const serviceAreas = [
+export const serviceAreas = [
   {
     name: "Daytona Beach",
     tagline: "Race-week capacity reserved. Beachside, South Peninsula, and mainland.",

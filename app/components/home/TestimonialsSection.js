@@ -2,7 +2,7 @@ import { ArrowRight, ChevronDown, Star } from 'lucide-react';
 import FeaturedReview from './FeaturedReview';
 
 // Preserve review wording and Google attribution. Keep app/layout.js in sync.
-const testimonials = [
+export const testimonials = [
   {
     name: "Darnell Hatcher",
     role: "Property Manager, SkyRun Daytona",
