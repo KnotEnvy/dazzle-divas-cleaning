@@ -48,12 +48,12 @@ const PATH = '/pricing';
 // owner-confirmed source.
 
 export const metadata = {
-  title: 'Vacation Rental Cleaning Prices from $100',
+  title: 'Airbnb Turnover Cleaning Prices from $100',
   description:
-    'Published turnover prices for Volusia County: $100–$140 studio/1BR, $140–$200 2BR, $200–$280 3BR+. Deep cleans from $200. Free quotes in 24 hours.',
+    'Volusia County turnover prices: $100–$140 studio/1BR, $140–$200 2BR, $200–$280 3BR+. Priced per job, never hourly. Deep cleans from $200. Quotes in 24 hours.',
   alternates: { canonical: PATH },
   openGraph: {
-    title: 'Vacation Rental Cleaning Prices from $100',
+    title: 'Airbnb Turnover Cleaning Prices from $100',
     description:
       'Turnover prices by bedroom count, deep cleaning from $200, and volume discounts for 3+ rentals. Priced per job, never hourly. Volusia County, FL.',
     url: `${SITE_URL}${PATH}`,
@@ -406,7 +406,7 @@ export default function PricingPage() {
       <TurnoverRateTable
         id="turnover-rates"
         eyebrow="Turnover rates"
-        title="What a vacation rental turnover costs"
+        title="How much does Airbnb cleaning cost in Volusia County?"
         lead="A standard guest-ready turnover costs $100 to $280, set by bedroom count and adjusted for square footage and condition."
         caption="Vacation rental turnover prices in Volusia County, FL, per turnover, in US dollars."
         rows={rateRows}
@@ -420,7 +420,15 @@ export default function PricingPage() {
             <Link href="/services/property-management" className={linkClass}>
               property management
             </Link>{' '}
-            page.
+            page. These rates apply in{' '}
+            <Link href="/cleaning" className={linkClass}>
+              every town we serve
+            </Link>
+            . Setting the cleaning fee guests see? Our{' '}
+            <Link href="/guides/airbnb-cleaning-fee-florida" className={linkClass}>
+              Airbnb cleaning fee guide
+            </Link>{' '}
+            shows how to build it from this cost.
           </>
         }
       />

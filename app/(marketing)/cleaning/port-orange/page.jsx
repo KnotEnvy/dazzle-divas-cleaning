@@ -16,6 +16,7 @@ import NeighborhoodGrid from '../../../components/city/NeighborhoodGrid';
 import CrossSell from '../../../components/service/CrossSell';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, townArea, webPageNode, graph } from '../../../lib/seo';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
@@ -25,12 +26,12 @@ const LINK_CLASS =
   'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
 
 export const metadata = {
-  title: 'Vacation Rental Cleaning in Port Orange, FL',
+  title: 'Airbnb & VRBO Cleaning in Port Orange, FL',
   description:
-    'Turnover and home cleaning in Port Orange, from Spruce Creek and Cypress Head to the Halifax riverfront, by crews that also work the beachside.',
+    'Airbnb turnovers and house cleaning in Port Orange, from Spruce Creek and Cypress Head to the Halifax riverfront. Photo-verified. Quotes within 24 hours.',
   alternates: { canonical: PATH },
   openGraph: {
-    title: 'Vacation Rental Cleaning in Port Orange, FL',
+    title: 'Airbnb & VRBO Cleaning in Port Orange, FL',
     description:
       'Photo-verified turnovers and custom-quoted home cleaning for Port Orange rentals and second homes.',
     url: `${SITE_URL}${PATH}`,
@@ -39,7 +40,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Service Areas' },
+  { name: 'Service Areas', href: '/cleaning' },
   { name: CITY },
 ];
 
@@ -141,50 +142,37 @@ const faqs = [
   },
 ];
 
-const localBusinessLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${SITE_URL}${PATH}#localbusiness`,
-  name: 'Dazzle Divas Cleaning LLC — Port Orange',
-  parentOrganization: { '@id': `${SITE_URL}/#business` },
-  image: `${SITE_URL}/images/Divas_logo-pink.jpg`,
-  telephone: '+13863015775',
+// One business entity lives in app/layout.js (/#business). This page
+// describes the service in this town and points at that node; it never declares
+// a second business, address or map pin.
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${SITE_URL}${PATH}#service`,
+  name: `Vacation rental cleaning in ${CITY}`,
+  serviceType: 'Vacation Rental Cleaning',
+  provider: BUSINESS_REF,
+  areaServed: townArea(CITY),
   url: `${SITE_URL}${PATH}`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Port Orange',
-    addressRegion: 'FL',
-    addressCountry: 'US',
-  },
-  areaServed: {
-    '@type': 'City',
-    name: 'Port Orange',
-    containedInPlace: { '@type': 'AdministrativeArea', name: 'Volusia County' },
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 29.1387,
-    longitude: -80.9968,
-  },
-  serviceArea: {
-    '@type': 'GeoCircle',
-    geoMidpoint: {
-      '@type': 'GeoCoordinates',
-      latitude: 29.1387,
-      longitude: -80.9968,
-    },
-    geoRadius: '10000',
-  },
-  openingHours: 'Mo-Su 08:00-18:00',
-  priceRange: '$$',
 };
+
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/diningRoom_divas.jpg',
+    imageAlt: 'Dining room with plantation shutters in a Volusia County rental home',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
 
 export default function PortOrangePage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
         eyebrow="Service Area"
@@ -213,6 +201,25 @@ export default function PortOrangePage() {
             </Link>
             {', custom-quoted within 24 hours.'}
           </Fragment>,
+          <Fragment key="planning-links">
+            {'Owners who live in Port Orange year-round book '}
+            <Link href="/services/residential-house-cleaning" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              house cleaning
+            </Link>
+            {' weekly, bi-weekly, or monthly. Rental turnovers are priced by bedroom count on our '}
+            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              pricing page
+            </Link>
+            {'. Our crews also work '}
+            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              Daytona Beach
+            </Link>
+            {' to the north and '}
+            <Link href="/cleaning/new-smyrna-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              New Smyrna Beach
+            </Link>
+            {' to the south.'}
+          </Fragment>,
         ]}
         highlights={highlights}
       />
@@ -230,7 +237,7 @@ export default function PortOrangePage() {
         subtitle="Every Port Orange neighborhood is in range; these are the ones our crews visit most, not the edge of our coverage."
         neighborhoods={neighborhoods}
       />
-      <CrossSell title="Port Orange services" items={services} />
+      <CrossSell title="Airbnb, rental, and house cleaning services in Port Orange" items={services} />
       <ServiceFAQ
         eyebrow="Common questions"
         title="Port Orange owners ask us"

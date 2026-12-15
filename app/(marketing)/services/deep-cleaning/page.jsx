@@ -27,6 +27,7 @@ import BeforeAfter from '../../../components/service/BeforeAfter';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CrossSell from '../../../components/service/CrossSell';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, AREA_SERVED, webPageNode, graph } from '../../../lib/seo';
 import Reveal, { StaggerGroup, StaggerItem } from '../../../components/motion/Reveal';
 
 const SITE_URL =
@@ -34,12 +35,12 @@ const SITE_URL =
 const PATH = '/services/deep-cleaning';
 
 export const metadata = {
-  title: 'Deep Cleaning for Homes & Vacation Rentals',
+  title: 'Deep Cleaning Service in Volusia County, FL',
   description:
-    'Top-to-bottom deep cleaning in Volusia County: baseboards, ceiling fans, grout, cabinet and appliance interiors. From $200, quoted within 24 hours.',
+    'Deep cleaning in Daytona Beach and across Volusia County: baseboards, fans, grout, inside cabinets and appliances. Twice a standard clean, $200 minimum.',
   alternates: { canonical: PATH },
   openGraph: {
-    title: 'Deep Cleaning for Homes & Vacation Rentals',
+    title: 'Deep Cleaning Service in Volusia County, FL',
     description:
       'Season openings, post-renovation dust, long-stay wear, listing photos. A top-to-bottom reset for Volusia County properties.',
     url: `${SITE_URL}${PATH}`,
@@ -48,7 +49,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Services', href: PATH },
+  { name: 'Services', href: '/services' },
   { name: 'Deep Cleaning' },
 ];
 
@@ -178,7 +179,12 @@ const triggers = [
     icon: Hourglass,
     title: 'After a long stay',
     description:
-      'A monthly guest or snowbird season leaves oven residue, shower scale, and overhead dust that a turnover is not built to reverse.',
+      <>
+        A monthly guest or snowbird season leaves oven residue, shower scale, and overhead dust
+        that a turnover is not built to reverse. Our{' '}
+        <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">snowbird season guide</Link> covers long-stay
+        cleans.
+      </>,
   },
   {
     icon: Camera,
@@ -273,27 +279,15 @@ const crossSell = [
   },
 ];
 
-const serviceLd = {
-  '@context': 'https://schema.org',
+const serviceNode = {
   '@type': 'Service',
   '@id': `${SITE_URL}${PATH}#service`,
   name: 'Deep Cleaning Service',
   serviceType: 'Deep Cleaning',
   description:
     'Top-to-bottom deep clean for homes and rental properties, including baseboards, appliances, and detailed sanitization.',
-  provider: {
-    '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/#business`,
-    name: 'Dazzle Divas Cleaning LLC',
-    telephone: '+13863015775',
-    url: SITE_URL,
-  },
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Volusia County' },
-    { '@type': 'City', name: 'Daytona Beach' },
-    { '@type': 'City', name: 'Ormond Beach' },
-    { '@type': 'City', name: 'New Smyrna Beach' },
-  ],
+  provider: BUSINESS_REF,
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Deep Cleaning Occasions',
@@ -422,7 +416,12 @@ function WhenToBook({ items }) {
           <Reveal delay={0.2}>
             <p className="mt-5 text-lg text-slate-600 leading-relaxed">
               Book a deep clean when the property has sat empty, been worked on,
-              been lived in hard, or is about to be photographed.
+              been lived in hard, or is about to be photographed. After a storm,
+              start with our{' '}
+              <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">post-storm cleanup guide</Link>.
+              We deep clean homes and rentals in{' '}
+              <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Daytona Beach</Link>{' '}
+              and across Volusia County.
             </p>
           </Reveal>
         </div>
@@ -510,7 +509,8 @@ function PricingFactors({ factors }) {
             <p className="text-slate-700 leading-relaxed max-w-2xl">
               <strong className="text-slate-900">For reference:</strong>{' '}
               turnovers start at $100, so deep cleans start at $200. A deep clean
-              is always twice the standard clean for the same home.
+              is always twice the standard clean for the same home. Every rate is
+              on our <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">pricing page</Link>.
             </p>
             <Link
               href="/#contact"
@@ -526,12 +526,24 @@ function PricingFactors({ factors }) {
   );
 }
 
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/kitchen_divas.jpg',
+    imageAlt: 'Bright kitchen with a white range, dishwasher, and wiped-down cabinets in a Volusia County rental',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
+
 export default function DeepCleaningPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
         eyebrow="Top-to-bottom detail"

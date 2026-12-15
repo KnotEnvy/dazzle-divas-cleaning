@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {
   Clock,
   Phone,
@@ -22,15 +23,16 @@ import PricingGrid from '../../../components/service/PricingGrid';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CrossSell from '../../../components/service/CrossSell';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, AREA_SERVED, webPageNode, graph } from '../../../lib/seo';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
 const PATH = '/services/emergency-cleaning';
 
 export const metadata = {
-  title: 'Emergency & Same-Day Cleaning Service',
+  title: 'Same-Day & Emergency Cleaning, Volusia County',
   description:
-    '24/7 emergency cleaning in Volusia County. 2-hour response goal, no same-day surcharge, emergency fees quoted upfront. Surprise bookings and storm cleanup.',
+    'Same-day and emergency turnovers for Volusia County rentals. 2-hour response goal, no same-day surcharge, any emergency fee quoted before dispatch.',
   alternates: { canonical: PATH },
   openGraph: {
     title: 'Emergency & Same-Day Cleaning',
@@ -42,7 +44,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Services', href: '/services/emergency-cleaning' },
+  { name: 'Services', href: '/services' },
   { name: 'Emergency Cleaning' },
 ];
 
@@ -230,24 +232,15 @@ const crossSell = [
   },
 ];
 
-const serviceLd = {
-  '@context': 'https://schema.org',
+const serviceNode = {
   '@type': 'Service',
+  '@id': `${SITE_URL}${PATH}#service`,
   name: 'Emergency & Same-Day Cleaning',
   serviceType: 'Emergency Cleaning Service',
   description:
     '24/7 emergency cleaning response for vacation rentals across Volusia County. 2-hour dispatch goal; any emergency fee is quoted before dispatch.',
-  provider: {
-    '@type': 'LocalBusiness',
-    name: 'Dazzle Divas Cleaning LLC',
-    telephone: '+13863015775',
-    url: SITE_URL,
-  },
-  areaServed: [
-    { '@type': 'City', name: 'Daytona Beach' },
-    { '@type': 'City', name: 'Ormond Beach' },
-    { '@type': 'City', name: 'New Smyrna Beach' },
-  ],
+  provider: BUSINESS_REF,
+  areaServed: AREA_SERVED,
   hoursAvailable: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: [
@@ -265,12 +258,24 @@ const serviceLd = {
   url: `${SITE_URL}${PATH}`,
 };
 
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/livingroom_divas.jpg',
+    imageAlt: 'Clean, staged living room ready for vacation rental guests',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
+
 export default function EmergencyCleaningPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
         eyebrow="24/7 Response"
@@ -290,7 +295,16 @@ export default function EmergencyCleaningPage() {
       <IncludedChecklist
         eyebrow="Common scenarios"
         title="What we handle, hour-of"
-        subtitle="Emergency cleaning isn't one job — it's four very different ones. Here's how we approach each."
+        subtitle={
+          <>
+            Emergency cleaning isn&apos;t one job. It&apos;s four very different ones, and
+            here&apos;s how we approach each. Two guides help you plan for the busiest ones:{' '}
+            <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">hurricane prep and post-storm cleanup</Link>{' '}
+            and{' '}
+            <Link href="/guides/daytona-race-week-bike-week-rental-prep" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">race week and Bike Week prep</Link> for{' '}
+            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Daytona Beach</Link> rentals.
+          </>
+        }
         categories={categories}
       />
       <PricingGrid
@@ -298,7 +312,13 @@ export default function EmergencyCleaningPage() {
         title="Pick your response window"
         subtitle="Same-day turnovers are billed at our standard turnover rates with no same-day surcharge. Faster emergency windows may add an emergency fee based on time of day and our current workload, and we always quote it before we dispatch."
         tiers={tiers}
-        footnote="Pricing reflects standard turnover rates by property size. See Vacation Rental Turnover pricing for detail; emergency tier adds the response-time guarantee."
+        footnote={
+          <>
+            Pricing reflects standard turnover rates by property size. See our{' '}
+            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">turnover prices</Link> for detail; emergency tier adds the response-time
+            guarantee.
+          </>
+        }
       />
       <ServiceFAQ
         eyebrow="Common questions"

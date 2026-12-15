@@ -16,6 +16,7 @@ import NeighborhoodGrid from '../../../components/city/NeighborhoodGrid';
 import CrossSell from '../../../components/service/CrossSell';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, townArea, webPageNode, graph } from '../../../lib/seo';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
@@ -25,12 +26,12 @@ const LINK_CLASS =
   'font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2';
 
 export const metadata = {
-  title: 'Daytona Beach Shores Vacation Rental Cleaning',
+  title: 'Airbnb & VRBO Cleaning, Daytona Beach Shores',
   description:
     'Condo tower turnovers in Daytona Beach Shores, with front-desk keys, elevators, and loading zones planned ahead, from Frank Rendon Park to Sunglow Pier.',
   alternates: { canonical: PATH },
   openGraph: {
-    title: 'Daytona Beach Shores Vacation Rental Cleaning',
+    title: 'Airbnb & VRBO Cleaning, Daytona Beach Shores',
     description:
       "High-rise condo turnovers along South Atlantic Avenue, planned around each building's rules.",
     url: `${SITE_URL}${PATH}`,
@@ -39,7 +40,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Service Areas' },
+  { name: 'Service Areas', href: '/cleaning' },
   { name: CITY },
 ];
 
@@ -139,50 +140,37 @@ const faqs = [
   },
 ];
 
-const localBusinessLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${SITE_URL}${PATH}#localbusiness`,
-  name: 'Dazzle Divas Cleaning LLC — Daytona Beach Shores',
-  parentOrganization: { '@id': `${SITE_URL}/#business` },
-  image: `${SITE_URL}/images/Divas_logo-pink.jpg`,
-  telephone: '+13863015775',
+// One business entity lives in app/layout.js (/#business). This page
+// describes the service in this town and points at that node; it never declares
+// a second business, address or map pin.
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${SITE_URL}${PATH}#service`,
+  name: `Vacation rental cleaning in ${CITY}`,
+  serviceType: 'Vacation Rental Cleaning',
+  provider: BUSINESS_REF,
+  areaServed: townArea(CITY),
   url: `${SITE_URL}${PATH}`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Daytona Beach Shores',
-    addressRegion: 'FL',
-    addressCountry: 'US',
-  },
-  areaServed: {
-    '@type': 'City',
-    name: 'Daytona Beach Shores',
-    containedInPlace: { '@type': 'AdministrativeArea', name: 'Volusia County' },
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 29.1761,
-    longitude: -80.9828,
-  },
-  serviceArea: {
-    '@type': 'GeoCircle',
-    geoMidpoint: {
-      '@type': 'GeoCoordinates',
-      latitude: 29.1761,
-      longitude: -80.9828,
-    },
-    geoRadius: '5000',
-  },
-  openingHours: 'Mo-Su 08:00-18:00',
-  priceRange: '$$',
 };
+
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/master2_divas.jpg',
+    imageAlt: 'Oceanfront condo bedroom with a balcony view of the Atlantic',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
 
 export default function DaytonaBeachShoresPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
         eyebrow="Service Area"
@@ -214,6 +202,21 @@ export default function DaytonaBeachShoresPage() {
               Ponce Inlet
             </Link>
             {' is just down the peninsula.'}
+          </Fragment>,
+          <Fragment key="planning-links">
+            {'Owners with several units in the towers can put them on one '}
+            <Link href="/services/property-management" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              property management plan
+            </Link>
+            {', with volume pricing and monthly reporting. If you rent during race weeks, the '}
+            <Link href="/guides/daytona-race-week-bike-week-rental-prep" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              race week and Bike Week prep guide
+            </Link>
+            {' covers booking cleaners early and setting minimum stays. Turnover prices by bedroom count are on our '}
+            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              pricing page
+            </Link>
+            {'.'}
           </Fragment>,
         ]}
         highlights={highlights}

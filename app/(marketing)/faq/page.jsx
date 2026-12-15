@@ -7,9 +7,9 @@ const SITE_URL =
 const PATH = '/faq';
 
 export const metadata = {
-  title: 'Vacation Rental Cleaning FAQ',
+  title: 'Airbnb & Vacation Rental Cleaning FAQ',
   description:
-    'Answers on vacation rental cleaning in Volusia County: booking, service scope, pricing, response times, and race-week capacity.',
+    'Answers for Airbnb and VRBO hosts in Volusia County: booking, what a turnover includes, prices, payment, emergency response and race-week capacity.',
   alternates: { canonical: PATH },
   openGraph: {
     title: 'FAQ — Dazzle Divas Cleaning',
@@ -154,7 +154,7 @@ export default function FAQPage() {
     <>
       <ServiceHero
         eyebrow="Help Center"
-        title="Frequently asked questions"
+        title="Vacation rental cleaning FAQ"
         subtitle="Everything Volusia County hosts ask about vacation rental cleaning — booking, scope, pricing, local quirks, and 24/7 dispatch. Search or filter by category below."
         image="/images/cleanSink_divas.jpg"
         imageAlt="Clean kitchen sink in a vacation rental"

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {
   Clock,
   Camera,
@@ -22,18 +23,19 @@ import BeforeAfter from '../../../components/service/BeforeAfter';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CrossSell from '../../../components/service/CrossSell';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, AREA_SERVED, webPageNode, graph } from '../../../lib/seo';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
 const PATH = '/services/vacation-rental-turnover';
 
 export const metadata = {
-  title: 'Vacation Rental Turnover Cleaning',
+  title: 'Airbnb Turnover Cleaning in Volusia County, FL',
   description:
-    'Guest-ready vacation rental turnovers in Volusia County. 2-4 hour turnaround, 30-point photo verification, hospitality-trained crews.',
+    'Airbnb and VRBO turnover cleaning in Volusia County: 2–4 hour turnaround, 30-point photo verification, linens and restock. From $100. Quotes within 24 hours.',
   alternates: { canonical: PATH },
   openGraph: {
-    title: 'Vacation Rental Turnover Cleaning',
+    title: 'Airbnb Turnover Cleaning in Volusia County, FL',
     description:
       'Photo-verified, guest-ready turnovers in 2-4 hours. 550+ vacation rentals cleaned a year across Volusia County.',
     url: `${SITE_URL}${PATH}`,
@@ -42,7 +44,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Services', href: '/services/vacation-rental-turnover' },
+  { name: 'Services', href: '/services' },
   { name: 'Vacation Rental Turnover' },
 ];
 
@@ -232,24 +234,15 @@ const crossSell = [
   },
 ];
 
-const serviceLd = {
-  '@context': 'https://schema.org',
+const serviceNode = {
   '@type': 'Service',
+  '@id': `${SITE_URL}${PATH}#service`,
   name: 'Vacation Rental Turnover Cleaning',
   serviceType: 'Vacation Rental Cleaning',
   description:
     'Guest-ready vacation rental turnovers with 2-4 hour turnaround, 30-point photo verification, and hospitality-trained crews.',
-  provider: {
-    '@type': 'LocalBusiness',
-    name: 'Dazzle Divas Cleaning LLC',
-    telephone: '+13863015775',
-    url: SITE_URL,
-  },
-  areaServed: [
-    { '@type': 'City', name: 'Daytona Beach' },
-    { '@type': 'City', name: 'Ormond Beach' },
-    { '@type': 'City', name: 'New Smyrna Beach' },
-  ],
+  provider: BUSINESS_REF,
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Turnover Pricing by Bedroom Count',
@@ -289,16 +282,28 @@ const serviceLd = {
   url: `${SITE_URL}${PATH}`,
 };
 
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/master_divas.jpg',
+    imageAlt: 'Pristine staged bedroom in a Volusia County vacation rental',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
+
 export default function VacationRentalTurnoverPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
         eyebrow="Vacation Rental Specialists"
-        title="Vacation rental turnover cleaning"
+        title="Airbnb & vacation rental turnover cleaning"
         subtitle="Guest-ready in 2–4 hours. Photo-verified. Hospitality-trained crews who think like hotel housekeepers, not house cleaners."
         image="/images/master_divas.jpg"
         imageAlt="Pristine staged bedroom in a Volusia County vacation rental"
@@ -308,13 +313,32 @@ export default function VacationRentalTurnoverPage() {
       <ProcessSteps
         eyebrow="How it works"
         title="A turnover, end to end"
-        subtitle="Every booking ends with a guest who feels they walked into a hotel — not a rented house. Here's how we get there, every time."
+        subtitle={
+          <>
+            Every booking ends with a guest who feels they walked into a hotel, not a rented house.
+            Here&apos;s how we get there, every time. Hosts book it for{' '}
+            <Link href="/cleaning/daytona-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Airbnb cleaning in Daytona Beach</Link>, condo towers in{' '}
+            <Link href="/cleaning/daytona-beach-shores" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Daytona Beach Shores</Link>, beach houses in{' '}
+            <Link href="/cleaning/ormond-by-the-sea" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Ormond-by-the-Sea</Link> and{' '}
+            <Link href="/cleaning/ponce-inlet" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Ponce Inlet</Link>, and rentals in{' '}
+            <Link href="/cleaning/ormond-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Ormond Beach</Link>,{' '}
+            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Port Orange</Link>, and{' '}
+            <Link href="/cleaning/new-smyrna-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">New Smyrna Beach</Link>.
+          </>
+        }
         steps={steps}
       />
       <IncludedChecklist
         eyebrow="Standard inclusions"
-        title="What every turnover covers"
-        subtitle="No upsells, no surprise add-ons. Every turnover includes the full scope below — adjusted for your property's size and condition."
+        title="What every Airbnb and VRBO turnover covers"
+        subtitle={
+          <>
+            No upsells, no surprise add-ons. Every turnover includes the full scope below, adjusted
+            for your property&apos;s size and condition. Want to run it yourself or check a
+            cleaner&apos;s work? Use our{' '}
+            <Link href="/guides/vacation-rental-turnover-checklist" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">room-by-room turnover checklist</Link>.
+          </>
+        }
         categories={categories}
       />
       <PricingGrid
@@ -322,7 +346,14 @@ export default function VacationRentalTurnoverPage() {
         title="Turnover pricing by property size"
         subtitle="All tiers include linens & laundry, photo verification, and review protection. Final price varies by square footage and condition; quotes are free and itemized."
         tiers={tiers}
-        footnote="4+ bedroom and luxury properties receive a custom quote. Volusia County hosts managing multiple rentals — see our Property Management tier for volume pricing."
+        footnote={
+          <>
+            4+ bedroom and luxury properties receive a custom quote. Every tier, discount, and fee
+            policy is on our <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">pricing page</Link>. Volusia County hosts managing multiple
+            rentals: see our <Link href="/services/property-management" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">property management</Link> tier for
+            volume pricing.
+          </>
+        }
       />
       <BeforeAfter
         beforeSrc="/images/dirtySink_divas.jpg"
@@ -339,7 +370,13 @@ export default function VacationRentalTurnoverPage() {
       <CrossSell title="Other services hosts use with us" items={crossSell} />
       <CTABand
         title="Ready for guest-ready turnovers?"
-        subtitle="Free quote, no commitment. Most quotes returned within 24 hours."
+        subtitle={
+          <>
+            Free quote, no commitment. Most quotes returned within 24 hours. Comparing cleaners
+            first? Read{' '}
+            <Link href="/guides/how-to-hire-vacation-rental-cleaner-volusia" className="font-semibold text-white underline underline-offset-2 hover:text-diva-pink-200">how to hire a vacation rental cleaner</Link>.
+          </>
+        }
       />
     </>
   );

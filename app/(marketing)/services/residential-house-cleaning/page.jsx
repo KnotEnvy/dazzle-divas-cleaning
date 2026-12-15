@@ -26,6 +26,7 @@ import IncludedChecklist from '../../../components/service/IncludedChecklist';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CrossSell from '../../../components/service/CrossSell';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, AREA_SERVED, webPageNode, graph } from '../../../lib/seo';
 import Reveal, { StaggerGroup, StaggerItem } from '../../../components/motion/Reveal';
 
 const SITE_URL =
@@ -33,12 +34,12 @@ const SITE_URL =
 const PATH = '/services/residential-house-cleaning';
 
 export const metadata = {
-  title: 'Residential House Cleaning in Volusia County',
+  title: 'House Cleaning Service in Volusia County, FL',
   description:
-    'Weekly, bi-weekly, monthly, and one-time house cleaning in Volusia County, plus move-in/move-out. Hotel-level detail. Custom quote within 24 hours.',
+    'Weekly, bi-weekly, monthly and one-time house cleaning in Ormond Beach, Port Orange, New Smyrna Beach and across Volusia County. Quotes within 24 hours.',
   alternates: { canonical: PATH },
   openGraph: {
-    title: 'Residential House Cleaning in Volusia County',
+    title: 'House Cleaning Service in Volusia County, FL',
     description:
       'Recurring and one-time house cleaning for homeowners, second-home owners, and snowbirds, held to a vacation-rental standard.',
     url: `${SITE_URL}${PATH}`,
@@ -47,7 +48,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Services', href: PATH },
+  { name: 'Services', href: '/services' },
   { name: 'Residential House Cleaning' },
 ];
 
@@ -184,13 +185,22 @@ const audiences = [
   },
   {
     title: 'Snowbirds',
-    description:
-      'Open the house in the fall with a thorough clean, keep a monthly routine through the season, and close it out in spring before summer humidity sets in.',
+    description: (
+      <>
+        Open the house in the fall with a thorough clean, keep a monthly routine through the
+        season, and close it out in spring before summer humidity sets in. Our{' '}
+        <Link href="/guides/snowbird-season-cleaning-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">snowbird season guide</Link> covers the details.
+      </>
+    ),
   },
   {
     title: 'Moving in or out',
-    description:
-      'Empty-home cleans reach inside cabinets, drawers, and closets, timed around your lease end or closing date.',
+    description: (
+      <>
+        Empty-home cleans timed around your lease end or closing date. See{' '}
+        <Link href="/services/move-in-move-out-cleaning" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">move-in and move-out cleaning</Link>.
+      </>
+    ),
   },
 ];
 
@@ -251,27 +261,15 @@ const crossSell = [
   },
 ];
 
-const serviceLd = {
-  '@context': 'https://schema.org',
+const serviceNode = {
   '@type': 'Service',
   '@id': `${SITE_URL}${PATH}#service`,
   name: 'Residential House Cleaning',
   serviceType: 'House Cleaning',
   description:
     'Recurring and one-time residential cleaning for homeowners throughout Volusia County.',
-  provider: {
-    '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/#business`,
-    name: 'Dazzle Divas Cleaning LLC',
-    telephone: '+13863015775',
-    url: SITE_URL,
-  },
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Volusia County' },
-    { '@type': 'City', name: 'Daytona Beach' },
-    { '@type': 'City', name: 'Ormond Beach' },
-    { '@type': 'City', name: 'New Smyrna Beach' },
-  ],
+  provider: BUSINESS_REF,
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Residential Cleaning Options',
@@ -408,7 +406,10 @@ function WhoItsFor({ items }) {
               <p className="mt-5 text-lg text-slate-600 leading-relaxed">
                 Residential service fits anyone who owns a home in Volusia County,
                 and the schedule is shaped around how often you are actually in
-                it.
+                it. We clean homes in{' '}
+                <Link href="/cleaning/ormond-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Ormond Beach</Link>,{' '}
+                <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">Port Orange</Link>,{' '}
+                <Link href="/cleaning/new-smyrna-beach" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">New Smyrna Beach</Link>, and across the county.
               </p>
             </Reveal>
             <StaggerGroup stagger={0.08} className="mt-8 space-y-6">
@@ -428,16 +429,28 @@ function WhoItsFor({ items }) {
   );
 }
 
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/master2_divas.jpg',
+    imageAlt: 'Oceanfront bedroom with a freshly made king bed and a clear view of the beach',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
+
 export default function ResidentialHouseCleaningPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
         eyebrow="Hospitality-grade home cleaning"
-        title="Residential house cleaning"
+        title="House cleaning in Volusia County"
         subtitle="Recurring and one-time cleaning for Volusia County homes, finished to the standard we hold for five-star vacation rentals. Weekly, bi-weekly, monthly, or just once."
         image="/images/master2_divas.jpg"
         imageAlt="Oceanfront bedroom with a freshly made king bed and a clear view of the beach"

@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+import Link from 'next/link';
 import {
   Heart,
   Sailboat,
@@ -14,6 +16,7 @@ import NeighborhoodGrid from '../../../components/city/NeighborhoodGrid';
 import CrossSell from '../../../components/service/CrossSell';
 import ServiceFAQ from '../../../components/service/ServiceFAQ';
 import CTABand from '../../../components/service/CTABand';
+import { BUSINESS_REF, townArea, webPageNode, graph } from '../../../lib/seo';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dazzledivascleaning.com';
@@ -21,9 +24,9 @@ const PATH = '/cleaning/new-smyrna-beach';
 const CITY = 'New Smyrna Beach';
 
 export const metadata = {
-  title: 'Vacation Rental Cleaning in New Smyrna Beach',
+  title: 'Airbnb & VRBO Cleaning in New Smyrna Beach, FL',
   description:
-    'Vacation rental cleaning across New Smyrna Beach — Flagler Avenue condos, canal-front houses, Coronado Island, Bethune Beach. Photo-verified turnovers.',
+    'Airbnb and vacation rental cleaning in New Smyrna Beach: Flagler Avenue condos, canal-front homes, Coronado Island, Bethune Beach. Photo-verified turnovers.',
   alternates: { canonical: PATH },
   openGraph: {
     title: 'Vacation Rental Cleaning in New Smyrna Beach, FL',
@@ -35,7 +38,7 @@ export const metadata = {
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Service Areas' },
+  { name: 'Service Areas', href: '/cleaning' },
   { name: CITY },
 ];
 
@@ -135,48 +138,37 @@ const faqs = [
   },
 ];
 
-const localBusinessLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Dazzle Divas Cleaning LLC — New Smyrna Beach',
-  image: `${SITE_URL}/images/Divas_logo-pink.jpg`,
-  telephone: '+13863015775',
+// One business entity lives in app/layout.js (/#business). This page
+// describes the service in this town and points at that node; it never declares
+// a second business, address or map pin.
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${SITE_URL}${PATH}#service`,
+  name: `Vacation rental cleaning in ${CITY}`,
+  serviceType: 'Vacation Rental Cleaning',
+  provider: BUSINESS_REF,
+  areaServed: townArea(CITY),
   url: `${SITE_URL}${PATH}`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'New Smyrna Beach',
-    addressRegion: 'FL',
-    addressCountry: 'US',
-  },
-  areaServed: {
-    '@type': 'City',
-    name: 'New Smyrna Beach',
-    containedInPlace: { '@type': 'AdministrativeArea', name: 'Volusia County' },
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 29.0258,
-    longitude: -80.927,
-  },
-  serviceArea: {
-    '@type': 'GeoCircle',
-    geoMidpoint: {
-      '@type': 'GeoCoordinates',
-      latitude: 29.0258,
-      longitude: -80.927,
-    },
-    geoRadius: '10000',
-  },
-  openingHours: 'Mo-Su 08:00-18:00',
-  priceRange: '$$',
 };
+
+const pageLd = graph(
+  serviceNode,
+  webPageNode({
+    path: PATH,
+    name: metadata.title,
+    description: metadata.description,
+    image: '/images/livingroom2_divas.jpg',
+    imageAlt: 'Bright living space in a New Smyrna Beach vacation rental',
+    about: { '@id': serviceNode['@id'] },
+  }),
+);
 
 export default function NewSmyrnaBeachPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }}
       />
       <ServiceHero
         eyebrow="Service Area"
@@ -193,6 +185,29 @@ export default function NewSmyrnaBeachPage() {
           "New Smyrna Beach is the boutique end of the Volusia vacation rental coast — smaller properties, a higher share of repeat guests, and a slower rhythm than Daytona. We turnover everything from Flagler Avenue beachside condos to canal-front houses along the Indian River, with a steady mix of historic Coronado Island homes and modern Smyrna Dunes units.",
           'Peak season layers summer family vacations onto a year-round base of surfing tourism and weekend getaway bookings. Most NSB rentals see longer stays than Daytona but more frequent turnovers than Ormond — a middle rhythm that rewards consistent quality over peak-volume capacity.',
           "We've built our NSB protocol around what makes these rentals different: sand and salt come standard, outdoor spaces matter as much as interiors, and many guests are repeat visitors who notice the small details. Our standard turnover scope reflects that — patio rinse, dock-area sweep, screened-porch detail — without surcharging for any of it.",
+          <Fragment key="planning-links">
+            {'Before you list a new unit, check the city section of our '}
+            <Link href="/guides/volusia-county-short-term-rental-rules" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              Volusia County short-term rental rules
+            </Link>
+            {' guide, which links the official sources. Canal-front and beachside homes also need a storm plan, and the '}
+            <Link href="/guides/hurricane-prep-vacation-rental-volusia" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              hurricane prep guide
+            </Link>
+            {' covers the pre-storm checklist and what post-storm cleanup involves. Turnover prices are on our '}
+            <Link href="/pricing" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              pricing page
+            </Link>
+            {'. North of the inlet we also clean in '}
+            <Link href="/cleaning/ponce-inlet" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              Ponce Inlet
+            </Link>
+            {' and '}
+            <Link href="/cleaning/port-orange" className="font-semibold text-diva-pink-600 hover:text-diva-pink-700 underline underline-offset-2">
+              Port Orange
+            </Link>
+            {'.'}
+          </Fragment>,
         ]}
         highlights={highlights}
       />
@@ -210,7 +225,7 @@ export default function NewSmyrnaBeachPage() {
         subtitle="If your neighborhood isn't listed, ask — these are our most-served areas, not our coverage limit."
         neighborhoods={neighborhoods}
       />
-      <CrossSell title="Services in New Smyrna Beach" items={services} />
+      <CrossSell title="Airbnb and vacation rental cleaning services in New Smyrna Beach" items={services} />
       <ServiceFAQ
         eyebrow="Common questions"
         title="What NSB hosts ask before booking"
