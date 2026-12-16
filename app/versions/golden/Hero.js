@@ -80,7 +80,7 @@ export default function Hero() {
           </div>
           <div className="container mx-auto px-6 pt-28 lg:pt-32">
             <p className="display-title lg:text-[clamp(3.5rem,6.8vw,7.5rem)] lg:leading-none">
-              <span className="stat-number">11:00 AM,</span> checkout
+              <span className="stat-number">10:00 AM,</span> checkout
             </p>
             <p className="mt-3 max-w-md text-base leading-relaxed sm:text-lead">
               The next guests check in at 4:00 PM. By then, the room looks like this.

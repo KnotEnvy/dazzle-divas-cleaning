@@ -18,7 +18,7 @@ import Coast from './Coast';
 import Dusk from './Dusk';
 
 // Full Flight: the scroll film. Each chapter wraps itself in an element with
-// data-chapter="Name" and data-clock="11:00 AM", which the Hud reads.
+// data-chapter="Name" and data-clock="10:00 AM", which the Hud reads.
 export default function Home({ lastYear }) {
   return (
     <Layout>

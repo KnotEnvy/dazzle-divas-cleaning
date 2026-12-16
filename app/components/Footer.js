@@ -62,7 +62,7 @@ export default function Footer() {
         {/* Our own towel swans, gliding along the line as the page comes to rest. */}
         <div className="flex flex-col gap-x-12 gap-y-8 border-b border-white/25 md:flex-row md:items-end md:justify-between">
           <p className="pull-quote max-w-xl text-[2rem] leading-[1.15] text-white md:pb-14 md:text-[2.25rem] lg:text-[2.75rem]">
-            <span className="block">Checkout at 11.</span> <span className="block">Check-in at 4.</span>{' '}
+            <span className="block">Checkout at 10.</span> <span className="block">Check-in at 4.</span>{' '}
             <span className="block">We take care of the middle.</span>
           </p>
           <Piece

@@ -42,13 +42,13 @@ const line = (x) => [
   [reaches(x) + 0.16, { x: 64, r: 9, y: -8, o: 0.2, e: 'in' }],
 ];
 
-// Chapter 1, 11:00 AM. The guests are gone and everything hangs in mid-air.
+// Chapter 1, 10:00 AM. The guests are gone and everything hangs in mid-air.
 export default function Checkout() {
   return (
-    <CheckoutStage className={styles.checkout} data-chapter="Checkout" data-clock="11:00 AM" aria-labelledby="checkout-title">
+    <CheckoutStage className={styles.checkout} data-chapter="Checkout" data-clock="10:00 AM" aria-labelledby="checkout-title">
       <div className={styles.messStage}>
         <div className={styles.shout}>
-          <p className={styles.shoutTime}>11:00 AM, checkout</p>
+          <p className={styles.shoutTime}>10:00 AM, checkout</p>
           <h2 id="checkout-title" className={`display-title ${styles.shoutType}`}>
             <Piece as="span" keys={line(14)} className="origin-left">They had{' '}</Piece>
             <Piece as="span" keys={line(18)} className="origin-left">a great{' '}</Piece>
@@ -99,7 +99,7 @@ export default function Checkout() {
         </Piece>
 
         <Piece keys={[[0, { x: -10, o: 0 }], [0.77, {}], [0.88, { x: 0, o: 1, e: 'out' }]]} className={styles.due}>
-          <p className="text-lead text-sky-100">The last guests left at 11.</p>
+          <p className="text-lead text-sky-100">The last guests left at 10.</p>
           <p className={`display-title ${styles.dueType}`}>Check-in is at 4 PM.</p>
         </Piece>
       </div>

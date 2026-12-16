@@ -51,7 +51,7 @@ const highlights = [
   {
     icon: Clock,
     label: '4-hour tight turnovers',
-    detail: '11am check-out / 4pm check-in — standard scope, photo-verified.',
+    detail: '10am check-out / 4pm check-in — standard scope, photo-verified.',
   },
   {
     icon: Building2,
@@ -119,7 +119,7 @@ const faqs = [
   {
     question: 'Can you turn over oceanfront condos with strict check-in/out windows?',
     answer:
-      'Yes. We specialize in tight 4-hour turnover windows common in Daytona oceanfront condos (typical 11am checkout / 4pm check-in). Many of our long-term clients are condos along North Atlantic Avenue and Daytona Beach Shores where back-to-back bookings are the norm.',
+      'Yes. We specialize in the tight same-day turnover windows common in Daytona oceanfront condos (typical 10am checkout / 4pm check-in). Many of our long-term clients are condos along North Atlantic Avenue and Daytona Beach Shores where back-to-back bookings are the norm.',
   },
   {
     question: 'Do you serve Daytona Beach Shores?',
@@ -195,7 +195,7 @@ export default function DaytonaBeachPage() {
             {', and family vacation properties inland.'}
           </Fragment>,
           'Race weeks (Speedweeks, Bike Week, Biketoberfest) compress 30 days of bookings into 4-day windows. We reserve crew capacity in advance for those weeks for clients on annual schedules, and we plan dispatch routes around known event traffic on International Speedway Boulevard and A1A.',
-          "Daytona properties run on tight check-in/out windows — typical 11am checkout / 4pm check-in with back-to-back guests. Our standard scope is built around that constraint: photo-verified turnover, restock, and a 30-point checklist sent to your phone before we leave. We don't ask for extra time when the booking calendar is full.",
+          "Daytona properties run on tight check-in/out windows — typical 10am checkout / 4pm check-in with back-to-back guests. Our standard scope is built around that constraint: photo-verified turnover, restock, and a 30-point checklist sent to your phone before we leave. We don't ask for extra time when the booking calendar is full.",
           <Fragment key="planning-links">
             {'Hosting during Speedweeks or Bike Week? Our '}
             <Link href="/guides/daytona-race-week-bike-week-rental-prep" className="font-semibold text-diva-pink-700 hover:text-diva-pink-800 underline underline-offset-2">

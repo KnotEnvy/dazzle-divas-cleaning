@@ -43,15 +43,15 @@ function Sink({ when }) {
   );
 }
 
-// Chapter 2, 11:30 AM. Four tools, one real sink, one wipe. Then the trust strip.
+// Chapter 2, 10:30 AM. Four tools, one real sink, one wipe. Then the trust strip.
 export default function Crew() {
   return (
-    <section data-chapter="The crew" data-clock="11:30 AM" aria-labelledby="crew-title">
+    <section data-chapter="The crew" data-clock="10:30 AM" aria-labelledby="crew-title">
       <CrewStage className={styles.crew}>
         <div className={styles.crewStage}>
           <WarmImages />
           <div data-crew="title" className={styles.crewTitle}>
-            <p className="text-lead text-sky-100">11:30 AM</p>
+            <p className="text-lead text-sky-100">10:30 AM</p>
             <h2 id="crew-title" className={`display-title ${styles.crewType}`}>The crew walks in.</h2>
           </div>
 

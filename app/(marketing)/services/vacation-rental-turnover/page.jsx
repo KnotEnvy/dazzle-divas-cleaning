@@ -181,7 +181,7 @@ const faqs = [
   {
     question: 'How long does a vacation rental turnover take?',
     answer:
-      'Most 1–2 bedroom turnovers take 2–3 hours. Larger properties (3+ BR) take 3–4 hours. We guarantee guest-ready within your booking window — typically the gap between an 11am checkout and a 4pm check-in.',
+      'Most 1–2 bedroom turnovers take 2–3 hours. Larger properties (3+ BR) take 3–4 hours. We guarantee guest-ready within your booking window — typically the gap between a 10am checkout and a 4pm check-in.',
   },
   {
     question: "What's included in a guest-ready turnover?",
@@ -191,7 +191,7 @@ const faqs = [
   {
     question: 'Can you turn over a rental in the same-day check-out / check-in window?',
     answer:
-      'Yes — we specialize in tight 4-hour turnover windows. Many of our properties run 11am checkout / 4pm check-in, and we coordinate around your booking calendar so you never miss a turn.',
+      'Yes — we specialize in tight same-day turnover windows. Many of our properties run 10am checkout / 4pm check-in, and we coordinate around your booking calendar so you never miss a turn.',
   },
   {
     question: 'Do you supply cleaning products and linens?',

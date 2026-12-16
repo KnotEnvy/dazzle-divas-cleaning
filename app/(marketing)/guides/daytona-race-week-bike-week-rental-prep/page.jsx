@@ -326,7 +326,7 @@ const services = [
     icon: Flag,
     title: 'Daytona Beach',
     description:
-      'Race-week capacity reserved for clients on annual schedules, plus tight 11 a.m. to 4 p.m. turnovers.',
+      'Race-week capacity reserved for clients on annual schedules, plus tight 10 a.m. to 4 p.m. turnovers.',
     href: '/cleaning/daytona-beach',
   },
   {

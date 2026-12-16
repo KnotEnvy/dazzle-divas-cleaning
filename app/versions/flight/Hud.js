@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { addTicker, clamp, lerp, prefersReducedMotion, wakeEngine } from '../../components/motion/engine';
 
-/** "11:30 AM" to minutes after midnight, or null when a chapter has no clock time. */
+/** "10:30 AM" to minutes after midnight, or null when a chapter has no clock time. */
 function minutes(label) {
   const match = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(label?.trim() || '');
   if (!match) return null;
@@ -19,7 +19,7 @@ function label(total) {
 /**
  * The story clock and the way out of the story.
  *
- * Any element with data-chapter="Name" and data-clock="11:00 AM" is a chapter.
+ * Any element with data-chapter="Name" and data-clock="10:00 AM" is a chapter.
  * The clock runs between neighbouring chapter times as the visitor scrolls. It is
  * decorative: the same times are in the page text. The link is not decorative. It
  * stays until the quote section is on screen. Below 1024px it waits until the hero's

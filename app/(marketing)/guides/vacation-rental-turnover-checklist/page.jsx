@@ -235,7 +235,7 @@ const sections = [
           checklist to a crew that works from one and proves it.
         </p>
         <p>
-          A common Volusia window runs from an 11 a.m. checkout to a 4 p.m. check-in, with no slack
+          A common Volusia window runs from a 10 a.m. checkout to a 4 p.m. check-in, with no slack
           for a cleaner who runs late. Our turnovers are priced by bedroom count, from
           $100&ndash;140 for a studio or one-bedroom to $200&ndash;280 for three bedrooms and up,
           with laundry, restock, and photo verification included. See{' '}

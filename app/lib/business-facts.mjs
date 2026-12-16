@@ -363,7 +363,7 @@ export const faq = [
     category: 'Service',
     question: 'How long does a typical turnover take?',
     answer:
-      'Most 1–2 bedroom turnovers take 2–3 hours. Larger properties (3+ BR) take 3–4 hours. Same-day check-out / check-in windows (typical 11am out / 4pm in) are our specialty — we plan crew sizing around your booking schedule.',
+      'Most 1–2 bedroom turnovers take 2–3 hours. Larger properties (3+ BR) take 3–4 hours. Same-day check-out / check-in windows (typical 10am out / 4pm in) are our specialty — we plan crew sizing around your booking schedule.',
   },
   {
     category: 'Service',

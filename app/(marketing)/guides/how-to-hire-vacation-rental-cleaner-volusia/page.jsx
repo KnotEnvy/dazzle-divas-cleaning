@@ -27,7 +27,7 @@ const sections = [
           there.
         </p>
         <p>
-          The difference shows up on a same-day turnover. The crew has a few hours between an 11 a.m.
+          The difference shows up on a same-day turnover. The crew has a few hours between a 10 a.m.
           checkout and a 4 p.m. check-in, a stranger&apos;s mess to reset, supplies to count, and a
           host who needs to know it is done without driving over. Look for someone who talks about
           guest reviews, turnover windows, and photo proof, not just square footage. Our{' '}

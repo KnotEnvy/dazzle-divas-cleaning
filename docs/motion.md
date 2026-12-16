@@ -7,7 +7,7 @@ To retire a version, delete its folder and point `site.version.js` at the other 
 
 ## The story
 
-The home page is one turnover day, from an 11 AM checkout to a guest-ready home before a 4 PM
+The home page is one turnover day, from a 10 AM checkout to a guest-ready home before a 4 PM
 check-in. Scrolling moves the clock. The butterfly leads the visitor through it.
 
 ## Parts
